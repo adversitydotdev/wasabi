@@ -16,7 +16,9 @@ V=${1:-$(cat VERSION)}
 V=${V#v}
 [[ $V =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "invalid Wazuh version: $V" >&2; exit 1; }
 MAJOR=${V%%.*}
-MODULE="github.com/EpykLab/wasabi/v${MAJOR}"
+# Module owner: this fork. Override with WASABI_OWNER if the repo moves.
+OWNER=${WASABI_OWNER:-adversitydotdev}
+MODULE="github.com/${OWNER}/wasabi/v${MAJOR}"
 
 OPENAPI_GENERATOR=${OPENAPI_GENERATOR:-docker run --rm -u "$(id -u):$(id -g)" -v "$ROOT:$ROOT" -w "$ROOT" openapitools/openapi-generator-cli:v${GENERATOR_VERSION}}
 
@@ -48,7 +50,7 @@ $OPENAPI_GENERATOR generate \
   -i "$SPEC" \
   -o . \
   -t templates \
-  --git-host github.com --git-user-id EpykLab --git-repo-id "wasabi/v${MAJOR}" \
+  --git-host github.com --git-user-id "$OWNER" --git-repo-id "wasabi/v${MAJOR}" \
   -p packageName=api \
   -p packageVersion="$V" \
   -p disallowAdditionalPropertiesIfNotPresent=false \
@@ -76,8 +78,8 @@ EOF
 echo ">> fixing imports, formatting"
 # Hand-written Go files that import the module (tests, integration) follow the
 # module path across majors.
-grep -rlE '"github.com/EpykLab/wasabi(/v[0-9]+)?"' --include='*.go' . 2>/dev/null \
-  | xargs -r perl -pi -e "s#\"github.com/EpykLab/wasabi(/v[0-9]+)?\"#\"${MODULE}\"#g"
+grep -rlE '"github.com/[A-Za-z0-9_.-]+/wasabi(/v[0-9]+)?"' --include='*.go' . 2>/dev/null \
+  | xargs -r perl -pi -e "s#\"github.com/[A-Za-z0-9_.-]+/wasabi(/v[0-9]+)?\"#\"${MODULE}\"#g"
 gofmt -w .
 find . -name '*.md' -not -path './.git/*' -not -path './.build/*' -exec perl -pi -e 's/[ \t]+$//' {} +
 go mod tidy

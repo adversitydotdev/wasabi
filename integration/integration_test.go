@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	api "github.com/EpykLab/wasabi/v4"
+	api "github.com/adversitydotdev/wasabi/v4"
 	"github.com/stretchr/testify/require"
 )
 

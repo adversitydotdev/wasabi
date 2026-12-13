@@ -58,7 +58,7 @@ jobs:
             echo "Generated from the [Wazuh v$V](https://github.com/wazuh/wazuh/releases/tag/v$V) OpenAPI spec and integration-tested against \`wazuh/wazuh-manager:$V\`."
             echo
             echo '```sh'
-            echo "go get github.com/EpykLab/wasabi/v$major@v$V"
+            echo "go get github.com/$GITHUB_REPOSITORY/v$major@v$V"
             echo '```'
             echo
             echo "**Compatibility:** supported for Wazuh $V; usually works with newer Wazuh $major.x servers (Wazuh sometimes changes APIs within a major; see apidiff below); not supported for older servers or other majors. See the README contract."

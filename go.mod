@@ -1,4 +1,4 @@
-module github.com/EpykLab/wasabi/v4
+module github.com/adversitydotdev/wasabi/v4
 
 go 1.24
 

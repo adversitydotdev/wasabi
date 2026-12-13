@@ -4,8 +4,6 @@ on:
   pull_request:
   push:
     branches: [master]
-  # wazuh-sync dispatches this on its PR branch: PRs opened with GITHUB_TOKEN
-  # don't trigger pull_request workflows. Runs still report on the PR's commit.
   workflow_dispatch:
 
 permissions:
@@ -75,7 +73,7 @@ jobs:
 
   apidiff:
     name: apidiff (breaking change detection)
-    if: github.event_name != 'push'
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -90,25 +88,11 @@ jobs:
           go-version-file: go.mod
       - run: go install golang.org/x/exp/cmd/apidiff@${APIDIFF_VERSION}
 
-      - name: find PR
-        id: pr
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "${{ github.event_name }}" = pull_request ]; then
-            echo "number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
-            echo "base=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
-          else
-            n=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number --jq '.[0].number')
-            echo "number=${n}" >> "$GITHUB_OUTPUT"
-            echo "base=origin/master" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: apidiff
         id: diff
         run: |
           set +e
-          scripts/apidiff.sh "$(git merge-base HEAD ${{ steps.pr.outputs.base }})" .build/apidiff.md
+          scripts/apidiff.sh "${{ github.event.pull_request.base.sha }}" .build/apidiff.md
           rc=$?
           set -e
           case $rc in
@@ -119,10 +103,10 @@ jobs:
           cat .build/apidiff.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: label and comment
-        if: github.event.pull_request.head.repo.fork != true && steps.pr.outputs.number != ''
+        if: github.event.pull_request.head.repo.fork != true
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ steps.pr.outputs.number }}
+          PR: ${{ github.event.pull_request.number }}
         run: |
           gh label create breaking --color B60205 --description "Incompatible Go API change" --force
           if [ "${{ steps.diff.outputs.breaking }}" = true ]; then

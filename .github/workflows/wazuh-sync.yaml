@@ -3,6 +3,10 @@ name: wazuh-sync
 # Nightly: if Wazuh published a newer stable release (same major as ./VERSION),
 # regenerate wasabi for it and open a PR. Nothing is released until a
 # maintainer merges that PR after CI (incl. integration tests) passes.
+#
+# Requires repo secret WASABI_SYNC_TOKEN: a fine-grained PAT scoped to this
+# repo with Contents, Pull requests and Issues set to read/write. PRs opened
+# with it trigger the normal pull_request CI (GITHUB_TOKEN-made PRs don't).
 
 on:
   schedule:
@@ -13,11 +17,9 @@ on:
         description: 'Wazuh version to generate (e.g. 4.14.11). Default: next release after ./VERSION'
         required: false
 
+# All writes go through the PAT; the workflow token only reads.
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-  actions: write
+  contents: read
 
 concurrency:
   group: wazuh-sync
@@ -29,12 +31,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ secrets.WASABI_SYNC_TOKEN }}
     steps:
+      - name: require PAT
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::secret WASABI_SYNC_TOKEN is not set"; exit 1; fi
       - uses: actions/checkout@v4
         with:
           ref: master
           fetch-depth: 0
+          token: ${{ secrets.WASABI_SYNC_TOKEN }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
@@ -106,6 +112,3 @@ jobs:
           } > .build/pr.md
           gh pr create --base master --head "$branch" \
             --title "feat: wasabi v$V (Wazuh v$V)" --body-file .build/pr.md --label "$labels"
-
-          # GITHUB_TOKEN-created PRs don't trigger pull_request workflows.
-          gh workflow run ci.yaml --ref "$branch"

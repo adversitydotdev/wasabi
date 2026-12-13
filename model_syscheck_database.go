@@ -47,8 +47,11 @@ type SyscheckDatabase struct {
 	// Last modification date of the file
 	Mtime *string `json:"mtime,omitempty"`
 	// SHA256 checksum of the file
-	Sha256 *string `json:"sha256,omitempty"`
+	Sha256               *string `json:"sha256,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscheckDatabase SyscheckDatabase
 
 // NewSyscheckDatabase instantiates a new SyscheckDatabase object
 // This constructor will assign default values to properties that have it defined,
@@ -567,7 +570,46 @@ func (o SyscheckDatabase) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sha256) {
 		toSerialize["sha256"] = o.Sha256
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscheckDatabase) UnmarshalJSON(data []byte) (err error) {
+	varSyscheckDatabase := _SyscheckDatabase{}
+
+	err = json.Unmarshal(data, &varSyscheckDatabase)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscheckDatabase(varSyscheckDatabase)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "changes")
+		delete(additionalProperties, "sha1")
+		delete(additionalProperties, "file")
+		delete(additionalProperties, "md5")
+		delete(additionalProperties, "inode")
+		delete(additionalProperties, "uid")
+		delete(additionalProperties, "date")
+		delete(additionalProperties, "perm")
+		delete(additionalProperties, "gname")
+		delete(additionalProperties, "uname")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "gid")
+		delete(additionalProperties, "mtime")
+		delete(additionalProperties, "sha256")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscheckDatabase struct {

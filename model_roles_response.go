@@ -24,8 +24,11 @@ type RolesResponse struct {
 	// Role name
 	Name *string `json:"name,omitempty"`
 	// Role rule
-	Rule map[string]interface{} `json:"rule,omitempty"`
+	Rule                 map[string]interface{} `json:"rule,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RolesResponse RolesResponse
 
 // NewRolesResponse instantiates a new RolesResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o RolesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Rule) {
 		toSerialize["rule"] = o.Rule
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RolesResponse) UnmarshalJSON(data []byte) (err error) {
+	varRolesResponse := _RolesResponse{}
+
+	err = json.Unmarshal(data, &varRolesResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RolesResponse(varRolesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "rule")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRolesResponse struct {

@@ -32,8 +32,11 @@ type WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown struc
 	// Events discarded from remoted because the queue was full
 	Remote *int32 `json:"remote,omitempty"`
 	// Events discarded from syslog remoted because the queue was full
-	Syslog *int32 `json:"syslog,omitempty"`
+	Syslog               *int32 `json:"syslog,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown
 
 // NewWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown instantiates a new WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -342,7 +345,40 @@ func (o WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown) T
 	if !IsNil(o.Syslog) {
 		toSerialize["syslog"] = o.Syslog
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown := _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown(varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent")
+		delete(additionalProperties, "agentless")
+		delete(additionalProperties, "dbsync")
+		delete(additionalProperties, "integrations_breakdown")
+		delete(additionalProperties, "modules_breakdown")
+		delete(additionalProperties, "monitor")
+		delete(additionalProperties, "remote")
+		delete(additionalProperties, "syslog")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown struct {

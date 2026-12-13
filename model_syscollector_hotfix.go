@@ -21,8 +21,11 @@ var _ MappedNullable = &SyscollectorHotfix{}
 type SyscollectorHotfix struct {
 	Scan *ScanIdTime `json:"scan,omitempty"`
 	// Hotfixes for windows agents
-	Hotfix *string `json:"hotfix,omitempty"`
+	Hotfix               *string `json:"hotfix,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorHotfix SyscollectorHotfix
 
 // NewSyscollectorHotfix instantiates a new SyscollectorHotfix object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o SyscollectorHotfix) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Hotfix) {
 		toSerialize["hotfix"] = o.Hotfix
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorHotfix) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorHotfix := _SyscollectorHotfix{}
+
+	err = json.Unmarshal(data, &varSyscollectorHotfix)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorHotfix(varSyscollectorHotfix)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "hotfix")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorHotfix struct {

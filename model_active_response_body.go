@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,8 +23,9 @@ type ActiveResponseBody struct {
 	// Command arguments
 	Arguments []string `json:"arguments,omitempty"`
 	// Command running in the agent. If this value starts with `!`, then it refers to a script name instead of a command name
-	Command string                   `json:"command"`
-	Alert   *ActiveResponseBodyAlert `json:"alert,omitempty"`
+	Command              string                   `json:"command"`
+	Alert                *ActiveResponseBodyAlert `json:"alert,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ActiveResponseBody ActiveResponseBody
@@ -153,6 +153,11 @@ func (o ActiveResponseBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Alert) {
 		toSerialize["alert"] = o.Alert
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -180,15 +185,22 @@ func (o *ActiveResponseBody) UnmarshalJSON(data []byte) (err error) {
 
 	varActiveResponseBody := _ActiveResponseBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varActiveResponseBody)
+	err = json.Unmarshal(data, &varActiveResponseBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ActiveResponseBody(varActiveResponseBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "arguments")
+		delete(additionalProperties, "command")
+		delete(additionalProperties, "alert")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

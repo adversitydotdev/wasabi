@@ -19,10 +19,13 @@ var _ MappedNullable = &AgentsSummaryStatusConfiguration{}
 
 // AgentsSummaryStatusConfiguration struct for AgentsSummaryStatusConfiguration
 type AgentsSummaryStatusConfiguration struct {
-	Total     *int32 `json:"total,omitempty"`
-	Synced    *int32 `json:"synced,omitempty"`
-	NotSynced *int32 `json:"not_synced,omitempty"`
+	Total                *int32 `json:"total,omitempty"`
+	Synced               *int32 `json:"synced,omitempty"`
+	NotSynced            *int32 `json:"not_synced,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentsSummaryStatusConfiguration AgentsSummaryStatusConfiguration
 
 // NewAgentsSummaryStatusConfiguration instantiates a new AgentsSummaryStatusConfiguration object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o AgentsSummaryStatusConfiguration) ToMap() (map[string]interface{}, error
 	if !IsNil(o.NotSynced) {
 		toSerialize["not_synced"] = o.NotSynced
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentsSummaryStatusConfiguration) UnmarshalJSON(data []byte) (err error) {
+	varAgentsSummaryStatusConfiguration := _AgentsSummaryStatusConfiguration{}
+
+	err = json.Unmarshal(data, &varAgentsSummaryStatusConfiguration)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentsSummaryStatusConfiguration(varAgentsSummaryStatusConfiguration)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "synced")
+		delete(additionalProperties, "not_synced")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentsSummaryStatusConfiguration struct {

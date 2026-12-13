@@ -20,8 +20,11 @@ var _ MappedNullable = &ActiveResponseBodyAlert{}
 // ActiveResponseBodyAlert struct for ActiveResponseBodyAlert
 type ActiveResponseBodyAlert struct {
 	// Alert data depending on the active response command executed
-	Data map[string]interface{} `json:"data,omitempty"`
+	Data                 map[string]interface{} `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ActiveResponseBodyAlert ActiveResponseBodyAlert
 
 // NewActiveResponseBodyAlert instantiates a new ActiveResponseBodyAlert object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o ActiveResponseBodyAlert) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ActiveResponseBodyAlert) UnmarshalJSON(data []byte) (err error) {
+	varActiveResponseBodyAlert := _ActiveResponseBodyAlert{}
+
+	err = json.Unmarshal(data, &varActiveResponseBodyAlert)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ActiveResponseBodyAlert(varActiveResponseBodyAlert)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableActiveResponseBodyAlert struct {

@@ -19,9 +19,12 @@ var _ MappedNullable = &NodeHealthcheckName{}
 
 // NodeHealthcheckName struct for NodeHealthcheckName
 type NodeHealthcheckName struct {
-	Info   *NodeHealthcheckNameInfo   `json:"info,omitempty"`
-	Status *NodeHealthcheckNameStatus `json:"status,omitempty"`
+	Info                 *NodeHealthcheckNameInfo   `json:"info,omitempty"`
+	Status               *NodeHealthcheckNameStatus `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckName NodeHealthcheckName
 
 // NewNodeHealthcheckName instantiates a new NodeHealthcheckName object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o NodeHealthcheckName) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckName) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckName := _NodeHealthcheckName{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckName)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckName(varNodeHealthcheckName)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "info")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckName struct {

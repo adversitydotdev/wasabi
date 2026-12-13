@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetAgentSummaryStatus200Res
 // ApiControllersAgentControllerGetAgentSummaryStatus200Response struct for ApiControllersAgentControllerGetAgentSummaryStatus200Response
 type ApiControllersAgentControllerGetAgentSummaryStatus200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string              `json:"message,omitempty"`
-	Data    *AgentsSummaryStatus `json:"data,omitempty"`
+	Message              *string              `json:"message,omitempty"`
+	Data                 *AgentsSummaryStatus `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetAgentSummaryStatus200Response ApiControllersAgentControllerGetAgentSummaryStatus200Response
 
 // NewApiControllersAgentControllerGetAgentSummaryStatus200Response instantiates a new ApiControllersAgentControllerGetAgentSummaryStatus200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetAgentSummaryStatus200Response) ToMap() (
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetAgentSummaryStatus200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetAgentSummaryStatus200Response := _ApiControllersAgentControllerGetAgentSummaryStatus200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetAgentSummaryStatus200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetAgentSummaryStatus200Response(varApiControllersAgentControllerGetAgentSummaryStatus200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetAgentSummaryStatus200Response struct {

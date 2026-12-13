@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetAgents200Response{}
 // ApiControllersAgentControllerGetAgents200Response struct for ApiControllersAgentControllerGetAgents200Response
 type ApiControllersAgentControllerGetAgents200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                 `json:"message,omitempty"`
-	Data    *AllItemsResponseAgents `json:"data,omitempty"`
+	Message              *string                 `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgents `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetAgents200Response ApiControllersAgentControllerGetAgents200Response
 
 // NewApiControllersAgentControllerGetAgents200Response instantiates a new ApiControllersAgentControllerGetAgents200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetAgents200Response) ToMap() (map[string]i
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetAgents200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetAgents200Response := _ApiControllersAgentControllerGetAgents200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetAgents200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetAgents200Response(varApiControllersAgentControllerGetAgents200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetAgents200Response struct {

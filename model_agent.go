@@ -48,8 +48,11 @@ type Agent struct {
 	// Agent connection status code
 	StatusCode *int32 `json:"status_code,omitempty"`
 	// Agent groups configuration sync status
-	GroupConfigStatus *string `json:"group_config_status,omitempty"`
+	GroupConfigStatus    *string `json:"group_config_status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _Agent Agent
 
 // NewAgent instantiates a new Agent object
 // This constructor will assign default values to properties that have it defined,
@@ -642,7 +645,48 @@ func (o Agent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GroupConfigStatus) {
 		toSerialize["group_config_status"] = o.GroupConfigStatus
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *Agent) UnmarshalJSON(data []byte) (err error) {
+	varAgent := _Agent{}
+
+	err = json.Unmarshal(data, &varAgent)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Agent(varAgent)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "configSum")
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "mergedSum")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "registerIP")
+		delete(additionalProperties, "manager")
+		delete(additionalProperties, "node_name")
+		delete(additionalProperties, "dateAdd")
+		delete(additionalProperties, "lastKeepAlive")
+		delete(additionalProperties, "os")
+		delete(additionalProperties, "status_code")
+		delete(additionalProperties, "group_config_status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgent struct {

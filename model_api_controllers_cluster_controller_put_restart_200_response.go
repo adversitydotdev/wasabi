@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerPutRestart200Response{}
 // ApiControllersClusterControllerPutRestart200Response struct for ApiControllersClusterControllerPutRestart200Response
 type ApiControllersClusterControllerPutRestart200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                  `json:"message,omitempty"`
-	Data    *AllItemsResponseNodeIDs `json:"data,omitempty"`
+	Message              *string                  `json:"message,omitempty"`
+	Data                 *AllItemsResponseNodeIDs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerPutRestart200Response ApiControllersClusterControllerPutRestart200Response
 
 // NewApiControllersClusterControllerPutRestart200Response instantiates a new ApiControllersClusterControllerPutRestart200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerPutRestart200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerPutRestart200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerPutRestart200Response := _ApiControllersClusterControllerPutRestart200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerPutRestart200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerPutRestart200Response(varApiControllersClusterControllerPutRestart200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerPutRestart200Response struct {

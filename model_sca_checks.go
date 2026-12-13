@@ -44,8 +44,11 @@ type SCAChecks struct {
 	// A brief description of what is being checked
 	Title *string `json:"title,omitempty"`
 	// Specify how rule results are aggregated in order to calculate the final value of a check
-	Condition *string `json:"condition,omitempty"`
+	Condition            *string `json:"condition,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SCAChecks SCAChecks
 
 // NewSCAChecks instantiates a new SCAChecks object
 // This constructor will assign default values to properties that have it defined,
@@ -529,7 +532,45 @@ func (o SCAChecks) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Condition) {
 		toSerialize["condition"] = o.Condition
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SCAChecks) UnmarshalJSON(data []byte) (err error) {
+	varSCAChecks := _SCAChecks{}
+
+	err = json.Unmarshal(data, &varSCAChecks)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SCAChecks(varSCAChecks)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "directory")
+		delete(additionalProperties, "file")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "policy_id")
+		delete(additionalProperties, "process")
+		delete(additionalProperties, "rationale")
+		delete(additionalProperties, "references")
+		delete(additionalProperties, "registry")
+		delete(additionalProperties, "remediation")
+		delete(additionalProperties, "result")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "condition")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSCAChecks struct {

@@ -26,8 +26,11 @@ type WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecod
 	// MacOS events collected by logcollector (this agent)
 	Macos *int32 `json:"macos,omitempty"`
 	// Other events collected by logcollector (this agent)
-	Others *int32 `json:"others,omitempty"`
+	Others               *int32 `json:"others,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDe
 	if !IsNil(o.Others) {
 		toSerialize["others"] = o.Others
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown := _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown(varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "eventchannel")
+		delete(additionalProperties, "eventlog")
+		delete(additionalProperties, "macos")
+		delete(additionalProperties, "others")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown struct {

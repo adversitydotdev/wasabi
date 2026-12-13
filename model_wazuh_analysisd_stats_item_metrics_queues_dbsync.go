@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesDbsync struct {
 	// DBsync messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the dbsync queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesDbsync WazuhAnalysisdStatsItemMetricsQueuesDbsync
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesDbsync instantiates a new WazuhAnalysisdStatsItemMetricsQueuesDbsync object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesDbsync) ToMap() (map[string]interfac
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesDbsync) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesDbsync := _WazuhAnalysisdStatsItemMetricsQueuesDbsync{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesDbsync)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesDbsync(varWazuhAnalysisdStatsItemMetricsQueuesDbsync)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesDbsync struct {

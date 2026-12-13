@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetAgentFields200Response{}
 // ApiControllersAgentControllerGetAgentFields200Response struct for ApiControllersAgentControllerGetAgentFields200Response
 type ApiControllersAgentControllerGetAgentFields200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                         `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentsDistinct `json:"data,omitempty"`
+	Message              *string                         `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentsDistinct `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetAgentFields200Response ApiControllersAgentControllerGetAgentFields200Response
 
 // NewApiControllersAgentControllerGetAgentFields200Response instantiates a new ApiControllersAgentControllerGetAgentFields200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetAgentFields200Response) ToMap() (map[str
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetAgentFields200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetAgentFields200Response := _ApiControllersAgentControllerGetAgentFields200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetAgentFields200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetAgentFields200Response(varApiControllersAgentControllerGetAgentFields200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetAgentFields200Response struct {

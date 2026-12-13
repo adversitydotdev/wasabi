@@ -22,8 +22,11 @@ type RulesetFile struct {
 	// Name of the file
 	Filename *string `json:"filename,omitempty"`
 	// Folder path where the file is located. This path is relative to the Wazuh installation path
-	RelativeDirname *string `json:"relative_dirname,omitempty"`
+	RelativeDirname      *string `json:"relative_dirname,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RulesetFile RulesetFile
 
 // NewRulesetFile instantiates a new RulesetFile object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o RulesetFile) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RelativeDirname) {
 		toSerialize["relative_dirname"] = o.RelativeDirname
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RulesetFile) UnmarshalJSON(data []byte) (err error) {
+	varRulesetFile := _RulesetFile{}
+
+	err = json.Unmarshal(data, &varRulesetFile)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RulesetFile(varRulesetFile)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filename")
+		delete(additionalProperties, "relative_dirname")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRulesetFile struct {

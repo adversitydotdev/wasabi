@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,8 +27,9 @@ type AgentInsertBody struct {
 	// Agent name
 	Name string `json:"name"`
 	// If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY
-	Ip    *string           `json:"ip,omitempty"`
-	Force *AgentInsertForce `json:"force,omitempty"`
+	Ip                   *string           `json:"ip,omitempty"`
+	Force                *AgentInsertForce `json:"force,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgentInsertBody AgentInsertBody
@@ -227,6 +227,11 @@ func (o AgentInsertBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Force) {
 		toSerialize["force"] = o.Force
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -254,15 +259,24 @@ func (o *AgentInsertBody) UnmarshalJSON(data []byte) (err error) {
 
 	varAgentInsertBody := _AgentInsertBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgentInsertBody)
+	err = json.Unmarshal(data, &varAgentInsertBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgentInsertBody(varAgentInsertBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "force")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

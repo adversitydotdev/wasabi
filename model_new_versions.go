@@ -29,8 +29,11 @@ type NewVersions struct {
 	LastAvailableMinor *NewVersionsLastAvailableMinor `json:"last_available_minor,omitempty"`
 	LastAvailablePatch *NewVersionsLastAvailablePatch `json:"last_available_patch,omitempty"`
 	// Identifier of the Wazuh instance
-	Uuid *string `json:"uuid,omitempty"`
+	Uuid                 *string `json:"uuid,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NewVersions NewVersions
 
 // NewNewVersions instantiates a new NewVersions object
 // This constructor will assign default values to properties that have it defined,
@@ -304,7 +307,39 @@ func (o NewVersions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Uuid) {
 		toSerialize["uuid"] = o.Uuid
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NewVersions) UnmarshalJSON(data []byte) (err error) {
+	varNewVersions := _NewVersions{}
+
+	err = json.Unmarshal(data, &varNewVersions)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NewVersions(varNewVersions)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "last_check_date")
+		delete(additionalProperties, "current_version")
+		delete(additionalProperties, "update_check")
+		delete(additionalProperties, "last_available_major")
+		delete(additionalProperties, "last_available_minor")
+		delete(additionalProperties, "last_available_patch")
+		delete(additionalProperties, "uuid")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNewVersions struct {

@@ -29,8 +29,11 @@ type SyscollectorProtocol struct {
 	// Protocol of the interface data
 	Type *string `json:"type,omitempty"`
 	// Agent ID
-	AgentId *string `json:"agent_id,omitempty"`
+	AgentId              *string `json:"agent_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorProtocol SyscollectorProtocol
 
 // NewSyscollectorProtocol instantiates a new SyscollectorProtocol object
 // This constructor will assign default values to properties that have it defined,
@@ -269,7 +272,38 @@ func (o SyscollectorProtocol) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agent_id"] = o.AgentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorProtocol) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorProtocol := _SyscollectorProtocol{}
+
+	err = json.Unmarshal(data, &varSyscollectorProtocol)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorProtocol(varSyscollectorProtocol)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "dhcp")
+		delete(additionalProperties, "gateway")
+		delete(additionalProperties, "iface")
+		delete(additionalProperties, "scan_id")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "agent_id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorProtocol struct {

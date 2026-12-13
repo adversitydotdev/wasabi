@@ -24,8 +24,11 @@ type DecoderFile struct {
 	// Folder path where the file is located. This path is relative to the Wazuh installation path
 	RelativeDirname *string `json:"relative_dirname,omitempty"`
 	// Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration
-	Status *string `json:"status,omitempty"`
+	Status               *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _DecoderFile DecoderFile
 
 // NewDecoderFile instantiates a new DecoderFile object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o DecoderFile) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *DecoderFile) UnmarshalJSON(data []byte) (err error) {
+	varDecoderFile := _DecoderFile{}
+
+	err = json.Unmarshal(data, &varDecoderFile)
+
+	if err != nil {
+		return err
+	}
+
+	*o = DecoderFile(varDecoderFile)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filename")
+		delete(additionalProperties, "relative_dirname")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableDecoderFile struct {

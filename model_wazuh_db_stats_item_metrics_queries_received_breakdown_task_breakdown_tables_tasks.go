@@ -19,15 +19,18 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreak
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks struct {
-	DeleteOld           *int32 `json:"delete_old,omitempty"`
-	SetTimeout          *int32 `json:"set_timeout,omitempty"`
-	Upgrade             *int32 `json:"upgrade,omitempty"`
-	UpgradeCancelTasks  *int32 `json:"upgrade_cancel_tasks,omitempty"`
-	UpgradeCustom       *int32 `json:"upgrade_custom,omitempty"`
-	UpgradeGetStatus    *int32 `json:"upgrade_get_status,omitempty"`
-	UpgradeResult       *int32 `json:"upgrade_result,omitempty"`
-	UpgradeUpdateStatus *int32 `json:"upgrade_update_status,omitempty"`
+	DeleteOld            *int32 `json:"delete_old,omitempty"`
+	SetTimeout           *int32 `json:"set_timeout,omitempty"`
+	Upgrade              *int32 `json:"upgrade,omitempty"`
+	UpgradeCancelTasks   *int32 `json:"upgrade_cancel_tasks,omitempty"`
+	UpgradeCustom        *int32 `json:"upgrade_custom,omitempty"`
+	UpgradeGetStatus     *int32 `json:"upgrade_get_status,omitempty"`
+	UpgradeResult        *int32 `json:"upgrade_result,omitempty"`
+	UpgradeUpdateStatus  *int32 `json:"upgrade_update_status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks object
 // This constructor will assign default values to properties that have it defined,
@@ -336,7 +339,40 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks)
 	if !IsNil(o.UpgradeUpdateStatus) {
 		toSerialize["upgrade_update_status"] = o.UpgradeUpdateStatus
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "delete_old")
+		delete(additionalProperties, "set_timeout")
+		delete(additionalProperties, "upgrade")
+		delete(additionalProperties, "upgrade_cancel_tasks")
+		delete(additionalProperties, "upgrade_custom")
+		delete(additionalProperties, "upgrade_get_status")
+		delete(additionalProperties, "upgrade_result")
+		delete(additionalProperties, "upgrade_update_status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks struct {

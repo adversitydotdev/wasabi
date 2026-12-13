@@ -13,7 +13,6 @@ package api
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
 // AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems - struct for AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems
@@ -39,52 +38,62 @@ func WazuhRemotedStatsAgentsItemAsAllItemsResponseWazuhDaemonStatsAgentsAllOfAff
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into WazuhAnalysisdStatsAgentsItem
-	err = newStrictDecoder(data).Decode(&dst.WazuhAnalysisdStatsAgentsItem)
-	if err == nil {
-		jsonWazuhAnalysisdStatsAgentsItem, _ := json.Marshal(dst.WazuhAnalysisdStatsAgentsItem)
-		if string(jsonWazuhAnalysisdStatsAgentsItem) == "{}" { // empty struct
+	// use discriminator value to speed up the lookup
+	var jsonDict map[string]interface{}
+	err = newStrictDecoder(data).Decode(&jsonDict)
+	if err != nil {
+		return fmt.Errorf("failed to unmarshal JSON into map for the discriminator lookup")
+	}
+
+	// check if the discriminator value is 'wazuh-analysisd'
+	if jsonDict["name"] == "wazuh-analysisd" {
+		// try to unmarshal JSON data into WazuhAnalysisdStatsAgentsItem
+		err = json.Unmarshal(data, &dst.WazuhAnalysisdStatsAgentsItem)
+		if err == nil {
+			return nil // data stored in dst.WazuhAnalysisdStatsAgentsItem, return on the first match
+		} else {
 			dst.WazuhAnalysisdStatsAgentsItem = nil
-		} else {
-			if err = validator.Validate(dst.WazuhAnalysisdStatsAgentsItem); err != nil {
-				dst.WazuhAnalysisdStatsAgentsItem = nil
-			} else {
-				match++
-			}
+			return fmt.Errorf("failed to unmarshal AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems as WazuhAnalysisdStatsAgentsItem: %s", err.Error())
 		}
-	} else {
-		dst.WazuhAnalysisdStatsAgentsItem = nil
 	}
 
-	// try to unmarshal data into WazuhRemotedStatsAgentsItem
-	err = newStrictDecoder(data).Decode(&dst.WazuhRemotedStatsAgentsItem)
-	if err == nil {
-		jsonWazuhRemotedStatsAgentsItem, _ := json.Marshal(dst.WazuhRemotedStatsAgentsItem)
-		if string(jsonWazuhRemotedStatsAgentsItem) == "{}" { // empty struct
+	// check if the discriminator value is 'wazuh-remoted'
+	if jsonDict["name"] == "wazuh-remoted" {
+		// try to unmarshal JSON data into WazuhRemotedStatsAgentsItem
+		err = json.Unmarshal(data, &dst.WazuhRemotedStatsAgentsItem)
+		if err == nil {
+			return nil // data stored in dst.WazuhRemotedStatsAgentsItem, return on the first match
+		} else {
 			dst.WazuhRemotedStatsAgentsItem = nil
-		} else {
-			if err = validator.Validate(dst.WazuhRemotedStatsAgentsItem); err != nil {
-				dst.WazuhRemotedStatsAgentsItem = nil
-			} else {
-				match++
-			}
+			return fmt.Errorf("failed to unmarshal AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems as WazuhRemotedStatsAgentsItem: %s", err.Error())
 		}
-	} else {
-		dst.WazuhRemotedStatsAgentsItem = nil
 	}
 
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.WazuhAnalysisdStatsAgentsItem = nil
-		dst.WazuhRemotedStatsAgentsItem = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		return fmt.Errorf("data failed to match schemas in oneOf(AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems)")
+	// check if the discriminator value is 'WazuhAnalysisdStatsAgentsItem'
+	if jsonDict["name"] == "WazuhAnalysisdStatsAgentsItem" {
+		// try to unmarshal JSON data into WazuhAnalysisdStatsAgentsItem
+		err = json.Unmarshal(data, &dst.WazuhAnalysisdStatsAgentsItem)
+		if err == nil {
+			return nil // data stored in dst.WazuhAnalysisdStatsAgentsItem, return on the first match
+		} else {
+			dst.WazuhAnalysisdStatsAgentsItem = nil
+			return fmt.Errorf("failed to unmarshal AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems as WazuhAnalysisdStatsAgentsItem: %s", err.Error())
+		}
 	}
+
+	// check if the discriminator value is 'WazuhRemotedStatsAgentsItem'
+	if jsonDict["name"] == "WazuhRemotedStatsAgentsItem" {
+		// try to unmarshal JSON data into WazuhRemotedStatsAgentsItem
+		err = json.Unmarshal(data, &dst.WazuhRemotedStatsAgentsItem)
+		if err == nil {
+			return nil // data stored in dst.WazuhRemotedStatsAgentsItem, return on the first match
+		} else {
+			dst.WazuhRemotedStatsAgentsItem = nil
+			return fmt.Errorf("failed to unmarshal AllItemsResponseWazuhDaemonStatsAgentsAllOfAffectedItems as WazuhRemotedStatsAgentsItem: %s", err.Error())
+		}
+	}
+
+	return nil
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON

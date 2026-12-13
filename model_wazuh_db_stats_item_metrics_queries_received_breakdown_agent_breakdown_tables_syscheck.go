@@ -19,12 +19,15 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck struct {
-	FimFile          *int32 `json:"fim_file,omitempty"`
-	FimRegistry      *int32 `json:"fim_registry,omitempty"`
-	FimRegistryKey   *int32 `json:"fim_registry_key,omitempty"`
-	FimRegistryValue *int32 `json:"fim_registry_value,omitempty"`
-	Syscheck         *int32 `json:"syscheck,omitempty"`
+	FimFile              *int32 `json:"fim_file,omitempty"`
+	FimRegistry          *int32 `json:"fim_registry,omitempty"`
+	FimRegistryKey       *int32 `json:"fim_registry_key,omitempty"`
+	FimRegistryValue     *int32 `json:"fim_registry_value,omitempty"`
+	Syscheck             *int32 `json:"syscheck,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck object
 // This constructor will assign default values to properties that have it defined,
@@ -228,7 +231,37 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSysch
 	if !IsNil(o.Syscheck) {
 		toSerialize["syscheck"] = o.Syscheck
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "fim_file")
+		delete(additionalProperties, "fim_registry")
+		delete(additionalProperties, "fim_registry_key")
+		delete(additionalProperties, "fim_registry_value")
+		delete(additionalProperties, "syscheck")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck struct {

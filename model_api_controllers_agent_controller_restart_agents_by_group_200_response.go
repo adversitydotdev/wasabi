@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerRestartAgentsByGroup200Resp
 // ApiControllersAgentControllerRestartAgentsByGroup200Response struct for ApiControllersAgentControllerRestartAgentsByGroup200Response
 type ApiControllersAgentControllerRestartAgentsByGroup200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerRestartAgentsByGroup200Response ApiControllersAgentControllerRestartAgentsByGroup200Response
 
 // NewApiControllersAgentControllerRestartAgentsByGroup200Response instantiates a new ApiControllersAgentControllerRestartAgentsByGroup200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerRestartAgentsByGroup200Response) ToMap() (m
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerRestartAgentsByGroup200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerRestartAgentsByGroup200Response := _ApiControllersAgentControllerRestartAgentsByGroup200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerRestartAgentsByGroup200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerRestartAgentsByGroup200Response(varApiControllersAgentControllerRestartAgentsByGroup200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerRestartAgentsByGroup200Response struct {

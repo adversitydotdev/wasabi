@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetInfoNode200Response{}
 // ApiControllersClusterControllerGetInfoNode200Response struct for ApiControllersClusterControllerGetInfoNode200Response
 type ApiControllersClusterControllerGetInfoNode200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string    `json:"message,omitempty"`
-	Data    *WazuhInfo `json:"data,omitempty"`
+	Message              *string    `json:"message,omitempty"`
+	Data                 *WazuhInfo `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetInfoNode200Response ApiControllersClusterControllerGetInfoNode200Response
 
 // NewApiControllersClusterControllerGetInfoNode200Response instantiates a new ApiControllersClusterControllerGetInfoNode200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetInfoNode200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetInfoNode200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetInfoNode200Response := _ApiControllersClusterControllerGetInfoNode200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetInfoNode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetInfoNode200Response(varApiControllersClusterControllerGetInfoNode200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetInfoNode200Response struct {

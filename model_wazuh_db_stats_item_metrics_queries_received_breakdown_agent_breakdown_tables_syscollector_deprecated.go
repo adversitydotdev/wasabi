@@ -19,16 +19,19 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated struct {
-	Hardware *int32 `json:"hardware,omitempty"`
-	Hotfix   *int32 `json:"hotfix,omitempty"`
-	Netaddr  *int32 `json:"netaddr,omitempty"`
-	Netinfo  *int32 `json:"netinfo,omitempty"`
-	Netproto *int32 `json:"netproto,omitempty"`
-	Osinfo   *int32 `json:"osinfo,omitempty"`
-	Package  *int32 `json:"package,omitempty"`
-	Port     *int32 `json:"port,omitempty"`
-	Process  *int32 `json:"process,omitempty"`
+	Hardware             *int32 `json:"hardware,omitempty"`
+	Hotfix               *int32 `json:"hotfix,omitempty"`
+	Netaddr              *int32 `json:"netaddr,omitempty"`
+	Netinfo              *int32 `json:"netinfo,omitempty"`
+	Netproto             *int32 `json:"netproto,omitempty"`
+	Osinfo               *int32 `json:"osinfo,omitempty"`
+	Package              *int32 `json:"package,omitempty"`
+	Port                 *int32 `json:"port,omitempty"`
+	Process              *int32 `json:"process,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated object
 // This constructor will assign default values to properties that have it defined,
@@ -372,7 +375,41 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSysco
 	if !IsNil(o.Process) {
 		toSerialize["process"] = o.Process
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "hardware")
+		delete(additionalProperties, "hotfix")
+		delete(additionalProperties, "netaddr")
+		delete(additionalProperties, "netinfo")
+		delete(additionalProperties, "netproto")
+		delete(additionalProperties, "osinfo")
+		delete(additionalProperties, "package")
+		delete(additionalProperties, "port")
+		delete(additionalProperties, "process")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated struct {

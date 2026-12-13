@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetConfigurationNode200Re
 // ApiControllersClusterControllerGetConfigurationNode200Response struct for ApiControllersClusterControllerGetConfigurationNode200Response
 type ApiControllersClusterControllerGetConfigurationNode200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                    `json:"message,omitempty"`
-	Data    *WazuhManagerConfiguration `json:"data,omitempty"`
+	Message              *string                    `json:"message,omitempty"`
+	Data                 *WazuhManagerConfiguration `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetConfigurationNode200Response ApiControllersClusterControllerGetConfigurationNode200Response
 
 // NewApiControllersClusterControllerGetConfigurationNode200Response instantiates a new ApiControllersClusterControllerGetConfigurationNode200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetConfigurationNode200Response) ToMap() 
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetConfigurationNode200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetConfigurationNode200Response := _ApiControllersClusterControllerGetConfigurationNode200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetConfigurationNode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetConfigurationNode200Response(varApiControllersClusterControllerGetConfigurationNode200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetConfigurationNode200Response struct {

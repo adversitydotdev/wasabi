@@ -22,8 +22,11 @@ type GroupFiles struct {
 	// File name
 	Filename *string `json:"filename,omitempty"`
 	// File content hash
-	Hash *string `json:"hash,omitempty"`
+	Hash                 *string `json:"hash,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GroupFiles GroupFiles
 
 // NewGroupFiles instantiates a new GroupFiles object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o GroupFiles) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Hash) {
 		toSerialize["hash"] = o.Hash
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GroupFiles) UnmarshalJSON(data []byte) (err error) {
+	varGroupFiles := _GroupFiles{}
+
+	err = json.Unmarshal(data, &varGroupFiles)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GroupFiles(varGroupFiles)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filename")
+		delete(additionalProperties, "hash")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGroupFiles struct {

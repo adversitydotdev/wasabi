@@ -24,8 +24,11 @@ type GroupConfigurationFilters struct {
 	// The name of the agent where that configuration is being applied
 	Name *string `json:"name,omitempty"`
 	// Profile name. Any agent configured to use the defined profile may use the block
-	Profile *string `json:"profile,omitempty"`
+	Profile              *string `json:"profile,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _GroupConfigurationFilters GroupConfigurationFilters
 
 // NewGroupConfigurationFilters instantiates a new GroupConfigurationFilters object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o GroupConfigurationFilters) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Profile) {
 		toSerialize["profile"] = o.Profile
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *GroupConfigurationFilters) UnmarshalJSON(data []byte) (err error) {
+	varGroupConfigurationFilters := _GroupConfigurationFilters{}
+
+	err = json.Unmarshal(data, &varGroupConfigurationFilters)
+
+	if err != nil {
+		return err
+	}
+
+	*o = GroupConfigurationFilters(varGroupConfigurationFilters)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "os")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "profile")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableGroupConfigurationFilters struct {

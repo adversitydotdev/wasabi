@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &AgentIdKey{}
 // AgentIdKey struct for AgentIdKey
 type AgentIdKey struct {
 	// Agent ID
-	Id  string `json:"id"`
-	Key string `json:"key"`
+	Id                   string `json:"id"`
+	Key                  string `json:"key"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgentIdKey AgentIdKey
@@ -107,6 +107,11 @@ func (o AgentIdKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
 	toSerialize["key"] = o.Key
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *AgentIdKey) UnmarshalJSON(data []byte) (err error) {
 
 	varAgentIdKey := _AgentIdKey{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgentIdKey)
+	err = json.Unmarshal(data, &varAgentIdKey)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgentIdKey(varAgentIdKey)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "key")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

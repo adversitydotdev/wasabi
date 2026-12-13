@@ -19,8 +19,11 @@ var _ MappedNullable = &ApiControllersSecurityControllerUpdateUserRequest{}
 
 // ApiControllersSecurityControllerUpdateUserRequest struct for ApiControllersSecurityControllerUpdateUserRequest
 type ApiControllersSecurityControllerUpdateUserRequest struct {
-	Password *string `json:"password,omitempty"`
+	Password             *string `json:"password,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerUpdateUserRequest ApiControllersSecurityControllerUpdateUserRequest
 
 // NewApiControllersSecurityControllerUpdateUserRequest instantiates a new ApiControllersSecurityControllerUpdateUserRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiControllersSecurityControllerUpdateUserRequest) ToMap() (map[string]i
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerUpdateUserRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerUpdateUserRequest := _ApiControllersSecurityControllerUpdateUserRequest{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerUpdateUserRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerUpdateUserRequest(varApiControllersSecurityControllerUpdateUserRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "password")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerUpdateUserRequest struct {

@@ -19,11 +19,14 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup struct {
-	DeleteGroup      *int32 `json:"delete-group,omitempty"`
-	FindGroup        *int32 `json:"find-group,omitempty"`
-	InsertAgentGroup *int32 `json:"insert-agent-group,omitempty"`
-	SelectGroups     *int32 `json:"select-groups,omitempty"`
+	DeleteGroup          *int32 `json:"delete-group,omitempty"`
+	FindGroup            *int32 `json:"find-group,omitempty"`
+	InsertAgentGroup     *int32 `json:"insert-agent-group,omitempty"`
+	SelectGroups         *int32 `json:"select-groups,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGrou
 	if !IsNil(o.SelectGroups) {
 		toSerialize["select-groups"] = o.SelectGroups
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "delete-group")
+		delete(additionalProperties, "find-group")
+		delete(additionalProperties, "insert-agent-group")
+		delete(additionalProperties, "select-groups")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup struct {

@@ -32,9 +32,12 @@ type WazuhDBStatsItemMetricsTimeExecutionBreakdown struct {
 	Task          *int32                                                      `json:"task,omitempty"`
 	TaskBreakdown *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown `json:"task_breakdown,omitempty"`
 	// Time taken by all wazuhdb queries (milliseconds)
-	Wazuhdb          *int32                                                         `json:"wazuhdb,omitempty"`
-	WazuhdbBreakdown *WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown `json:"wazuhdb_breakdown,omitempty"`
+	Wazuhdb              *int32                                                         `json:"wazuhdb,omitempty"`
+	WazuhdbBreakdown     *WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown `json:"wazuhdb_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdown WazuhDBStatsItemMetricsTimeExecutionBreakdown
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdown instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -413,7 +416,42 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdown) ToMap() (map[string]inter
 	if !IsNil(o.WazuhdbBreakdown) {
 		toSerialize["wazuhdb_breakdown"] = o.WazuhdbBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdown := _WazuhDBStatsItemMetricsTimeExecutionBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdown(varWazuhDBStatsItemMetricsTimeExecutionBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent")
+		delete(additionalProperties, "agent_breakdown")
+		delete(additionalProperties, "global")
+		delete(additionalProperties, "global_breakdown")
+		delete(additionalProperties, "mitre")
+		delete(additionalProperties, "mitre_breakdown")
+		delete(additionalProperties, "task")
+		delete(additionalProperties, "task_breakdown")
+		delete(additionalProperties, "wazuhdb")
+		delete(additionalProperties, "wazuhdb_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdown struct {

@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type LogtestRequest struct {
 	// Path string
 	Location string `json:"location"`
 	// Event to look for
-	Event string `json:"event"`
+	Event                string `json:"event"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _LogtestRequest LogtestRequest
@@ -173,6 +173,11 @@ func (o LogtestRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["log_format"] = o.LogFormat
 	toSerialize["location"] = o.Location
 	toSerialize["event"] = o.Event
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -202,15 +207,23 @@ func (o *LogtestRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varLogtestRequest := _LogtestRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLogtestRequest)
+	err = json.Unmarshal(data, &varLogtestRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = LogtestRequest(varLogtestRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "token")
+		delete(additionalProperties, "log_format")
+		delete(additionalProperties, "location")
+		delete(additionalProperties, "event")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

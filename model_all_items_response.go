@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type AllItemsResponse struct {
 	// List of items that have failed applying the requested operation
 	FailedItems []SimpleApiError `json:"failed_items"`
 	// Number of items that have failed applying the requested operation
-	TotalFailedItems int32 `json:"total_failed_items"`
+	TotalFailedItems     int32 `json:"total_failed_items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllItemsResponse AllItemsResponse
@@ -136,6 +136,11 @@ func (o AllItemsResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["total_affected_items"] = o.TotalAffectedItems
 	toSerialize["failed_items"] = o.FailedItems
 	toSerialize["total_failed_items"] = o.TotalFailedItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *AllItemsResponse) UnmarshalJSON(data []byte) (err error) {
 
 	varAllItemsResponse := _AllItemsResponse{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllItemsResponse)
+	err = json.Unmarshal(data, &varAllItemsResponse)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllItemsResponse(varAllItemsResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total_affected_items")
+		delete(additionalProperties, "failed_items")
+		delete(additionalProperties, "total_failed_items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

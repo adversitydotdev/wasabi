@@ -20,8 +20,11 @@ var _ MappedNullable = &RolesRequestNoRequired{}
 // RolesRequestNoRequired struct for RolesRequestNoRequired
 type RolesRequestNoRequired struct {
 	// Role name
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RolesRequestNoRequired RolesRequestNoRequired
 
 // NewRolesRequestNoRequired instantiates a new RolesRequestNoRequired object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o RolesRequestNoRequired) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RolesRequestNoRequired) UnmarshalJSON(data []byte) (err error) {
+	varRolesRequestNoRequired := _RolesRequestNoRequired{}
+
+	err = json.Unmarshal(data, &varRolesRequestNoRequired)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RolesRequestNoRequired(varRolesRequestNoRequired)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRolesRequestNoRequired struct {

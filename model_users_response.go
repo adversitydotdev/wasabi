@@ -25,8 +25,11 @@ type UsersResponse struct {
 	// Flag to enable the user to log in using authorization context
 	AllowRunAs *bool `json:"allow_run_as,omitempty"`
 	// User's roles
-	Roles []string `json:"roles,omitempty"`
+	Roles                []int32 `json:"roles,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _UsersResponse UsersResponse
 
 // NewUsersResponse instantiates a new UsersResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -142,9 +145,9 @@ func (o *UsersResponse) SetAllowRunAs(v bool) {
 }
 
 // GetRoles returns the Roles field value if set, zero value otherwise.
-func (o *UsersResponse) GetRoles() []string {
+func (o *UsersResponse) GetRoles() []int32 {
 	if o == nil || IsNil(o.Roles) {
-		var ret []string
+		var ret []int32
 		return ret
 	}
 	return o.Roles
@@ -152,7 +155,7 @@ func (o *UsersResponse) GetRoles() []string {
 
 // GetRolesOk returns a tuple with the Roles field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UsersResponse) GetRolesOk() ([]string, bool) {
+func (o *UsersResponse) GetRolesOk() ([]int32, bool) {
 	if o == nil || IsNil(o.Roles) {
 		return nil, false
 	}
@@ -168,8 +171,8 @@ func (o *UsersResponse) HasRoles() bool {
 	return false
 }
 
-// SetRoles gets a reference to the given []string and assigns it to the Roles field.
-func (o *UsersResponse) SetRoles(v []string) {
+// SetRoles gets a reference to the given []int32 and assigns it to the Roles field.
+func (o *UsersResponse) SetRoles(v []int32) {
 	o.Roles = v
 }
 
@@ -195,7 +198,36 @@ func (o UsersResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Roles) {
 		toSerialize["roles"] = o.Roles
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *UsersResponse) UnmarshalJSON(data []byte) (err error) {
+	varUsersResponse := _UsersResponse{}
+
+	err = json.Unmarshal(data, &varUsersResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = UsersResponse(varUsersResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "allow_run_as")
+		delete(additionalProperties, "roles")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableUsersResponse struct {

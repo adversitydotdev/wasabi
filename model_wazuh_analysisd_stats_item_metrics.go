@@ -19,11 +19,14 @@ var _ MappedNullable = &WazuhAnalysisdStatsItemMetrics{}
 
 // WazuhAnalysisdStatsItemMetrics struct for WazuhAnalysisdStatsItemMetrics
 type WazuhAnalysisdStatsItemMetrics struct {
-	Bytes  *WazuhAnalysisdStatsItemMetricsBytes  `json:"bytes,omitempty"`
-	Eps    *WazuhAnalysisdStatsItemMetricsEps    `json:"eps,omitempty"`
-	Events *WazuhAnalysisdStatsItemMetricsEvents `json:"events,omitempty"`
-	Queues *WazuhAnalysisdStatsItemMetricsQueues `json:"queues,omitempty"`
+	Bytes                *WazuhAnalysisdStatsItemMetricsBytes  `json:"bytes,omitempty"`
+	Eps                  *WazuhAnalysisdStatsItemMetricsEps    `json:"eps,omitempty"`
+	Events               *WazuhAnalysisdStatsItemMetricsEvents `json:"events,omitempty"`
+	Queues               *WazuhAnalysisdStatsItemMetricsQueues `json:"queues,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetrics WazuhAnalysisdStatsItemMetrics
 
 // NewWazuhAnalysisdStatsItemMetrics instantiates a new WazuhAnalysisdStatsItemMetrics object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o WazuhAnalysisdStatsItemMetrics) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Queues) {
 		toSerialize["queues"] = o.Queues
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetrics) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetrics := _WazuhAnalysisdStatsItemMetrics{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetrics)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetrics(varWazuhAnalysisdStatsItemMetrics)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bytes")
+		delete(additionalProperties, "eps")
+		delete(additionalProperties, "events")
+		delete(additionalProperties, "queues")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetrics struct {

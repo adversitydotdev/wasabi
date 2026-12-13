@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSecurityControllerDeleteUsers200Response{}
 // ApiControllersSecurityControllerDeleteUsers200Response struct for ApiControllersSecurityControllerDeleteUsers200Response
 type ApiControllersSecurityControllerDeleteUsers200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseUsers `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseUsers `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerDeleteUsers200Response ApiControllersSecurityControllerDeleteUsers200Response
 
 // NewApiControllersSecurityControllerDeleteUsers200Response instantiates a new ApiControllersSecurityControllerDeleteUsers200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSecurityControllerDeleteUsers200Response) ToMap() (map[str
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerDeleteUsers200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerDeleteUsers200Response := _ApiControllersSecurityControllerDeleteUsers200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerDeleteUsers200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerDeleteUsers200Response(varApiControllersSecurityControllerDeleteUsers200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerDeleteUsers200Response struct {

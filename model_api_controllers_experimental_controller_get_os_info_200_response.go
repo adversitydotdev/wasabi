@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersExperimentalControllerGetOsInfo200Response
 // ApiControllersExperimentalControllerGetOsInfo200Response struct for ApiControllersExperimentalControllerGetOsInfo200Response
 type ApiControllersExperimentalControllerGetOsInfo200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                         `json:"message,omitempty"`
-	Data    *AllItemsResponseSyscollectorOS `json:"data,omitempty"`
+	Message              *string                         `json:"message,omitempty"`
+	Data                 *AllItemsResponseSyscollectorOS `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersExperimentalControllerGetOsInfo200Response ApiControllersExperimentalControllerGetOsInfo200Response
 
 // NewApiControllersExperimentalControllerGetOsInfo200Response instantiates a new ApiControllersExperimentalControllerGetOsInfo200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersExperimentalControllerGetOsInfo200Response) ToMap() (map[s
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersExperimentalControllerGetOsInfo200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersExperimentalControllerGetOsInfo200Response := _ApiControllersExperimentalControllerGetOsInfo200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersExperimentalControllerGetOsInfo200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersExperimentalControllerGetOsInfo200Response(varApiControllersExperimentalControllerGetOsInfo200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersExperimentalControllerGetOsInfo200Response struct {

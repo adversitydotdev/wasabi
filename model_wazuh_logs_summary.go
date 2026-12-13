@@ -52,7 +52,10 @@ type WazuhLogsSummary struct {
 	WazuhModulesdSyscollector         *LogSummary `json:"wazuh-modulesd:syscollector,omitempty"`
 	WazuhModulesdVulnerabilityScanner *LogSummary `json:"wazuh-modulesd:vulnerability-scanner,omitempty"`
 	WazuhModulesdTaskManager          *LogSummary `json:"wazuh-modulesd:task-manager,omitempty"`
+	AdditionalProperties              map[string]interface{}
 }
+
+type _WazuhLogsSummary WazuhLogsSummary
 
 // NewWazuhLogsSummary instantiates a new WazuhLogsSummary object
 // This constructor will assign default values to properties that have it defined,
@@ -1236,7 +1239,65 @@ func (o WazuhLogsSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WazuhModulesdTaskManager) {
 		toSerialize["wazuh-modulesd:task-manager"] = o.WazuhModulesdTaskManager
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhLogsSummary) UnmarshalJSON(data []byte) (err error) {
+	varWazuhLogsSummary := _WazuhLogsSummary{}
+
+	err = json.Unmarshal(data, &varWazuhLogsSummary)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhLogsSummary(varWazuhLogsSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "indexer-connector")
+		delete(additionalProperties, "wazuh-agentlessd")
+		delete(additionalProperties, "wazuh-analysisd")
+		delete(additionalProperties, "wazuh-authd")
+		delete(additionalProperties, "wazuh-csyslogd")
+		delete(additionalProperties, "wazuh-dbd")
+		delete(additionalProperties, "wazuh-execd")
+		delete(additionalProperties, "wazuh-integratord")
+		delete(additionalProperties, "wazuh-maild")
+		delete(additionalProperties, "wazuh-monitord")
+		delete(additionalProperties, "wazuh-logcollector")
+		delete(additionalProperties, "wazuh-remoted")
+		delete(additionalProperties, "wazuh-reportd")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "wazuh-syscheckd")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "wazuh-db")
+		delete(additionalProperties, "wazuh-modulesd")
+		delete(additionalProperties, "wazuh-modulesd:agent-upgrade")
+		delete(additionalProperties, "wazuh-modulesd:aws-s3")
+		delete(additionalProperties, "wazuh-modulesd:azure-logs")
+		delete(additionalProperties, "wazuh-modulesd:ciscat")
+		delete(additionalProperties, "wazuh-modulesd:control")
+		delete(additionalProperties, "wazuh-modulesd:command")
+		delete(additionalProperties, "wazuh-modulesd:content_manager")
+		delete(additionalProperties, "wazuh-modulesd:database")
+		delete(additionalProperties, "wazuh-modulesd:docker-listener")
+		delete(additionalProperties, "wazuh-modulesd:download")
+		delete(additionalProperties, "wazuh-modulesd:oscap")
+		delete(additionalProperties, "wazuh-modulesd:osquery")
+		delete(additionalProperties, "wazuh-modulesd:syscollector")
+		delete(additionalProperties, "wazuh-modulesd:vulnerability-scanner")
+		delete(additionalProperties, "wazuh-modulesd:task-manager")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhLogsSummary struct {

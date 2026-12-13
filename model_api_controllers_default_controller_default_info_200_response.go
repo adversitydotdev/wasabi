@@ -19,8 +19,11 @@ var _ MappedNullable = &ApiControllersDefaultControllerDefaultInfo200Response{}
 
 // ApiControllersDefaultControllerDefaultInfo200Response struct for ApiControllersDefaultControllerDefaultInfo200Response
 type ApiControllersDefaultControllerDefaultInfo200Response struct {
-	Data *BasicInfo `json:"data,omitempty"`
+	Data                 *BasicInfo `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersDefaultControllerDefaultInfo200Response ApiControllersDefaultControllerDefaultInfo200Response
 
 // NewApiControllersDefaultControllerDefaultInfo200Response instantiates a new ApiControllersDefaultControllerDefaultInfo200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiControllersDefaultControllerDefaultInfo200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersDefaultControllerDefaultInfo200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersDefaultControllerDefaultInfo200Response := _ApiControllersDefaultControllerDefaultInfo200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersDefaultControllerDefaultInfo200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersDefaultControllerDefaultInfo200Response(varApiControllersDefaultControllerDefaultInfo200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersDefaultControllerDefaultInfo200Response struct {

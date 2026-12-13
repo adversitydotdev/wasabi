@@ -30,8 +30,11 @@ type WazuhRemotedStatsItemMetricsMessagesSentBreakdown struct {
 	// SCA messages sent to agents
 	Sca *int32 `json:"sca,omitempty"`
 	// Shared configuration messages (merged.mg) sent to agents
-	Shared *int32 `json:"shared,omitempty"`
+	Shared               *int32 `json:"shared,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetricsMessagesSentBreakdown WazuhRemotedStatsItemMetricsMessagesSentBreakdown
 
 // NewWazuhRemotedStatsItemMetricsMessagesSentBreakdown instantiates a new WazuhRemotedStatsItemMetricsMessagesSentBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o WazuhRemotedStatsItemMetricsMessagesSentBreakdown) ToMap() (map[string]i
 	if !IsNil(o.Shared) {
 		toSerialize["shared"] = o.Shared
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetricsMessagesSentBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetricsMessagesSentBreakdown := _WazuhRemotedStatsItemMetricsMessagesSentBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetricsMessagesSentBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetricsMessagesSentBreakdown(varWazuhRemotedStatsItemMetricsMessagesSentBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ack")
+		delete(additionalProperties, "ar")
+		delete(additionalProperties, "discarded")
+		delete(additionalProperties, "request")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "shared")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetricsMessagesSentBreakdown struct {

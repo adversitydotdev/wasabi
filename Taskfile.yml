@@ -1,18 +1,16 @@
 # https://taskfile.dev
+#
+# Requirements: go, docker, yq v4 (mikefarah). apidiff for `task apidiff`:
+#   go install golang.org/x/exp/cmd/apidiff@v0.0.0-20261211212107-2c960c75c82f
 
 version: '3'
 
 vars:
-  GENERATOR_VERSION: 7.13.0
-  SPEC: api/openapi.yaml
-  PKG_VERSION:
+  VERSION:
     sh: cat VERSION
-  # Override to run without docker, e.g.
-  #   task codegen OPENAPI_GENERATOR="java -jar openapi-generator-cli.jar"
-  OPENAPI_GENERATOR: >-
-    docker run --rm -u "$(id -u):$(id -g)"
-    -v "{{.ROOT_DIR}}:{{.ROOT_DIR}}" -w "{{.ROOT_DIR}}"
-    openapitools/openapi-generator-cli:v{{.GENERATOR_VERSION}}
+  WAZUH_CONTAINER: wasabi-wazuh
+  WAZUH_USER: wazuh-wui
+  WAZUH_PASSWORD: MyS3cr37P450r.*-
 
 tasks:
   default:
@@ -20,33 +18,44 @@ tasks:
       - task --list
     silent: true
 
-  codegen:
-    desc: Regenerate the client from {{.SPEC}}, then format and verify
-    dir: '{{.ROOT_DIR}}'
+  generate:
+    desc: Regenerate from the upstream Wazuh spec (WAZUH_VERSION=x.y.z, default ./VERSION)
     cmds:
-      - >-
-        {{.OPENAPI_GENERATOR}} generate
-        -g go
-        -i {{.SPEC}}
-        -o .
-        --git-host github.com --git-user-id EpykLab --git-repo-id wasabi
-        -p packageName=api
-        -p packageVersion={{.PKG_VERSION}}
-      - task: fmt
-      - go mod tidy
-      - task: check
-
-  fmt:
-    desc: gofmt Go sources and strip trailing whitespace from docs
-    dir: '{{.ROOT_DIR}}'
-    cmds:
-      - gofmt -w .
-      - find . -name '*.md' -not -path './.git/*' -exec perl -pi -e 's/[ \t]+$//' {} +
+      - scripts/generate.sh {{.WAZUH_VERSION | default .VERSION}}
 
   check:
-    desc: Build, vet and test
-    dir: '{{.ROOT_DIR}}'
+    desc: Build, vet and unit test
     cmds:
       - go build ./...
       - go vet ./...
+      - go vet -tags integration ./integration/
       - go test ./...
+
+  wazuh:up:
+    desc: Start a wazuh-manager container matching ./VERSION on :55000
+    cmds:
+      - docker rm -f {{.WAZUH_CONTAINER}} >/dev/null 2>&1 || true
+      - >-
+        docker run -d --name {{.WAZUH_CONTAINER}} --platform linux/amd64 -p 55000:55000
+        -e API_USERNAME={{.WAZUH_USER}} -e 'API_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e INDEXER_URL=https://localhost:9200 -e INDEXER_USERNAME=admin -e INDEXER_PASSWORD=admin
+        -e FILEBEAT_SSL_VERIFICATION_MODE=none
+        wazuh/wazuh-manager:{{.VERSION}}
+      - scripts/wait-for-wazuh.sh https://localhost:55000
+
+  wazuh:down:
+    desc: Remove the wazuh-manager container
+    cmds:
+      - docker rm -f {{.WAZUH_CONTAINER}}
+
+  integration:
+    desc: Run integration tests against a real wazuh-manager (starts one if needed)
+    cmds:
+      - task: wazuh:up
+      - defer: { task: wazuh:down }
+      - WAZUH_URL=https://localhost:55000 WAZUH_USER={{.WAZUH_USER}} WAZUH_PASSWORD='{{.WAZUH_PASSWORD}}' go test -count=1 -tags integration -v ./integration/
+
+  apidiff:
+    desc: Go API diff of the working tree vs a ref (REF=..., default HEAD)
+    cmds:
+      - scripts/apidiff.sh {{.REF | default "HEAD"}}

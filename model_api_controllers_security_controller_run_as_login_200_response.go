@@ -19,8 +19,11 @@ var _ MappedNullable = &ApiControllersSecurityControllerRunAsLogin200Response{}
 
 // ApiControllersSecurityControllerRunAsLogin200Response struct for ApiControllersSecurityControllerRunAsLogin200Response
 type ApiControllersSecurityControllerRunAsLogin200Response struct {
-	Token *string `json:"token,omitempty"`
+	Token                *string `json:"token,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerRunAsLogin200Response ApiControllersSecurityControllerRunAsLogin200Response
 
 // NewApiControllersSecurityControllerRunAsLogin200Response instantiates a new ApiControllersSecurityControllerRunAsLogin200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiControllersSecurityControllerRunAsLogin200Response) ToMap() (map[stri
 	if !IsNil(o.Token) {
 		toSerialize["token"] = o.Token
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerRunAsLogin200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerRunAsLogin200Response := _ApiControllersSecurityControllerRunAsLogin200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerRunAsLogin200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerRunAsLogin200Response(varApiControllersSecurityControllerRunAsLogin200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "token")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerRunAsLogin200Response struct {

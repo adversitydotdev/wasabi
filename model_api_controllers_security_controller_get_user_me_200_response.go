@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSecurityControllerGetUserMe200Response{}
 // ApiControllersSecurityControllerGetUserMe200Response struct for ApiControllersSecurityControllerGetUserMe200Response
 type ApiControllersSecurityControllerGetUserMe200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseUsers `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseUsers `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerGetUserMe200Response ApiControllersSecurityControllerGetUserMe200Response
 
 // NewApiControllersSecurityControllerGetUserMe200Response instantiates a new ApiControllersSecurityControllerGetUserMe200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSecurityControllerGetUserMe200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerGetUserMe200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerGetUserMe200Response := _ApiControllersSecurityControllerGetUserMe200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerGetUserMe200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerGetUserMe200Response(varApiControllersSecurityControllerGetUserMe200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerGetUserMe200Response struct {

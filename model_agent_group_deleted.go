@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &AgentGroupDeleted{}
 // AgentGroupDeleted struct for AgentGroupDeleted
 type AgentGroupDeleted struct {
 	// List of removed groups, agents belonging exclusively to the removed groups will be reassigned to group default
-	AffectedItems []string `json:"affected_items"`
+	AffectedItems        []string `json:"affected_items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgentGroupDeleted AgentGroupDeleted
@@ -80,6 +80,11 @@ func (o AgentGroupDeleted) MarshalJSON() ([]byte, error) {
 func (o AgentGroupDeleted) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["affected_items"] = o.AffectedItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *AgentGroupDeleted) UnmarshalJSON(data []byte) (err error) {
 
 	varAgentGroupDeleted := _AgentGroupDeleted{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgentGroupDeleted)
+	err = json.Unmarshal(data, &varAgentGroupDeleted)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgentGroupDeleted(varAgentGroupDeleted)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "affected_items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

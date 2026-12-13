@@ -29,8 +29,11 @@ type WazuhStatsInner struct {
 	// Number of syscheck alerts raised during the specified hour
 	Syscheck *int32 `json:"syscheck,omitempty"`
 	// Number of alerts raised during the specified hour
-	TotalAlerts *int32 `json:"totalAlerts,omitempty"`
+	TotalAlerts          *int32 `json:"totalAlerts,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhStatsInner WazuhStatsInner
 
 // NewWazuhStatsInner instantiates a new WazuhStatsInner object
 // This constructor will assign default values to properties that have it defined,
@@ -269,7 +272,38 @@ func (o WazuhStatsInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TotalAlerts) {
 		toSerialize["totalAlerts"] = o.TotalAlerts
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhStatsInner) UnmarshalJSON(data []byte) (err error) {
+	varWazuhStatsInner := _WazuhStatsInner{}
+
+	err = json.Unmarshal(data, &varWazuhStatsInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhStatsInner(varWazuhStatsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "alerts")
+		delete(additionalProperties, "events")
+		delete(additionalProperties, "firewall")
+		delete(additionalProperties, "hour")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "totalAlerts")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhStatsInner struct {

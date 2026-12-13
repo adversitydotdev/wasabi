@@ -22,9 +22,12 @@ type CDBList struct {
 	// Name of the file
 	Filename *string `json:"filename,omitempty"`
 	// Folder path where the file is located. This path is relative to the Wazuh installation path
-	RelativeDirname *string       `json:"relative_dirname,omitempty"`
-	Items           []CDBListPair `json:"items,omitempty"`
+	RelativeDirname      *string       `json:"relative_dirname,omitempty"`
+	Items                []CDBListPair `json:"items,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CDBList CDBList
 
 // NewCDBList instantiates a new CDBList object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o CDBList) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Items) {
 		toSerialize["items"] = o.Items
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CDBList) UnmarshalJSON(data []byte) (err error) {
+	varCDBList := _CDBList{}
+
+	err = json.Unmarshal(data, &varCDBList)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CDBList(varCDBList)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filename")
+		delete(additionalProperties, "relative_dirname")
+		delete(additionalProperties, "items")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCDBList struct {

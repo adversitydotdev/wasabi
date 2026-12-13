@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -23,7 +22,8 @@ var _ MappedNullable = &GroupConfiguration{}
 type GroupConfiguration struct {
 	Filters GroupConfigurationFilters `json:"filters"`
 	// Group configuration. The fields on this object depend on the actual group configuration
-	Config map[string]interface{} `json:"config"`
+	Config               map[string]interface{} `json:"config"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _GroupConfiguration GroupConfiguration
@@ -107,6 +107,11 @@ func (o GroupConfiguration) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["filters"] = o.Filters
 	toSerialize["config"] = o.Config
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *GroupConfiguration) UnmarshalJSON(data []byte) (err error) {
 
 	varGroupConfiguration := _GroupConfiguration{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGroupConfiguration)
+	err = json.Unmarshal(data, &varGroupConfiguration)
 
 	if err != nil {
 		return err
 	}
 
 	*o = GroupConfiguration(varGroupConfiguration)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filters")
+		delete(additionalProperties, "config")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

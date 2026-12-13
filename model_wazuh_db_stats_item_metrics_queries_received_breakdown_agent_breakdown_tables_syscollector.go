@@ -29,7 +29,10 @@ type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscolle
 	SyscollectorPorts           *int32                                                                                     `json:"syscollector_ports,omitempty"`
 	SyscollectorProcesses       *int32                                                                                     `json:"syscollector_processes,omitempty"`
 	Deprecated                  *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated `json:"deprecated,omitempty"`
+	AdditionalProperties        map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector object
 // This constructor will assign default values to properties that have it defined,
@@ -408,7 +411,42 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSysco
 	if !IsNil(o.Deprecated) {
 		toSerialize["deprecated"] = o.Deprecated
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "syscollector_hotfixes")
+		delete(additionalProperties, "syscollector_hwinfo")
+		delete(additionalProperties, "syscollector_network_address")
+		delete(additionalProperties, "syscollector_network_iface")
+		delete(additionalProperties, "syscollector_network_protocol")
+		delete(additionalProperties, "syscollector_osinfo")
+		delete(additionalProperties, "syscollector_packages")
+		delete(additionalProperties, "syscollector_ports")
+		delete(additionalProperties, "syscollector_processes")
+		delete(additionalProperties, "deprecated")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector struct {

@@ -24,7 +24,10 @@ type AgentInsertForce struct {
 	DisconnectedTime *AgentInsertForceDisconnectedTime `json:"disconnected_time,omitempty"`
 	// Time the agent must has been registered to force the insertion. Time in seconds, ‘[n_days]d’, ‘[n_hours]h’, ‘[n_minutes]m’ or ‘[n_seconds]s’. For example, `7d`, `10s` and `10` are valid values. If no time unit is specified, seconds are used
 	AfterRegistrationTime *string `json:"after_registration_time,omitempty"`
+	AdditionalProperties  map[string]interface{}
 }
+
+type _AgentInsertForce AgentInsertForce
 
 // NewAgentInsertForce instantiates a new AgentInsertForce object
 // This constructor will assign default values to properties that have it defined,
@@ -166,7 +169,35 @@ func (o AgentInsertForce) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AfterRegistrationTime) {
 		toSerialize["after_registration_time"] = o.AfterRegistrationTime
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentInsertForce) UnmarshalJSON(data []byte) (err error) {
+	varAgentInsertForce := _AgentInsertForce{}
+
+	err = json.Unmarshal(data, &varAgentInsertForce)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentInsertForce(varAgentInsertForce)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "disconnected_time")
+		delete(additionalProperties, "after_registration_time")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentInsertForce struct {

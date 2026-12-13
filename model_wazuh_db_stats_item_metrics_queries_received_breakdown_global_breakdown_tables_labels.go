@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels struct {
-	GetLabels *int32 `json:"get-labels,omitempty"`
+	GetLabels            *int32 `json:"get-labels,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabe
 	if !IsNil(o.GetLabels) {
 		toSerialize["get-labels"] = o.GetLabels
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "get-labels")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels struct {

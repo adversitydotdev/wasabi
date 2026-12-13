@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown{}
 
 // WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown struct for WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown
 type WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown struct {
-	DecodedBreakdown *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown `json:"decoded_breakdown,omitempty"`
-	DroppedBreakdown *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown `json:"dropped_breakdown,omitempty"`
+	DecodedBreakdown     *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown `json:"decoded_breakdown,omitempty"`
+	DroppedBreakdown     *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown `json:"dropped_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown
 
 // NewWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown instantiates a new WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown) ToMap() (map[stri
 	if !IsNil(o.DroppedBreakdown) {
 		toSerialize["dropped_breakdown"] = o.DroppedBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown := _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown(varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "decoded_breakdown")
+		delete(additionalProperties, "dropped_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown struct {

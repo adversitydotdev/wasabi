@@ -25,8 +25,11 @@ type SyscollectorHardware struct {
 	Ram         *SyscollectorHardwareRam `json:"ram,omitempty"`
 	Scan        *ScanIdTime              `json:"scan,omitempty"`
 	// Agent ID
-	AgentId *string `json:"agent_id,omitempty"`
+	AgentId              *string `json:"agent_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorHardware SyscollectorHardware
 
 // NewSyscollectorHardware instantiates a new SyscollectorHardware object
 // This constructor will assign default values to properties that have it defined,
@@ -230,7 +233,37 @@ func (o SyscollectorHardware) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agent_id"] = o.AgentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorHardware) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorHardware := _SyscollectorHardware{}
+
+	err = json.Unmarshal(data, &varSyscollectorHardware)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorHardware(varSyscollectorHardware)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "board_serial")
+		delete(additionalProperties, "cpu")
+		delete(additionalProperties, "ram")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "agent_id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorHardware struct {

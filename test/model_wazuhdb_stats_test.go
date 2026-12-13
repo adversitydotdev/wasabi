@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	openapiclient "github.com/EpykLab/wasabi"
+	openapiclient "github.com/EpykLab/wasabi/v4"
 	"github.com/stretchr/testify/require"
 )
 

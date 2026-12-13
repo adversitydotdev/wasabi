@@ -26,8 +26,11 @@ type WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownContr
 	// Shutdown messages from agent
 	Shutdown *int32 `json:"shutdown,omitempty"`
 	// Startup messages from agent
-	Startup *int32 `json:"startup,omitempty"`
+	Startup              *int32 `json:"startup,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown
 
 // NewWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown instantiates a new WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownCo
 	if !IsNil(o.Startup) {
 		toSerialize["startup"] = o.Startup
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown := _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown(varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "keepalive")
+		delete(additionalProperties, "request")
+		delete(additionalProperties, "shutdown")
+		delete(additionalProperties, "startup")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown struct {

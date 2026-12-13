@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca struct {
-	Sca *int32 `json:"sca,omitempty"`
+	Sca                  *int32 `json:"sca,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca) 
 	if !IsNil(o.Sca) {
 		toSerialize["sca"] = o.Sca
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sca")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca struct {

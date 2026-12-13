@@ -19,9 +19,12 @@ var _ MappedNullable = &OverviewAgentsAgentOsInner{}
 
 // OverviewAgentsAgentOsInner struct for OverviewAgentsAgentOsInner
 type OverviewAgentsAgentOsInner struct {
-	Count *int32                        `json:"count,omitempty"`
-	Os    *OverviewAgentsAgentOsInnerOs `json:"os,omitempty"`
+	Count                *int32                        `json:"count,omitempty"`
+	Os                   *OverviewAgentsAgentOsInnerOs `json:"os,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _OverviewAgentsAgentOsInner OverviewAgentsAgentOsInner
 
 // NewOverviewAgentsAgentOsInner instantiates a new OverviewAgentsAgentOsInner object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o OverviewAgentsAgentOsInner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Os) {
 		toSerialize["os"] = o.Os
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *OverviewAgentsAgentOsInner) UnmarshalJSON(data []byte) (err error) {
+	varOverviewAgentsAgentOsInner := _OverviewAgentsAgentOsInner{}
+
+	err = json.Unmarshal(data, &varOverviewAgentsAgentOsInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OverviewAgentsAgentOsInner(varOverviewAgentsAgentOsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "os")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableOverviewAgentsAgentOsInner struct {

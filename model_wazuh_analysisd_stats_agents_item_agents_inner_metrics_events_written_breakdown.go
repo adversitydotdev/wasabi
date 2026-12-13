@@ -24,8 +24,11 @@ type WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown struc
 	// Alerts written in archives log file (this agent)
 	Archives *int32 `json:"archives,omitempty"`
 	// Alerts written in firewall log file (this agent)
-	Firewall *int32 `json:"firewall,omitempty"`
+	Firewall             *int32 `json:"firewall,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown) T
 	if !IsNil(o.Firewall) {
 		toSerialize["firewall"] = o.Firewall
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown := _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown(varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "alerts")
+		delete(additionalProperties, "archives")
+		delete(additionalProperties, "firewall")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown struct {

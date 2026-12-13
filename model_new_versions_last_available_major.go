@@ -20,12 +20,15 @@ var _ MappedNullable = &NewVersionsLastAvailableMajor{}
 // NewVersionsLastAvailableMajor Information about the most recent available major update
 type NewVersionsLastAvailableMajor struct {
 	// Version in the format vX.Y.Z
-	Tag           *string                              `json:"tag,omitempty"`
-	Description   *string                              `json:"description,omitempty"`
-	Title         *string                              `json:"title,omitempty"`
-	PublishedDate *string                              `json:"published_date,omitempty"`
-	Semver        *NewVersionsLastAvailableMajorSemver `json:"semver,omitempty"`
+	Tag                  *string                              `json:"tag,omitempty"`
+	Description          *string                              `json:"description,omitempty"`
+	Title                *string                              `json:"title,omitempty"`
+	PublishedDate        *string                              `json:"published_date,omitempty"`
+	Semver               *NewVersionsLastAvailableMajorSemver `json:"semver,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NewVersionsLastAvailableMajor NewVersionsLastAvailableMajor
 
 // NewNewVersionsLastAvailableMajor instantiates a new NewVersionsLastAvailableMajor object
 // This constructor will assign default values to properties that have it defined,
@@ -229,7 +232,37 @@ func (o NewVersionsLastAvailableMajor) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Semver) {
 		toSerialize["semver"] = o.Semver
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NewVersionsLastAvailableMajor) UnmarshalJSON(data []byte) (err error) {
+	varNewVersionsLastAvailableMajor := _NewVersionsLastAvailableMajor{}
+
+	err = json.Unmarshal(data, &varNewVersionsLastAvailableMajor)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NewVersionsLastAvailableMajor(varNewVersionsLastAvailableMajor)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "published_date")
+		delete(additionalProperties, "semver")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNewVersionsLastAvailableMajor struct {

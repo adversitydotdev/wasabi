@@ -26,8 +26,11 @@ type NetworkInterfaceReceivedPackets struct {
 	// Number of packages containing any error in the network interface
 	Error *int32 `json:"error,omitempty"`
 	// Number of packages in the network interface
-	Packets *int32 `json:"packets,omitempty"`
+	Packets              *int32 `json:"packets,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NetworkInterfaceReceivedPackets NetworkInterfaceReceivedPackets
 
 // NewNetworkInterfaceReceivedPackets instantiates a new NetworkInterfaceReceivedPackets object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o NetworkInterfaceReceivedPackets) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Packets) {
 		toSerialize["packets"] = o.Packets
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NetworkInterfaceReceivedPackets) UnmarshalJSON(data []byte) (err error) {
+	varNetworkInterfaceReceivedPackets := _NetworkInterfaceReceivedPackets{}
+
+	err = json.Unmarshal(data, &varNetworkInterfaceReceivedPackets)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NetworkInterfaceReceivedPackets(varNetworkInterfaceReceivedPackets)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bytes")
+		delete(additionalProperties, "dropped")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "packets")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNetworkInterfaceReceivedPackets struct {

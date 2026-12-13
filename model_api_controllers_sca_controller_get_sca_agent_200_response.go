@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersScaControllerGetScaAgent200Response{}
 // ApiControllersScaControllerGetScaAgent200Response struct for ApiControllersScaControllerGetScaAgent200Response
 type ApiControllersScaControllerGetScaAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                      `json:"message,omitempty"`
-	Data    *AllItemsResponseSCADatabase `json:"data,omitempty"`
+	Message              *string                      `json:"message,omitempty"`
+	Data                 *AllItemsResponseSCADatabase `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersScaControllerGetScaAgent200Response ApiControllersScaControllerGetScaAgent200Response
 
 // NewApiControllersScaControllerGetScaAgent200Response instantiates a new ApiControllersScaControllerGetScaAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersScaControllerGetScaAgent200Response) ToMap() (map[string]i
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersScaControllerGetScaAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersScaControllerGetScaAgent200Response := _ApiControllersScaControllerGetScaAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersScaControllerGetScaAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersScaControllerGetScaAgent200Response(varApiControllersScaControllerGetScaAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersScaControllerGetScaAgent200Response struct {

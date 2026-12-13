@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSyscheckControllerGetSyscheckAgent200Respo
 // ApiControllersSyscheckControllerGetSyscheckAgent200Response struct for ApiControllersSyscheckControllerGetSyscheckAgent200Response
 type ApiControllersSyscheckControllerGetSyscheckAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                         `json:"message,omitempty"`
-	Data    *AllItemsResponseSyscheckResult `json:"data,omitempty"`
+	Message              *string                         `json:"message,omitempty"`
+	Data                 *AllItemsResponseSyscheckResult `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSyscheckControllerGetSyscheckAgent200Response ApiControllersSyscheckControllerGetSyscheckAgent200Response
 
 // NewApiControllersSyscheckControllerGetSyscheckAgent200Response instantiates a new ApiControllersSyscheckControllerGetSyscheckAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSyscheckControllerGetSyscheckAgent200Response) ToMap() (ma
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSyscheckControllerGetSyscheckAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSyscheckControllerGetSyscheckAgent200Response := _ApiControllersSyscheckControllerGetSyscheckAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSyscheckControllerGetSyscheckAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSyscheckControllerGetSyscheckAgent200Response(varApiControllersSyscheckControllerGetSyscheckAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSyscheckControllerGetSyscheckAgent200Response struct {

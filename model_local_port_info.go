@@ -22,8 +22,11 @@ type LocalPortInfo struct {
 	// Bind IP
 	Ip *string `json:"ip,omitempty"`
 	// Port used
-	Port *int32 `json:"port,omitempty"`
+	Port                 *int32 `json:"port,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _LocalPortInfo LocalPortInfo
 
 // NewLocalPortInfo instantiates a new LocalPortInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o LocalPortInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *LocalPortInfo) UnmarshalJSON(data []byte) (err error) {
+	varLocalPortInfo := _LocalPortInfo{}
+
+	err = json.Unmarshal(data, &varLocalPortInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LocalPortInfo(varLocalPortInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "port")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableLocalPortInfo struct {

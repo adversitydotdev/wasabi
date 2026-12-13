@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetHealthcheck200Response
 // ApiControllersClusterControllerGetHealthcheck200Response struct for ApiControllersClusterControllerGetHealthcheck200Response
 type ApiControllersClusterControllerGetHealthcheck200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                          `json:"message,omitempty"`
-	Data    *AllItemsResponseNodeHealthcheck `json:"data,omitempty"`
+	Message              *string                          `json:"message,omitempty"`
+	Data                 *AllItemsResponseNodeHealthcheck `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetHealthcheck200Response ApiControllersClusterControllerGetHealthcheck200Response
 
 // NewApiControllersClusterControllerGetHealthcheck200Response instantiates a new ApiControllersClusterControllerGetHealthcheck200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetHealthcheck200Response) ToMap() (map[s
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetHealthcheck200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetHealthcheck200Response := _ApiControllersClusterControllerGetHealthcheck200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetHealthcheck200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetHealthcheck200Response(varApiControllersClusterControllerGetHealthcheck200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetHealthcheck200Response struct {

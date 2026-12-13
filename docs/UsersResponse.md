@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **int32** | User&#39;s id | [optional]
 **Username** | Pointer to **string** |  | [optional]
 **AllowRunAs** | Pointer to **bool** | Flag to enable the user to log in using authorization context | [optional]
-**Roles** | Pointer to **[]string** | User&#39;s roles | [optional]
+**Roles** | Pointer to **[]int32** | User&#39;s roles | [optional]
 
 ## Methods
 
@@ -105,20 +105,20 @@ HasAllowRunAs returns a boolean if a field has been set.
 
 ### GetRoles
 
-`func (o *UsersResponse) GetRoles() []string`
+`func (o *UsersResponse) GetRoles() []int32`
 
 GetRoles returns the Roles field if non-nil, zero value otherwise.
 
 ### GetRolesOk
 
-`func (o *UsersResponse) GetRolesOk() (*[]string, bool)`
+`func (o *UsersResponse) GetRolesOk() (*[]int32, bool)`
 
 GetRolesOk returns a tuple with the Roles field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRoles
 
-`func (o *UsersResponse) SetRoles(v []string)`
+`func (o *UsersResponse) SetRoles(v []int32)`
 
 SetRoles sets Roles field to given value.
 

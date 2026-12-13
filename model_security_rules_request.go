@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type SecurityRulesRequest struct {
 	// Rule name
 	Name string `json:"name"`
 	// Rule body
-	Rule map[string]interface{} `json:"rule"`
+	Rule                 map[string]interface{} `json:"rule"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SecurityRulesRequest SecurityRulesRequest
@@ -108,6 +108,11 @@ func (o SecurityRulesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["rule"] = o.Rule
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -136,15 +141,21 @@ func (o *SecurityRulesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varSecurityRulesRequest := _SecurityRulesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSecurityRulesRequest)
+	err = json.Unmarshal(data, &varSecurityRulesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SecurityRulesRequest(varSecurityRulesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "rule")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

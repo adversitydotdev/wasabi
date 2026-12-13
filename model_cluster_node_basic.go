@@ -24,8 +24,11 @@ type ClusterNodeBasic struct {
 	// Wazuh version installed in the node
 	Version *string `json:"version,omitempty"`
 	// IP the node is using to communicate with other nodes in the cluster
-	Ip *string `json:"ip,omitempty"`
+	Ip                   *string `json:"ip,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterNodeBasic ClusterNodeBasic
 
 // NewClusterNodeBasic instantiates a new ClusterNodeBasic object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o ClusterNodeBasic) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterNodeBasic) UnmarshalJSON(data []byte) (err error) {
+	varClusterNodeBasic := _ClusterNodeBasic{}
+
+	err = json.Unmarshal(data, &varClusterNodeBasic)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterNodeBasic(varClusterNodeBasic)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "ip")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterNodeBasic struct {

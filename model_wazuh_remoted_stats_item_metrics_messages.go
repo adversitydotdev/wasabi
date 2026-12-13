@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhRemotedStatsItemMetricsMessages{}
 
 // WazuhRemotedStatsItemMetricsMessages struct for WazuhRemotedStatsItemMetricsMessages
 type WazuhRemotedStatsItemMetricsMessages struct {
-	ReceivedBreakdown *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown `json:"received_breakdown,omitempty"`
-	SentBreakdown     *WazuhRemotedStatsItemMetricsMessagesSentBreakdown     `json:"sent_breakdown,omitempty"`
+	ReceivedBreakdown    *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown `json:"received_breakdown,omitempty"`
+	SentBreakdown        *WazuhRemotedStatsItemMetricsMessagesSentBreakdown     `json:"sent_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetricsMessages WazuhRemotedStatsItemMetricsMessages
 
 // NewWazuhRemotedStatsItemMetricsMessages instantiates a new WazuhRemotedStatsItemMetricsMessages object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhRemotedStatsItemMetricsMessages) ToMap() (map[string]interface{}, e
 	if !IsNil(o.SentBreakdown) {
 		toSerialize["sent_breakdown"] = o.SentBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetricsMessages) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetricsMessages := _WazuhRemotedStatsItemMetricsMessages{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetricsMessages)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetricsMessages(varWazuhRemotedStatsItemMetricsMessages)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "received_breakdown")
+		delete(additionalProperties, "sent_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetricsMessages struct {

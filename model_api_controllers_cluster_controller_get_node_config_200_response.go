@@ -19,8 +19,11 @@ var _ MappedNullable = &ApiControllersClusterControllerGetNodeConfig200Response{
 
 // ApiControllersClusterControllerGetNodeConfig200Response struct for ApiControllersClusterControllerGetNodeConfig200Response
 type ApiControllersClusterControllerGetNodeConfig200Response struct {
-	Data *ApiControllersClusterControllerGetNodeConfig200ResponseData `json:"data,omitempty"`
+	Data                 *ApiControllersClusterControllerGetNodeConfig200ResponseData `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetNodeConfig200Response ApiControllersClusterControllerGetNodeConfig200Response
 
 // NewApiControllersClusterControllerGetNodeConfig200Response instantiates a new ApiControllersClusterControllerGetNodeConfig200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ApiControllersClusterControllerGetNodeConfig200Response) ToMap() (map[st
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetNodeConfig200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetNodeConfig200Response := _ApiControllersClusterControllerGetNodeConfig200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetNodeConfig200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetNodeConfig200Response(varApiControllersClusterControllerGetNodeConfig200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetNodeConfig200Response struct {

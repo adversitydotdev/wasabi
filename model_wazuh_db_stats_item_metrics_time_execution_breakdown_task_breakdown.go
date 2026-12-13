@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdo
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown struct for WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown struct {
-	Db     *WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb    `json:"db,omitempty"`
-	Tables *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables `json:"tables,omitempty"`
+	Db                   *WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb    `json:"db,omitempty"`
+	Tables               *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables `json:"tables,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) ToMap() (map
 	if !IsNil(o.Tables) {
 		toSerialize["tables"] = o.Tables
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown := _WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown(varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "db")
+		delete(additionalProperties, "tables")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown struct {

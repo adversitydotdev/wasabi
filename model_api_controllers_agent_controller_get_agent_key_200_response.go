@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetAgentKey200Response{}
 // ApiControllersAgentControllerGetAgentKey200Response struct for ApiControllersAgentControllerGetAgentKey200Response
 type ApiControllersAgentControllerGetAgentKey200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                     `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentsKeys `json:"data,omitempty"`
+	Message              *string                     `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentsKeys `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetAgentKey200Response ApiControllersAgentControllerGetAgentKey200Response
 
 // NewApiControllersAgentControllerGetAgentKey200Response instantiates a new ApiControllersAgentControllerGetAgentKey200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetAgentKey200Response) ToMap() (map[string
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetAgentKey200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetAgentKey200Response := _ApiControllersAgentControllerGetAgentKey200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetAgentKey200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetAgentKey200Response(varApiControllersAgentControllerGetAgentKey200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetAgentKey200Response struct {

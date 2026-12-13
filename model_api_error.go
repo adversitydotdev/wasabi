@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,12 +20,13 @@ var _ MappedNullable = &ApiError{}
 
 // ApiError struct for ApiError
 type ApiError struct {
-	Title       string                              `json:"title"`
-	Detail      string                              `json:"detail"`
-	Instance    *string                             `json:"instance,omitempty"`
-	Code        *int32                              `json:"code,omitempty"`
-	Remediation *string                             `json:"remediation,omitempty"`
-	DapiErrors  *map[string]ApiErrorDapiErrorsValue `json:"dapi_errors,omitempty"`
+	Title                string                              `json:"title"`
+	Detail               string                              `json:"detail"`
+	Instance             *string                             `json:"instance,omitempty"`
+	Code                 *int32                              `json:"code,omitempty"`
+	Remediation          *string                             `json:"remediation,omitempty"`
+	DapiErrors           *map[string]ApiErrorDapiErrorsValue `json:"dapi_errors,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiError ApiError
@@ -250,6 +250,11 @@ func (o ApiError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DapiErrors) {
 		toSerialize["dapi_errors"] = o.DapiErrors
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -278,15 +283,25 @@ func (o *ApiError) UnmarshalJSON(data []byte) (err error) {
 
 	varApiError := _ApiError{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiError)
+	err = json.Unmarshal(data, &varApiError)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiError(varApiError)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "detail")
+		delete(additionalProperties, "instance")
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "remediation")
+		delete(additionalProperties, "dapi_errors")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

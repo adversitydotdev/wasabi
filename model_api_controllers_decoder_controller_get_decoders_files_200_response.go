@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersDecoderControllerGetDecodersFiles200Respon
 // ApiControllersDecoderControllerGetDecodersFiles200Response struct for ApiControllersDecoderControllerGetDecodersFiles200Response
 type ApiControllersDecoderControllerGetDecodersFiles200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                        `json:"message,omitempty"`
-	Data    *AllItemsResponseDecodersFiles `json:"data,omitempty"`
+	Message              *string                        `json:"message,omitempty"`
+	Data                 *AllItemsResponseDecodersFiles `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersDecoderControllerGetDecodersFiles200Response ApiControllersDecoderControllerGetDecodersFiles200Response
 
 // NewApiControllersDecoderControllerGetDecodersFiles200Response instantiates a new ApiControllersDecoderControllerGetDecodersFiles200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersDecoderControllerGetDecodersFiles200Response) ToMap() (map
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersDecoderControllerGetDecodersFiles200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersDecoderControllerGetDecodersFiles200Response := _ApiControllersDecoderControllerGetDecodersFiles200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersDecoderControllerGetDecodersFiles200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersDecoderControllerGetDecodersFiles200Response(varApiControllersDecoderControllerGetDecodersFiles200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersDecoderControllerGetDecodersFiles200Response struct {

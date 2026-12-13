@@ -23,8 +23,11 @@ type LastScan struct {
 	// Date when the latest scan finished. If it is in progress, or no scans have been run, null will be returned
 	End NullableTime `json:"end,omitempty"`
 	// Date when the latest scan started. If no scans have been run, null will be returned
-	Start NullableTime `json:"start,omitempty"`
+	Start                NullableTime `json:"start,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _LastScan LastScan
 
 // NewLastScan instantiates a new LastScan object
 // This constructor will assign default values to properties that have it defined,
@@ -145,7 +148,34 @@ func (o LastScan) ToMap() (map[string]interface{}, error) {
 	if o.Start.IsSet() {
 		toSerialize["start"] = o.Start.Get()
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *LastScan) UnmarshalJSON(data []byte) (err error) {
+	varLastScan := _LastScan{}
+
+	err = json.Unmarshal(data, &varLastScan)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LastScan(varLastScan)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "end")
+		delete(additionalProperties, "start")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableLastScan struct {

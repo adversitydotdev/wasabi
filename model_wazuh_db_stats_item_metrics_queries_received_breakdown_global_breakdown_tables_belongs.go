@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs struct {
-	GetGroupAgents    *int32 `json:"get-group-agents,omitempty"`
-	SelectGroupBelong *int32 `json:"select-group-belong,omitempty"`
+	GetGroupAgents       *int32 `json:"get-group-agents,omitempty"`
+	SelectGroupBelong    *int32 `json:"select-group-belong,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelo
 	if !IsNil(o.SelectGroupBelong) {
 		toSerialize["select-group-belong"] = o.SelectGroupBelong
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "get-group-agents")
+		delete(additionalProperties, "select-group-belong")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs struct {

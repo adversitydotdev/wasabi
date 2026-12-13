@@ -19,10 +19,13 @@ var _ MappedNullable = &SimpleApiErrorErrorValue{}
 
 // SimpleApiErrorErrorValue struct for SimpleApiErrorErrorValue
 type SimpleApiErrorErrorValue struct {
-	Code        *int32  `json:"code,omitempty"`
-	Message     *string `json:"message,omitempty"`
-	Remediation *string `json:"remediation,omitempty"`
+	Code                 *int32  `json:"code,omitempty"`
+	Message              *string `json:"message,omitempty"`
+	Remediation          *string `json:"remediation,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SimpleApiErrorErrorValue SimpleApiErrorErrorValue
 
 // NewSimpleApiErrorErrorValue instantiates a new SimpleApiErrorErrorValue object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o SimpleApiErrorErrorValue) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Remediation) {
 		toSerialize["remediation"] = o.Remediation
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SimpleApiErrorErrorValue) UnmarshalJSON(data []byte) (err error) {
+	varSimpleApiErrorErrorValue := _SimpleApiErrorErrorValue{}
+
+	err = json.Unmarshal(data, &varSimpleApiErrorErrorValue)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SimpleApiErrorErrorValue(varSimpleApiErrorErrorValue)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "code")
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "remediation")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSimpleApiErrorErrorValue struct {

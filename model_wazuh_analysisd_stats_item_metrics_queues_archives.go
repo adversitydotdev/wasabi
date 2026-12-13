@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesArchives struct {
 	// Archives messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the archives queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesArchives WazuhAnalysisdStatsItemMetricsQueuesArchives
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesArchives instantiates a new WazuhAnalysisdStatsItemMetricsQueuesArchives object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesArchives) ToMap() (map[string]interf
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesArchives) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesArchives := _WazuhAnalysisdStatsItemMetricsQueuesArchives{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesArchives)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesArchives(varWazuhAnalysisdStatsItemMetricsQueuesArchives)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesArchives struct {

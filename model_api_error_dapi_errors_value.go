@@ -19,9 +19,12 @@ var _ MappedNullable = &ApiErrorDapiErrorsValue{}
 
 // ApiErrorDapiErrorsValue struct for ApiErrorDapiErrorsValue
 type ApiErrorDapiErrorsValue struct {
-	Error   *string `json:"error,omitempty"`
-	Logfile *string `json:"logfile,omitempty"`
+	Error                *string `json:"error,omitempty"`
+	Logfile              *string `json:"logfile,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiErrorDapiErrorsValue ApiErrorDapiErrorsValue
 
 // NewApiErrorDapiErrorsValue instantiates a new ApiErrorDapiErrorsValue object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o ApiErrorDapiErrorsValue) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Logfile) {
 		toSerialize["logfile"] = o.Logfile
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiErrorDapiErrorsValue) UnmarshalJSON(data []byte) (err error) {
+	varApiErrorDapiErrorsValue := _ApiErrorDapiErrorsValue{}
+
+	err = json.Unmarshal(data, &varApiErrorDapiErrorsValue)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiErrorDapiErrorsValue(varApiErrorDapiErrorsValue)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "logfile")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiErrorDapiErrorsValue struct {

@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetListGroup200Response{}
 // ApiControllersAgentControllerGetListGroup200Response struct for ApiControllersAgentControllerGetListGroup200Response
 type ApiControllersAgentControllerGetListGroup200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                 `json:"message,omitempty"`
-	Data    *AllItemsResponseGroups `json:"data,omitempty"`
+	Message              *string                 `json:"message,omitempty"`
+	Data                 *AllItemsResponseGroups `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetListGroup200Response ApiControllersAgentControllerGetListGroup200Response
 
 // NewApiControllersAgentControllerGetListGroup200Response instantiates a new ApiControllersAgentControllerGetListGroup200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetListGroup200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetListGroup200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetListGroup200Response := _ApiControllersAgentControllerGetListGroup200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetListGroup200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetListGroup200Response(varApiControllersAgentControllerGetListGroup200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetListGroup200Response struct {

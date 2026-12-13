@@ -19,24 +19,27 @@ var _ MappedNullable = &WazuhDaemonsStatus{}
 
 // WazuhDaemonsStatus struct for WazuhDaemonsStatus
 type WazuhDaemonsStatus struct {
-	WazuhAgentlessd   *DaemonStatus `json:"wazuh-agentlessd,omitempty"`
-	WazuhAnalysisd    *DaemonStatus `json:"wazuh-analysisd,omitempty"`
-	WazuhAuthd        *DaemonStatus `json:"wazuh-authd,omitempty"`
-	WazuhCsyslogd     *DaemonStatus `json:"wazuh-csyslogd,omitempty"`
-	WazuhDbd          *DaemonStatus `json:"wazuh-dbd,omitempty"`
-	WazuhExecd        *DaemonStatus `json:"wazuh-execd,omitempty"`
-	WazuhIntegratord  *DaemonStatus `json:"wazuh-integratord,omitempty"`
-	WazuhLogcollector *DaemonStatus `json:"wazuh-logcollector,omitempty"`
-	WazuhMaild        *DaemonStatus `json:"wazuh-maild,omitempty"`
-	WazuhMonitord     *DaemonStatus `json:"wazuh-monitord,omitempty"`
-	WazuhRemoted      *DaemonStatus `json:"wazuh-remoted,omitempty"`
-	WazuhReportd      *DaemonStatus `json:"wazuh-reportd,omitempty"`
-	WazuhSyscheckd    *DaemonStatus `json:"wazuh-syscheckd,omitempty"`
-	WazuhApid         *DaemonStatus `json:"wazuh-apid,omitempty"`
-	WazuhClusterd     *DaemonStatus `json:"wazuh-clusterd,omitempty"`
-	WazuhDb           *DaemonStatus `json:"wazuh-db,omitempty"`
-	WazuhModulesd     *DaemonStatus `json:"wazuh-modulesd,omitempty"`
+	WazuhAgentlessd      *DaemonStatus `json:"wazuh-agentlessd,omitempty"`
+	WazuhAnalysisd       *DaemonStatus `json:"wazuh-analysisd,omitempty"`
+	WazuhAuthd           *DaemonStatus `json:"wazuh-authd,omitempty"`
+	WazuhCsyslogd        *DaemonStatus `json:"wazuh-csyslogd,omitempty"`
+	WazuhDbd             *DaemonStatus `json:"wazuh-dbd,omitempty"`
+	WazuhExecd           *DaemonStatus `json:"wazuh-execd,omitempty"`
+	WazuhIntegratord     *DaemonStatus `json:"wazuh-integratord,omitempty"`
+	WazuhLogcollector    *DaemonStatus `json:"wazuh-logcollector,omitempty"`
+	WazuhMaild           *DaemonStatus `json:"wazuh-maild,omitempty"`
+	WazuhMonitord        *DaemonStatus `json:"wazuh-monitord,omitempty"`
+	WazuhRemoted         *DaemonStatus `json:"wazuh-remoted,omitempty"`
+	WazuhReportd         *DaemonStatus `json:"wazuh-reportd,omitempty"`
+	WazuhSyscheckd       *DaemonStatus `json:"wazuh-syscheckd,omitempty"`
+	WazuhApid            *DaemonStatus `json:"wazuh-apid,omitempty"`
+	WazuhClusterd        *DaemonStatus `json:"wazuh-clusterd,omitempty"`
+	WazuhDb              *DaemonStatus `json:"wazuh-db,omitempty"`
+	WazuhModulesd        *DaemonStatus `json:"wazuh-modulesd,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDaemonsStatus WazuhDaemonsStatus
 
 // NewWazuhDaemonsStatus instantiates a new WazuhDaemonsStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -660,7 +663,49 @@ func (o WazuhDaemonsStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WazuhModulesd) {
 		toSerialize["wazuh-modulesd"] = o.WazuhModulesd
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDaemonsStatus) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDaemonsStatus := _WazuhDaemonsStatus{}
+
+	err = json.Unmarshal(data, &varWazuhDaemonsStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDaemonsStatus(varWazuhDaemonsStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "wazuh-agentlessd")
+		delete(additionalProperties, "wazuh-analysisd")
+		delete(additionalProperties, "wazuh-authd")
+		delete(additionalProperties, "wazuh-csyslogd")
+		delete(additionalProperties, "wazuh-dbd")
+		delete(additionalProperties, "wazuh-execd")
+		delete(additionalProperties, "wazuh-integratord")
+		delete(additionalProperties, "wazuh-logcollector")
+		delete(additionalProperties, "wazuh-maild")
+		delete(additionalProperties, "wazuh-monitord")
+		delete(additionalProperties, "wazuh-remoted")
+		delete(additionalProperties, "wazuh-reportd")
+		delete(additionalProperties, "wazuh-syscheckd")
+		delete(additionalProperties, "wazuh-apid")
+		delete(additionalProperties, "wazuh-clusterd")
+		delete(additionalProperties, "wazuh-db")
+		delete(additionalProperties, "wazuh-modulesd")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDaemonsStatus struct {

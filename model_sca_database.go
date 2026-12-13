@@ -37,8 +37,11 @@ type SCADatabase struct {
 	// Percentage of passed checks
 	Score *int32 `json:"score,omitempty"`
 	// When the last scan started
-	StartScan *time.Time `json:"start_scan,omitempty"`
+	StartScan            *time.Time `json:"start_scan,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SCADatabase SCADatabase
 
 // NewSCADatabase instantiates a new SCADatabase object
 // This constructor will assign default values to properties that have it defined,
@@ -382,7 +385,41 @@ func (o SCADatabase) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StartScan) {
 		toSerialize["start_scan"] = o.StartScan
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SCADatabase) UnmarshalJSON(data []byte) (err error) {
+	varSCADatabase := _SCADatabase{}
+
+	err = json.Unmarshal(data, &varSCADatabase)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SCADatabase(varSCADatabase)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "end_scan")
+		delete(additionalProperties, "fail")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "pass")
+		delete(additionalProperties, "policy_id")
+		delete(additionalProperties, "references")
+		delete(additionalProperties, "score")
+		delete(additionalProperties, "start_scan")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSCADatabase struct {

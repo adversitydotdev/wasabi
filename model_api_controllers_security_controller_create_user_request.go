@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &ApiControllersSecurityControllerCreateUserRequest{}
 
 // ApiControllersSecurityControllerCreateUserRequest struct for ApiControllersSecurityControllerCreateUserRequest
 type ApiControllersSecurityControllerCreateUserRequest struct {
-	Username string `json:"username"`
-	Password string `json:"password"`
+	Username             string `json:"username"`
+	Password             string `json:"password"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiControllersSecurityControllerCreateUserRequest ApiControllersSecurityControllerCreateUserRequest
@@ -106,6 +106,11 @@ func (o ApiControllersSecurityControllerCreateUserRequest) ToMap() (map[string]i
 	toSerialize := map[string]interface{}{}
 	toSerialize["username"] = o.Username
 	toSerialize["password"] = o.Password
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -134,15 +139,21 @@ func (o *ApiControllersSecurityControllerCreateUserRequest) UnmarshalJSON(data [
 
 	varApiControllersSecurityControllerCreateUserRequest := _ApiControllersSecurityControllerCreateUserRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiControllersSecurityControllerCreateUserRequest)
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerCreateUserRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiControllersSecurityControllerCreateUserRequest(varApiControllersSecurityControllerCreateUserRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "username")
+		delete(additionalProperties, "password")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

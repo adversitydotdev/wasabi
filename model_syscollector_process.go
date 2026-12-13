@@ -77,8 +77,11 @@ type SyscollectorProcess struct {
 	// Total VM size (KB)
 	VmSize *int32 `json:"vm_size,omitempty"`
 	// Agent ID
-	AgentId *string `json:"agent_id,omitempty"`
+	AgentId              *string `json:"agent_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorProcess SyscollectorProcess
 
 // NewSyscollectorProcess instantiates a new SyscollectorProcess object
 // This constructor will assign default values to properties that have it defined,
@@ -1157,7 +1160,62 @@ func (o SyscollectorProcess) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agent_id"] = o.AgentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorProcess) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorProcess := _SyscollectorProcess{}
+
+	err = json.Unmarshal(data, &varSyscollectorProcess)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorProcess(varSyscollectorProcess)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "argvs")
+		delete(additionalProperties, "cmd")
+		delete(additionalProperties, "egroup")
+		delete(additionalProperties, "euser")
+		delete(additionalProperties, "fgroup")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "nice")
+		delete(additionalProperties, "nlwp")
+		delete(additionalProperties, "pgrp")
+		delete(additionalProperties, "pid")
+		delete(additionalProperties, "ppid")
+		delete(additionalProperties, "priority")
+		delete(additionalProperties, "processor")
+		delete(additionalProperties, "resident")
+		delete(additionalProperties, "rgroup")
+		delete(additionalProperties, "ruser")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "session")
+		delete(additionalProperties, "sgroup")
+		delete(additionalProperties, "share")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "start_time")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "stime")
+		delete(additionalProperties, "suser")
+		delete(additionalProperties, "tgid")
+		delete(additionalProperties, "tty")
+		delete(additionalProperties, "utime")
+		delete(additionalProperties, "vm_size")
+		delete(additionalProperties, "agent_id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorProcess struct {

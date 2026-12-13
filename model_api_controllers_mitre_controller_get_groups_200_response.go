@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersMitreControllerGetGroups200Response{}
 // ApiControllersMitreControllerGetGroups200Response struct for ApiControllersMitreControllerGetGroups200Response
 type ApiControllersMitreControllerGetGroups200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string           `json:"message,omitempty"`
-	Data    *AllItemsResponse `json:"data,omitempty"`
+	Message              *string           `json:"message,omitempty"`
+	Data                 *AllItemsResponse `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersMitreControllerGetGroups200Response ApiControllersMitreControllerGetGroups200Response
 
 // NewApiControllersMitreControllerGetGroups200Response instantiates a new ApiControllersMitreControllerGetGroups200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersMitreControllerGetGroups200Response) ToMap() (map[string]i
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersMitreControllerGetGroups200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersMitreControllerGetGroups200Response := _ApiControllersMitreControllerGetGroups200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersMitreControllerGetGroups200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersMitreControllerGetGroups200Response(varApiControllersMitreControllerGetGroups200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersMitreControllerGetGroups200Response struct {

@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ItemAffected{}
 // ItemAffected struct for ItemAffected
 type ItemAffected struct {
 	// Items that successfully applied the API call action
-	AffectedItems []ItemAffectedAffectedItemsInner `json:"affected_items"`
+	AffectedItems        []ItemAffectedAffectedItemsInner `json:"affected_items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ItemAffected ItemAffected
@@ -80,6 +80,11 @@ func (o ItemAffected) MarshalJSON() ([]byte, error) {
 func (o ItemAffected) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["affected_items"] = o.AffectedItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ItemAffected) UnmarshalJSON(data []byte) (err error) {
 
 	varItemAffected := _ItemAffected{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varItemAffected)
+	err = json.Unmarshal(data, &varItemAffected)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ItemAffected(varItemAffected)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "affected_items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

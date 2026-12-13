@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesSyscheck struct {
 	// Syscheck messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the syscheck queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesSyscheck WazuhAnalysisdStatsItemMetricsQueuesSyscheck
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesSyscheck instantiates a new WazuhAnalysisdStatsItemMetricsQueuesSyscheck object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesSyscheck) ToMap() (map[string]interf
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesSyscheck) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesSyscheck := _WazuhAnalysisdStatsItemMetricsQueuesSyscheck{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesSyscheck)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesSyscheck(varWazuhAnalysisdStatsItemMetricsQueuesSyscheck)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesSyscheck struct {

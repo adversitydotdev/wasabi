@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersExperimentalControllerGetHotfixesInfo200Re
 // ApiControllersExperimentalControllerGetHotfixesInfo200Response struct for ApiControllersExperimentalControllerGetHotfixesInfo200Response
 type ApiControllersExperimentalControllerGetHotfixesInfo200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                               `json:"message,omitempty"`
-	Data    *AllItemsResponseSyscollectorHotfixes `json:"data,omitempty"`
+	Message              *string                               `json:"message,omitempty"`
+	Data                 *AllItemsResponseSyscollectorHotfixes `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersExperimentalControllerGetHotfixesInfo200Response ApiControllersExperimentalControllerGetHotfixesInfo200Response
 
 // NewApiControllersExperimentalControllerGetHotfixesInfo200Response instantiates a new ApiControllersExperimentalControllerGetHotfixesInfo200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersExperimentalControllerGetHotfixesInfo200Response) ToMap() 
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersExperimentalControllerGetHotfixesInfo200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersExperimentalControllerGetHotfixesInfo200Response := _ApiControllersExperimentalControllerGetHotfixesInfo200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersExperimentalControllerGetHotfixesInfo200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersExperimentalControllerGetHotfixesInfo200Response(varApiControllersExperimentalControllerGetHotfixesInfo200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersExperimentalControllerGetHotfixesInfo200Response struct {

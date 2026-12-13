@@ -25,9 +25,12 @@ type WazuhLogs struct {
 	// Log level
 	Level *string `json:"level,omitempty"`
 	// Wazuh component that logged the event
-	Tag       *string    `json:"tag,omitempty"`
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	Tag                  *string    `json:"tag,omitempty"`
+	Timestamp            *time.Time `json:"timestamp,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhLogs WazuhLogs
 
 // NewWazuhLogs instantiates a new WazuhLogs object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o WazuhLogs) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Timestamp) {
 		toSerialize["timestamp"] = o.Timestamp
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhLogs) UnmarshalJSON(data []byte) (err error) {
+	varWazuhLogs := _WazuhLogs{}
+
+	err = json.Unmarshal(data, &varWazuhLogs)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhLogs(varWazuhLogs)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "level")
+		delete(additionalProperties, "tag")
+		delete(additionalProperties, "timestamp")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhLogs struct {

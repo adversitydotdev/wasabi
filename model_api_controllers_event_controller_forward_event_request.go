@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &ApiControllersEventControllerForwardEventRequest{}
 // ApiControllersEventControllerForwardEventRequest struct for ApiControllersEventControllerForwardEventRequest
 type ApiControllersEventControllerForwardEventRequest struct {
 	// Bulk of events
-	Events []string `json:"events"`
+	Events               []string `json:"events"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _ApiControllersEventControllerForwardEventRequest ApiControllersEventControllerForwardEventRequest
@@ -80,6 +80,11 @@ func (o ApiControllersEventControllerForwardEventRequest) MarshalJSON() ([]byte,
 func (o ApiControllersEventControllerForwardEventRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["events"] = o.Events
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *ApiControllersEventControllerForwardEventRequest) UnmarshalJSON(data []
 
 	varApiControllersEventControllerForwardEventRequest := _ApiControllersEventControllerForwardEventRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varApiControllersEventControllerForwardEventRequest)
+	err = json.Unmarshal(data, &varApiControllersEventControllerForwardEventRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = ApiControllersEventControllerForwardEventRequest(varApiControllersEventControllerForwardEventRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "events")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

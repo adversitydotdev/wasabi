@@ -22,8 +22,11 @@ type SecurityConfiguration struct {
 	// Time in seconds until the token expires
 	AuthTokenExpTimeout *int32 `json:"auth_token_exp_timeout,omitempty"`
 	// RBAC mode (white/black)
-	RbacMode *string `json:"rbac_mode,omitempty"`
+	RbacMode             *string `json:"rbac_mode,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SecurityConfiguration SecurityConfiguration
 
 // NewSecurityConfiguration instantiates a new SecurityConfiguration object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o SecurityConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RbacMode) {
 		toSerialize["rbac_mode"] = o.RbacMode
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SecurityConfiguration) UnmarshalJSON(data []byte) (err error) {
+	varSecurityConfiguration := _SecurityConfiguration{}
+
+	err = json.Unmarshal(data, &varSecurityConfiguration)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SecurityConfiguration(varSecurityConfiguration)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "auth_token_exp_timeout")
+		delete(additionalProperties, "rbac_mode")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSecurityConfiguration struct {

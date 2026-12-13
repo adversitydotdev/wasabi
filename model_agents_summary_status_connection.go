@@ -19,12 +19,15 @@ var _ MappedNullable = &AgentsSummaryStatusConnection{}
 
 // AgentsSummaryStatusConnection struct for AgentsSummaryStatusConnection
 type AgentsSummaryStatusConnection struct {
-	Total          *int32 `json:"total,omitempty"`
-	Active         *int32 `json:"active,omitempty"`
-	Disconnected   *int32 `json:"disconnected,omitempty"`
-	NeverConnected *int32 `json:"never_connected,omitempty"`
-	Pending        *int32 `json:"pending,omitempty"`
+	Total                *int32 `json:"total,omitempty"`
+	Active               *int32 `json:"active,omitempty"`
+	Disconnected         *int32 `json:"disconnected,omitempty"`
+	NeverConnected       *int32 `json:"never_connected,omitempty"`
+	Pending              *int32 `json:"pending,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentsSummaryStatusConnection AgentsSummaryStatusConnection
 
 // NewAgentsSummaryStatusConnection instantiates a new AgentsSummaryStatusConnection object
 // This constructor will assign default values to properties that have it defined,
@@ -228,7 +231,37 @@ func (o AgentsSummaryStatusConnection) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Pending) {
 		toSerialize["pending"] = o.Pending
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentsSummaryStatusConnection) UnmarshalJSON(data []byte) (err error) {
+	varAgentsSummaryStatusConnection := _AgentsSummaryStatusConnection{}
+
+	err = json.Unmarshal(data, &varAgentsSummaryStatusConnection)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentsSummaryStatusConnection(varAgentsSummaryStatusConnection)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "active")
+		delete(additionalProperties, "disconnected")
+		delete(additionalProperties, "never_connected")
+		delete(additionalProperties, "pending")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentsSummaryStatusConnection struct {

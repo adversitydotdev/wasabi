@@ -20,10 +20,13 @@ var _ MappedNullable = &WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents{}
 // WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents struct for WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents
 type WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents struct {
 	// Total processed events (analyzed by rules) from agent
-	Processed         *int32                                                                  `json:"processed,omitempty"`
-	ReceivedBreakdown *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown `json:"received_breakdown,omitempty"`
-	WrittenBreakdown  *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown  `json:"written_breakdown,omitempty"`
+	Processed            *int32                                                                  `json:"processed,omitempty"`
+	ReceivedBreakdown    *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown `json:"received_breakdown,omitempty"`
+	WrittenBreakdown     *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown  `json:"written_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents object
 // This constructor will assign default values to properties that have it defined,
@@ -157,7 +160,35 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents) ToMap() (map[stri
 	if !IsNil(o.WrittenBreakdown) {
 		toSerialize["written_breakdown"] = o.WrittenBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents := _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents(varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "processed")
+		delete(additionalProperties, "received_breakdown")
+		delete(additionalProperties, "written_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents struct {

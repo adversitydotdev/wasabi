@@ -19,10 +19,13 @@ var _ MappedNullable = &NewVersionsLastAvailableMajorSemver{}
 
 // NewVersionsLastAvailableMajorSemver struct for NewVersionsLastAvailableMajorSemver
 type NewVersionsLastAvailableMajorSemver struct {
-	Major *int32 `json:"major,omitempty"`
-	Minor *int32 `json:"minor,omitempty"`
-	Patch *int32 `json:"patch,omitempty"`
+	Major                *int32 `json:"major,omitempty"`
+	Minor                *int32 `json:"minor,omitempty"`
+	Patch                *int32 `json:"patch,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NewVersionsLastAvailableMajorSemver NewVersionsLastAvailableMajorSemver
 
 // NewNewVersionsLastAvailableMajorSemver instantiates a new NewVersionsLastAvailableMajorSemver object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o NewVersionsLastAvailableMajorSemver) ToMap() (map[string]interface{}, er
 	if !IsNil(o.Patch) {
 		toSerialize["patch"] = o.Patch
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NewVersionsLastAvailableMajorSemver) UnmarshalJSON(data []byte) (err error) {
+	varNewVersionsLastAvailableMajorSemver := _NewVersionsLastAvailableMajorSemver{}
+
+	err = json.Unmarshal(data, &varNewVersionsLastAvailableMajorSemver)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NewVersionsLastAvailableMajorSemver(varNewVersionsLastAvailableMajorSemver)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "major")
+		delete(additionalProperties, "minor")
+		delete(additionalProperties, "patch")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNewVersionsLastAvailableMajorSemver struct {

@@ -20,9 +20,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueries{}
 // WazuhDBStatsItemMetricsQueries struct for WazuhDBStatsItemMetricsQueries
 type WazuhDBStatsItemMetricsQueries struct {
 	// Total number of queries through WazuhDB socket
-	Received          *int32                                           `json:"received,omitempty"`
-	ReceivedBreakdown *WazuhDBStatsItemMetricsQueriesReceivedBreakdown `json:"received_breakdown,omitempty"`
+	Received             *int32                                           `json:"received,omitempty"`
+	ReceivedBreakdown    *WazuhDBStatsItemMetricsQueriesReceivedBreakdown `json:"received_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueries WazuhDBStatsItemMetricsQueries
 
 // NewWazuhDBStatsItemMetricsQueries instantiates a new WazuhDBStatsItemMetricsQueries object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o WazuhDBStatsItemMetricsQueries) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.ReceivedBreakdown) {
 		toSerialize["received_breakdown"] = o.ReceivedBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueries) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueries := _WazuhDBStatsItemMetricsQueries{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueries)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueries(varWazuhDBStatsItemMetricsQueries)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "received")
+		delete(additionalProperties, "received_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueries struct {

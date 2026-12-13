@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesRootcheck struct {
 	// Rootcheck messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the rootcheck queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesRootcheck WazuhAnalysisdStatsItemMetricsQueuesRootcheck
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesRootcheck instantiates a new WazuhAnalysisdStatsItemMetricsQueuesRootcheck object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesRootcheck) ToMap() (map[string]inter
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesRootcheck) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesRootcheck := _WazuhAnalysisdStatsItemMetricsQueuesRootcheck{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesRootcheck)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesRootcheck(varWazuhAnalysisdStatsItemMetricsQueuesRootcheck)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesRootcheck struct {

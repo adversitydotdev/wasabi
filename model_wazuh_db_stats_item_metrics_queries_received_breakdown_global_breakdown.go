@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown struct {
-	Db     *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb     `json:"db,omitempty"`
-	Tables *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTables `json:"tables,omitempty"`
+	Db                   *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb     `json:"db,omitempty"`
+	Tables               *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTables `json:"tables,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown) ToMap() 
 	if !IsNil(o.Tables) {
 		toSerialize["tables"] = o.Tables
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "db")
+		delete(additionalProperties, "tables")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown struct {

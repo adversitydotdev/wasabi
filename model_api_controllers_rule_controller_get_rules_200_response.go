@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersRuleControllerGetRules200Response{}
 // ApiControllersRuleControllerGetRules200Response struct for ApiControllersRuleControllerGetRules200Response
 type ApiControllersRuleControllerGetRules200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseRules `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseRules `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersRuleControllerGetRules200Response ApiControllersRuleControllerGetRules200Response
 
 // NewApiControllersRuleControllerGetRules200Response instantiates a new ApiControllersRuleControllerGetRules200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersRuleControllerGetRules200Response) ToMap() (map[string]int
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersRuleControllerGetRules200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersRuleControllerGetRules200Response := _ApiControllersRuleControllerGetRules200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersRuleControllerGetRules200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersRuleControllerGetRules200Response(varApiControllersRuleControllerGetRules200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersRuleControllerGetRules200Response struct {

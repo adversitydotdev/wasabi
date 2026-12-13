@@ -22,8 +22,11 @@ type AgentSynced struct {
 	// Agent ID
 	Id *string `json:"id,omitempty"`
 	// Sync info
-	Synced *bool `json:"synced,omitempty"`
+	Synced               *bool `json:"synced,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentSynced AgentSynced
 
 // NewAgentSynced instantiates a new AgentSynced object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o AgentSynced) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Synced) {
 		toSerialize["synced"] = o.Synced
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentSynced) UnmarshalJSON(data []byte) (err error) {
+	varAgentSynced := _AgentSynced{}
+
+	err = json.Unmarshal(data, &varAgentSynced)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentSynced(varAgentSynced)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "synced")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentSynced struct {

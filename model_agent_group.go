@@ -25,8 +25,11 @@ type AgentGroup struct {
 	// MD5 checksum of all group shared files merged in a single one (merged.mg)
 	MergedSum *string `json:"mergedSum,omitempty"`
 	// MD5 checksum of the group configuration file (agent.conf)
-	ConfigSum *string `json:"configSum,omitempty"`
+	ConfigSum            *string `json:"configSum,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentGroup AgentGroup
 
 // NewAgentGroup instantiates a new AgentGroup object
 // This constructor will assign default values to properties that have it defined,
@@ -195,7 +198,36 @@ func (o AgentGroup) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ConfigSum) {
 		toSerialize["configSum"] = o.ConfigSum
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentGroup) UnmarshalJSON(data []byte) (err error) {
+	varAgentGroup := _AgentGroup{}
+
+	err = json.Unmarshal(data, &varAgentGroup)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentGroup(varAgentGroup)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "count")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "mergedSum")
+		delete(additionalProperties, "configSum")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentGroup struct {

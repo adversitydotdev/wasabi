@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhRemotedStatsAgentsItemAgentsInnerMetrics{}
 
 // WazuhRemotedStatsAgentsItemAgentsInnerMetrics struct for WazuhRemotedStatsAgentsItemAgentsInnerMetrics
 type WazuhRemotedStatsAgentsItemAgentsInnerMetrics struct {
-	Messages *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages `json:"messages,omitempty"`
+	Messages             *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages `json:"messages,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsAgentsItemAgentsInnerMetrics WazuhRemotedStatsAgentsItemAgentsInnerMetrics
 
 // NewWazuhRemotedStatsAgentsItemAgentsInnerMetrics instantiates a new WazuhRemotedStatsAgentsItemAgentsInnerMetrics object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhRemotedStatsAgentsItemAgentsInnerMetrics) ToMap() (map[string]inter
 	if !IsNil(o.Messages) {
 		toSerialize["messages"] = o.Messages
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsAgentsItemAgentsInnerMetrics) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsAgentsItemAgentsInnerMetrics := _WazuhRemotedStatsAgentsItemAgentsInnerMetrics{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsAgentsItemAgentsInnerMetrics)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsAgentsItemAgentsInnerMetrics(varWazuhRemotedStatsAgentsItemAgentsInnerMetrics)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "messages")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsAgentsItemAgentsInnerMetrics struct {

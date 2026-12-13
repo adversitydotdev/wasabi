@@ -23,8 +23,11 @@ type WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown stru
 	Control          *int32                                                                                  `json:"control,omitempty"`
 	ControlBreakdown *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown `json:"control_breakdown,omitempty"`
 	// Event messages (syscheck, syscollector, logcollector, etc.) received from agent
-	Event *int32 `json:"event,omitempty"`
+	Event                *int32 `json:"event,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown
 
 // NewWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown instantiates a new WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown) 
 	if !IsNil(o.Event) {
 		toSerialize["event"] = o.Event
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown := _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown(varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "control")
+		delete(additionalProperties, "control_breakdown")
+		delete(additionalProperties, "event")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown struct {

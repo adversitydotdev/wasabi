@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreak
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb Time taken by all queries per operation (milliseconds)
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb struct {
-	Backup *int32 `json:"backup,omitempty"`
-	Sql    *int32 `json:"sql,omitempty"`
+	Backup               *int32 `json:"backup,omitempty"`
+	Sql                  *int32 `json:"sql,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb) ToMap() 
 	if !IsNil(o.Sql) {
 		toSerialize["sql"] = o.Sql
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb := _WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb(varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "backup")
+		delete(additionalProperties, "sql")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb struct {

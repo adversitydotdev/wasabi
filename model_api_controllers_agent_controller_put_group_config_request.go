@@ -20,8 +20,11 @@ var _ MappedNullable = &ApiControllersAgentControllerPutGroupConfigRequest{}
 // ApiControllersAgentControllerPutGroupConfigRequest struct for ApiControllersAgentControllerPutGroupConfigRequest
 type ApiControllersAgentControllerPutGroupConfigRequest struct {
 	// File to update
-	TmpFile *string `json:"tmp_file,omitempty"`
+	TmpFile              *string `json:"tmp_file,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerPutGroupConfigRequest ApiControllersAgentControllerPutGroupConfigRequest
 
 // NewApiControllersAgentControllerPutGroupConfigRequest instantiates a new ApiControllersAgentControllerPutGroupConfigRequest object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o ApiControllersAgentControllerPutGroupConfigRequest) ToMap() (map[string]
 	if !IsNil(o.TmpFile) {
 		toSerialize["tmp_file"] = o.TmpFile
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerPutGroupConfigRequest) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerPutGroupConfigRequest := _ApiControllersAgentControllerPutGroupConfigRequest{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerPutGroupConfigRequest)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerPutGroupConfigRequest(varApiControllersAgentControllerPutGroupConfigRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tmp_file")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerPutGroupConfigRequest struct {

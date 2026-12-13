@@ -19,22 +19,25 @@ var _ MappedNullable = &WazuhAnalysisdStatsItemMetricsQueues{}
 
 // WazuhAnalysisdStatsItemMetricsQueues struct for WazuhAnalysisdStatsItemMetricsQueues
 type WazuhAnalysisdStatsItemMetricsQueues struct {
-	Alerts       *WazuhAnalysisdStatsItemMetricsQueuesAlerts       `json:"alerts,omitempty"`
-	Archives     *WazuhAnalysisdStatsItemMetricsQueuesArchives     `json:"archives,omitempty"`
-	Dbsync       *WazuhAnalysisdStatsItemMetricsQueuesDbsync       `json:"dbsync,omitempty"`
-	Eventchannel *WazuhAnalysisdStatsItemMetricsQueuesEventchannel `json:"eventchannel,omitempty"`
-	Firewall     *WazuhAnalysisdStatsItemMetricsQueuesFirewall     `json:"firewall,omitempty"`
-	Fts          *WazuhAnalysisdStatsItemMetricsQueuesFts          `json:"fts,omitempty"`
-	Hostinfo     *WazuhAnalysisdStatsItemMetricsQueuesHostinfo     `json:"hostinfo,omitempty"`
-	Others       *WazuhAnalysisdStatsItemMetricsQueuesOthers       `json:"others,omitempty"`
-	Processed    *WazuhAnalysisdStatsItemMetricsQueuesProcessed    `json:"processed,omitempty"`
-	Rootcheck    *WazuhAnalysisdStatsItemMetricsQueuesRootcheck    `json:"rootcheck,omitempty"`
-	Sca          *WazuhAnalysisdStatsItemMetricsQueuesSca          `json:"sca,omitempty"`
-	Stats        *WazuhAnalysisdStatsItemMetricsQueuesStats        `json:"stats,omitempty"`
-	Syscheck     *WazuhAnalysisdStatsItemMetricsQueuesSyscheck     `json:"syscheck,omitempty"`
-	Syscollector *WazuhAnalysisdStatsItemMetricsQueuesSyscollector `json:"syscollector,omitempty"`
-	Upgrade      *WazuhAnalysisdStatsItemMetricsQueuesUpgrade      `json:"upgrade,omitempty"`
+	Alerts               *WazuhAnalysisdStatsItemMetricsQueuesAlerts       `json:"alerts,omitempty"`
+	Archives             *WazuhAnalysisdStatsItemMetricsQueuesArchives     `json:"archives,omitempty"`
+	Dbsync               *WazuhAnalysisdStatsItemMetricsQueuesDbsync       `json:"dbsync,omitempty"`
+	Eventchannel         *WazuhAnalysisdStatsItemMetricsQueuesEventchannel `json:"eventchannel,omitempty"`
+	Firewall             *WazuhAnalysisdStatsItemMetricsQueuesFirewall     `json:"firewall,omitempty"`
+	Fts                  *WazuhAnalysisdStatsItemMetricsQueuesFts          `json:"fts,omitempty"`
+	Hostinfo             *WazuhAnalysisdStatsItemMetricsQueuesHostinfo     `json:"hostinfo,omitempty"`
+	Others               *WazuhAnalysisdStatsItemMetricsQueuesOthers       `json:"others,omitempty"`
+	Processed            *WazuhAnalysisdStatsItemMetricsQueuesProcessed    `json:"processed,omitempty"`
+	Rootcheck            *WazuhAnalysisdStatsItemMetricsQueuesRootcheck    `json:"rootcheck,omitempty"`
+	Sca                  *WazuhAnalysisdStatsItemMetricsQueuesSca          `json:"sca,omitempty"`
+	Stats                *WazuhAnalysisdStatsItemMetricsQueuesStats        `json:"stats,omitempty"`
+	Syscheck             *WazuhAnalysisdStatsItemMetricsQueuesSyscheck     `json:"syscheck,omitempty"`
+	Syscollector         *WazuhAnalysisdStatsItemMetricsQueuesSyscollector `json:"syscollector,omitempty"`
+	Upgrade              *WazuhAnalysisdStatsItemMetricsQueuesUpgrade      `json:"upgrade,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueues WazuhAnalysisdStatsItemMetricsQueues
 
 // NewWazuhAnalysisdStatsItemMetricsQueues instantiates a new WazuhAnalysisdStatsItemMetricsQueues object
 // This constructor will assign default values to properties that have it defined,
@@ -588,7 +591,47 @@ func (o WazuhAnalysisdStatsItemMetricsQueues) ToMap() (map[string]interface{}, e
 	if !IsNil(o.Upgrade) {
 		toSerialize["upgrade"] = o.Upgrade
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueues) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueues := _WazuhAnalysisdStatsItemMetricsQueues{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueues)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueues(varWazuhAnalysisdStatsItemMetricsQueues)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "alerts")
+		delete(additionalProperties, "archives")
+		delete(additionalProperties, "dbsync")
+		delete(additionalProperties, "eventchannel")
+		delete(additionalProperties, "firewall")
+		delete(additionalProperties, "fts")
+		delete(additionalProperties, "hostinfo")
+		delete(additionalProperties, "others")
+		delete(additionalProperties, "processed")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "stats")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "syscollector")
+		delete(additionalProperties, "upgrade")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueues struct {

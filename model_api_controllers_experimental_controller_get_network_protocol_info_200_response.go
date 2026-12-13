@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersExperimentalControllerGetNetworkProtocolIn
 // ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response struct for ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
 type ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                               `json:"message,omitempty"`
-	Data    *AllItemsResponseSyscollectorProtocol `json:"data,omitempty"`
+	Message              *string                               `json:"message,omitempty"`
+	Data                 *AllItemsResponseSyscollectorProtocol `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
 
 // NewApiControllersExperimentalControllerGetNetworkProtocolInfo200Response instantiates a new ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response) T
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersExperimentalControllerGetNetworkProtocolInfo200Response := _ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersExperimentalControllerGetNetworkProtocolInfo200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response(varApiControllersExperimentalControllerGetNetworkProtocolInfo200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersExperimentalControllerGetNetworkProtocolInfo200Response struct {

@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,8 +20,9 @@ var _ MappedNullable = &SimpleApiError{}
 
 // SimpleApiError struct for SimpleApiError
 type SimpleApiError struct {
-	Error map[string]SimpleApiErrorErrorValue `json:"error"`
-	Id    []SimpleApiErrorIdInner             `json:"id,omitempty"`
+	Error                map[string]SimpleApiErrorErrorValue `json:"error"`
+	Id                   []SimpleApiErrorIdInner             `json:"id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _SimpleApiError SimpleApiError
@@ -115,6 +115,11 @@ func (o SimpleApiError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -142,15 +147,21 @@ func (o *SimpleApiError) UnmarshalJSON(data []byte) (err error) {
 
 	varSimpleApiError := _SimpleApiError{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varSimpleApiError)
+	err = json.Unmarshal(data, &varSimpleApiError)
 
 	if err != nil {
 		return err
 	}
 
 	*o = SimpleApiError(varSimpleApiError)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

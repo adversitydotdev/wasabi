@@ -19,10 +19,13 @@ var _ MappedNullable = &NodeHealthcheckNameStatusLastSyncAgentgroup{}
 
 // NodeHealthcheckNameStatusLastSyncAgentgroup struct for NodeHealthcheckNameStatusLastSyncAgentgroup
 type NodeHealthcheckNameStatusLastSyncAgentgroup struct {
-	DateStart     *string `json:"date_start,omitempty"`
-	DateEnd       *string `json:"date_end,omitempty"`
-	NSyncedChunks *int32  `json:"n_synced_chunks,omitempty"`
+	DateStart            *string `json:"date_start,omitempty"`
+	DateEnd              *string `json:"date_end,omitempty"`
+	NSyncedChunks        *int32  `json:"n_synced_chunks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckNameStatusLastSyncAgentgroup NodeHealthcheckNameStatusLastSyncAgentgroup
 
 // NewNodeHealthcheckNameStatusLastSyncAgentgroup instantiates a new NodeHealthcheckNameStatusLastSyncAgentgroup object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o NodeHealthcheckNameStatusLastSyncAgentgroup) ToMap() (map[string]interfa
 	if !IsNil(o.NSyncedChunks) {
 		toSerialize["n_synced_chunks"] = o.NSyncedChunks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameStatusLastSyncAgentgroup) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameStatusLastSyncAgentgroup := _NodeHealthcheckNameStatusLastSyncAgentgroup{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameStatusLastSyncAgentgroup)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameStatusLastSyncAgentgroup(varNodeHealthcheckNameStatusLastSyncAgentgroup)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date_start")
+		delete(additionalProperties, "date_end")
+		delete(additionalProperties, "n_synced_chunks")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameStatusLastSyncAgentgroup struct {

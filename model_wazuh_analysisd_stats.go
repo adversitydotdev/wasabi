@@ -92,8 +92,11 @@ type WazuhAnalysisdStats struct {
 	// Windows events queue size
 	WinevtQueueSize *float32 `json:"winevt_queue_size,omitempty"`
 	// Same as `syscheck_queue_usage` but for Windows events
-	WinevtQueueUsage *float32 `json:"winevt_queue_usage,omitempty"`
+	WinevtQueueUsage     *float32 `json:"winevt_queue_usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStats WazuhAnalysisdStats
 
 // NewWazuhAnalysisdStats instantiates a new WazuhAnalysisdStats object
 // This constructor will assign default values to properties that have it defined,
@@ -1417,7 +1420,69 @@ func (o WazuhAnalysisdStats) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.WinevtQueueUsage) {
 		toSerialize["winevt_queue_usage"] = o.WinevtQueueUsage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStats) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStats := _WazuhAnalysisdStats{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStats)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStats(varWazuhAnalysisdStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "alerts_queue_size")
+		delete(additionalProperties, "alerts_queue_usage")
+		delete(additionalProperties, "alerts_written")
+		delete(additionalProperties, "archives_queue_size")
+		delete(additionalProperties, "archives_queue_usage")
+		delete(additionalProperties, "event_queue_size")
+		delete(additionalProperties, "event_queue_usage")
+		delete(additionalProperties, "events_dropped")
+		delete(additionalProperties, "events_processed")
+		delete(additionalProperties, "events_received")
+		delete(additionalProperties, "firewall_queue_size")
+		delete(additionalProperties, "firewall_queue_usage")
+		delete(additionalProperties, "firewall_written")
+		delete(additionalProperties, "fts_written")
+		delete(additionalProperties, "hostinfo_queue_size")
+		delete(additionalProperties, "hostinfo_queue_usage")
+		delete(additionalProperties, "other_events_decoded")
+		delete(additionalProperties, "rootcheck_events_decoded")
+		delete(additionalProperties, "rootcheck_queue_size")
+		delete(additionalProperties, "rootcheck_queue_usage")
+		delete(additionalProperties, "rule_matching_queue_size")
+		delete(additionalProperties, "rule_matching_queue_usage")
+		delete(additionalProperties, "sca_events_decoded")
+		delete(additionalProperties, "sca_queue_size")
+		delete(additionalProperties, "sca_queue_usage")
+		delete(additionalProperties, "statistical_queue_size")
+		delete(additionalProperties, "statistical_queue_usage")
+		delete(additionalProperties, "syscheck_events_decoded")
+		delete(additionalProperties, "syscheck_queue_size")
+		delete(additionalProperties, "syscheck_queue_usage")
+		delete(additionalProperties, "syscollector_events_decoded")
+		delete(additionalProperties, "syscollector_queue_size")
+		delete(additionalProperties, "syscollector_queue_usage")
+		delete(additionalProperties, "total_events_decoded")
+		delete(additionalProperties, "winevt_events_decoded")
+		delete(additionalProperties, "winevt_queue_size")
+		delete(additionalProperties, "winevt_queue_usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStats struct {

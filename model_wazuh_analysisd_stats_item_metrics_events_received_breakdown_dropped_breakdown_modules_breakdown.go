@@ -51,8 +51,11 @@ type WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModule
 	// Events discarded from syscollector module because the queue was full
 	Syscollector *int32 `json:"syscollector,omitempty"`
 	// Events discarded from upgrade agent module because the queue was full
-	Upgrade *int32 `json:"upgrade,omitempty"`
+	Upgrade              *int32 `json:"upgrade,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown
 
 // NewWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown instantiates a new WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -676,7 +679,49 @@ func (o WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownMod
 	if !IsNil(o.Upgrade) {
 		toSerialize["upgrade"] = o.Upgrade
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown := _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown(varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "aws")
+		delete(additionalProperties, "azure")
+		delete(additionalProperties, "ciscat")
+		delete(additionalProperties, "command")
+		delete(additionalProperties, "docker")
+		delete(additionalProperties, "gcp")
+		delete(additionalProperties, "github")
+		delete(additionalProperties, "logcollector_breakdown")
+		delete(additionalProperties, "office365")
+		delete(additionalProperties, "ms-graph")
+		delete(additionalProperties, "oscap")
+		delete(additionalProperties, "osquery")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "syscollector")
+		delete(additionalProperties, "upgrade")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown struct {

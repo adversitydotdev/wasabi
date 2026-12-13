@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetConfValidation200Respo
 // ApiControllersClusterControllerGetConfValidation200Response struct for ApiControllersClusterControllerGetConfValidation200Response
 type ApiControllersClusterControllerGetConfValidation200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                           `json:"message,omitempty"`
-	Data    *AllItemsResponseValidationStatus `json:"data,omitempty"`
+	Message              *string                           `json:"message,omitempty"`
+	Data                 *AllItemsResponseValidationStatus `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetConfValidation200Response ApiControllersClusterControllerGetConfValidation200Response
 
 // NewApiControllersClusterControllerGetConfValidation200Response instantiates a new ApiControllersClusterControllerGetConfValidation200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetConfValidation200Response) ToMap() (ma
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetConfValidation200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetConfValidation200Response := _ApiControllersClusterControllerGetConfValidation200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetConfValidation200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetConfValidation200Response(varApiControllersClusterControllerGetConfValidation200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetConfValidation200Response struct {

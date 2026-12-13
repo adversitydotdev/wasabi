@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,8 +21,9 @@ var _ MappedNullable = &PoliciesRequest{}
 // PoliciesRequest struct for PoliciesRequest
 type PoliciesRequest struct {
 	// Policy name
-	Name   string                `json:"name"`
-	Policy PoliciesRequestPolicy `json:"policy"`
+	Name                 string                `json:"name"`
+	Policy               PoliciesRequestPolicy `json:"policy"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PoliciesRequest PoliciesRequest
@@ -107,6 +107,11 @@ func (o PoliciesRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["policy"] = o.Policy
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -135,15 +140,21 @@ func (o *PoliciesRequest) UnmarshalJSON(data []byte) (err error) {
 
 	varPoliciesRequest := _PoliciesRequest{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPoliciesRequest)
+	err = json.Unmarshal(data, &varPoliciesRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PoliciesRequest(varPoliciesRequest)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "policy")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

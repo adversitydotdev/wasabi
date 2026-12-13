@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetClusterNodes200Respons
 // ApiControllersClusterControllerGetClusterNodes200Response struct for ApiControllersClusterControllerGetClusterNodes200Response
 type ApiControllersClusterControllerGetClusterNodes200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                       `json:"message,omitempty"`
-	Data    *AllItemsResponseClusterNodes `json:"data,omitempty"`
+	Message              *string                       `json:"message,omitempty"`
+	Data                 *AllItemsResponseClusterNodes `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetClusterNodes200Response ApiControllersClusterControllerGetClusterNodes200Response
 
 // NewApiControllersClusterControllerGetClusterNodes200Response instantiates a new ApiControllersClusterControllerGetClusterNodes200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetClusterNodes200Response) ToMap() (map[
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetClusterNodes200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetClusterNodes200Response := _ApiControllersClusterControllerGetClusterNodes200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetClusterNodes200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetClusterNodes200Response(varApiControllersClusterControllerGetClusterNodes200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetClusterNodes200Response struct {

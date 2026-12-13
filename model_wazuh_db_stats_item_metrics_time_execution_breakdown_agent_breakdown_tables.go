@@ -19,13 +19,16 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakd
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables Time taken by all queries per table (milliseconds)
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables struct {
-	Ciscat       *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat       `json:"ciscat,omitempty"`
-	Rootcheck    *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck    `json:"rootcheck,omitempty"`
-	Sca          *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca          `json:"sca,omitempty"`
-	Sync         *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync         `json:"sync,omitempty"`
-	Syscheck     *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck     `json:"syscheck,omitempty"`
-	Syscollector *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector `json:"syscollector,omitempty"`
+	Ciscat               *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat       `json:"ciscat,omitempty"`
+	Rootcheck            *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck    `json:"rootcheck,omitempty"`
+	Sca                  *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca          `json:"sca,omitempty"`
+	Sync                 *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync         `json:"sync,omitempty"`
+	Syscheck             *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck     `json:"syscheck,omitempty"`
+	Syscollector         *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector `json:"syscollector,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables object
 // This constructor will assign default values to properties that have it defined,
@@ -264,7 +267,38 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables) ToMap
 	if !IsNil(o.Syscollector) {
 		toSerialize["syscollector"] = o.Syscollector
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables := _WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables(varWazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ciscat")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "sync")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "syscollector")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables struct {

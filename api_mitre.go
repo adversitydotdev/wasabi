@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -19,23 +19,22 @@ import (
 	"reflect"
 )
 
-
 // MITREAPIService MITREAPI service
 type MITREAPIService service
 
 type ApiApiControllersMitreControllerGetGroupsRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	groupIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	groupIds        *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // List of MITRE&#39;s group IDs (separated by comma)
@@ -62,7 +61,7 @@ func (r ApiApiControllersMitreControllerGetGroupsRequest) Offset(offset int32) A
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetGroupsRequest) Limit(limit int32) ApiApiControllersMitreControllerGetGroupsRequest {
 	r.limit = &limit
 	return r
@@ -107,24 +106,25 @@ ApiControllersMitreControllerGetGroups Get MITRE groups
 
 Return the groups from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetGroupsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetGroupsRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetGroups(ctx context.Context) ApiApiControllersMitreControllerGetGroupsRequest {
 	return ApiApiControllersMitreControllerGetGroupsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApiControllersMitreControllerGetGroupsRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetGroups")
@@ -245,8 +245,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -256,8 +256,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -267,8 +267,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -278,8 +278,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -289,8 +289,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -308,9 +308,9 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetGroupsExecute(r ApiApi
 }
 
 type ApiApiControllersMitreControllerGetMetadataRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -335,24 +335,25 @@ ApiControllersMitreControllerGetMetadata Get MITRE metadata
 
 Return the metadata from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetMetadataRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetMetadataRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetMetadata(ctx context.Context) ApiApiControllersMitreControllerGetMetadataRequest {
 	return ApiApiControllersMitreControllerGetMetadataRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiApiControllersMitreControllerGetMetadataRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetMetadata")
@@ -424,8 +425,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -435,8 +436,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -446,8 +447,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -457,8 +458,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -468,8 +469,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -487,18 +488,18 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMetadataExecute(r ApiA
 }
 
 type ApiApiControllersMitreControllerGetMitigationsRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	mitigationIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	mitigationIds   *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // List of MITRE&#39;s mitigations IDs (separated by comma)
@@ -525,7 +526,7 @@ func (r ApiApiControllersMitreControllerGetMitigationsRequest) Offset(offset int
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetMitigationsRequest) Limit(limit int32) ApiApiControllersMitreControllerGetMitigationsRequest {
 	r.limit = &limit
 	return r
@@ -570,24 +571,25 @@ ApiControllersMitreControllerGetMitigations Get MITRE mitigations
 
 Return the mitigations from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetMitigationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetMitigationsRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetMitigations(ctx context.Context) ApiApiControllersMitreControllerGetMitigationsRequest {
 	return ApiApiControllersMitreControllerGetMitigationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r ApiApiControllersMitreControllerGetMitigationsRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetMitigations")
@@ -708,8 +710,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -719,8 +721,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -730,8 +732,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -741,8 +743,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -752,8 +754,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -771,17 +773,17 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetMitigationsExecute(r A
 }
 
 type ApiApiControllersMitreControllerGetReferencesRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	referenceIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	referenceIds    *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
 }
 
 // List of MITRE&#39;s references IDs (separated by comma)
@@ -808,7 +810,7 @@ func (r ApiApiControllersMitreControllerGetReferencesRequest) Offset(offset int3
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetReferencesRequest) Limit(limit int32) ApiApiControllersMitreControllerGetReferencesRequest {
 	r.limit = &limit
 	return r
@@ -847,24 +849,25 @@ ApiControllersMitreControllerGetReferences Get MITRE references
 
 Return the references from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetReferencesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetReferencesRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetReferences(ctx context.Context) ApiApiControllersMitreControllerGetReferencesRequest {
 	return ApiApiControllersMitreControllerGetReferencesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r ApiApiControllersMitreControllerGetReferencesRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetReferences")
@@ -979,8 +982,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -990,8 +993,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1001,8 +1004,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1012,8 +1015,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1023,8 +1026,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1042,18 +1045,18 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetReferencesExecute(r Ap
 }
 
 type ApiApiControllersMitreControllerGetSoftwareRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	softwareIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	softwareIds     *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // List of MITRE&#39;s software IDs (separated by comma)
@@ -1080,7 +1083,7 @@ func (r ApiApiControllersMitreControllerGetSoftwareRequest) Offset(offset int32)
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetSoftwareRequest) Limit(limit int32) ApiApiControllersMitreControllerGetSoftwareRequest {
 	r.limit = &limit
 	return r
@@ -1125,24 +1128,25 @@ ApiControllersMitreControllerGetSoftware Get MITRE software
 
 Return the software from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetSoftwareRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetSoftwareRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetSoftware(ctx context.Context) ApiApiControllersMitreControllerGetSoftwareRequest {
 	return ApiApiControllersMitreControllerGetSoftwareRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiApiControllersMitreControllerGetSoftwareRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetSoftware")
@@ -1263,8 +1267,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1274,8 +1278,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1285,8 +1289,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1296,8 +1300,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1307,8 +1311,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1326,18 +1330,18 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetSoftwareExecute(r ApiA
 }
 
 type ApiApiControllersMitreControllerGetTacticsRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	tacticIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	tacticIds       *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // List of MITRE&#39;s tactics IDs (separated by comma)
@@ -1364,7 +1368,7 @@ func (r ApiApiControllersMitreControllerGetTacticsRequest) Offset(offset int32) 
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetTacticsRequest) Limit(limit int32) ApiApiControllersMitreControllerGetTacticsRequest {
 	r.limit = &limit
 	return r
@@ -1409,24 +1413,25 @@ ApiControllersMitreControllerGetTactics Get MITRE tactics
 
 Return the tactics from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetTacticsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetTacticsRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetTactics(ctx context.Context) ApiApiControllersMitreControllerGetTacticsRequest {
 	return ApiApiControllersMitreControllerGetTacticsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiApiControllersMitreControllerGetTacticsRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetTactics")
@@ -1547,8 +1552,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1558,8 +1563,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1569,8 +1574,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1580,8 +1585,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1591,8 +1596,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1610,18 +1615,18 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTacticsExecute(r ApiAp
 }
 
 type ApiApiControllersMitreControllerGetTechniquesRequest struct {
-	ctx context.Context
-	ApiService *MITREAPIService
-	techniqueIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *MITREAPIService
+	techniqueIds    *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // List of MITRE&#39;s techniques IDs (separated by comma)
@@ -1648,7 +1653,7 @@ func (r ApiApiControllersMitreControllerGetTechniquesRequest) Offset(offset int3
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersMitreControllerGetTechniquesRequest) Limit(limit int32) ApiApiControllersMitreControllerGetTechniquesRequest {
 	r.limit = &limit
 	return r
@@ -1693,24 +1698,25 @@ ApiControllersMitreControllerGetTechniques Get MITRE techniques
 
 Return the techniques from MITRE database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersMitreControllerGetTechniquesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersMitreControllerGetTechniquesRequest
 */
 func (a *MITREAPIService) ApiControllersMitreControllerGetTechniques(ctx context.Context) ApiApiControllersMitreControllerGetTechniquesRequest {
 	return ApiApiControllersMitreControllerGetTechniquesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r ApiApiControllersMitreControllerGetTechniquesRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MITREAPIService.ApiControllersMitreControllerGetTechniques")
@@ -1831,8 +1837,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1842,8 +1848,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1853,8 +1859,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1864,8 +1870,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1875,8 +1881,8 @@ func (a *MITREAPIService) ApiControllersMitreControllerGetTechniquesExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

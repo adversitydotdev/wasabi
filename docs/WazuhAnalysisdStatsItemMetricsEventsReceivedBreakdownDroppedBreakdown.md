@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to **int32** | Events discarded from agentd because the queue was full | [optional] 
-**Agentless** | Pointer to **int32** | Events discarded from agentlessd because the queue was full | [optional] 
-**Dbsync** | Pointer to **int32** | Synchronization events discarded because the queue was full | [optional] 
-**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown.md) |  | [optional] 
-**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown.md) |  | [optional] 
-**Monitor** | Pointer to **int32** | Events discarded from monitord because the queue was full | [optional] 
-**Remote** | Pointer to **int32** | Events discarded from remoted because the queue was full | [optional] 
-**Syslog** | Pointer to **int32** | Events discarded from syslog remoted because the queue was full | [optional] 
+**Agent** | Pointer to **int32** | Events discarded from agentd because the queue was full | [optional]
+**Agentless** | Pointer to **int32** | Events discarded from agentlessd because the queue was full | [optional]
+**Dbsync** | Pointer to **int32** | Synchronization events discarded because the queue was full | [optional]
+**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown.md) |  | [optional]
+**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown.md) |  | [optional]
+**Monitor** | Pointer to **int32** | Events discarded from monitord because the queue was full | [optional]
+**Remote** | Pointer to **int32** | Events discarded from remoted because the queue was full | [optional]
+**Syslog** | Pointer to **int32** | Events discarded from syslog remoted because the queue was full | [optional]
 
 ## Methods
 

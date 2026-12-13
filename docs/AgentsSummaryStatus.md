@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Connection** | Pointer to [**AgentsSummaryStatusConnection**](AgentsSummaryStatusConnection.md) |  | [optional] 
-**Configuration** | Pointer to [**AgentsSummaryStatusConfiguration**](AgentsSummaryStatusConfiguration.md) |  | [optional] 
+**Connection** | Pointer to [**AgentsSummaryStatusConnection**](AgentsSummaryStatusConnection.md) |  | [optional]
+**Configuration** | Pointer to [**AgentsSummaryStatusConfiguration**](AgentsSummaryStatusConfiguration.md) |  | [optional]
 
 ## Methods
 

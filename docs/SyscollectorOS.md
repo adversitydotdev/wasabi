@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Architecture** | Pointer to **string** | OS architecture | [optional] 
-**Hostname** | Pointer to **string** | Machine&#39;s hostname | [optional] 
-**Os** | Pointer to [**SyscollectorOSOs**](SyscollectorOSOs.md) |  | [optional] 
-**Release** | Pointer to **string** | Release name | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**Sysname** | Pointer to **string** | System name | [optional] 
-**Version** | Pointer to **string** | Release version | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**Architecture** | Pointer to **string** | OS architecture | [optional]
+**Hostname** | Pointer to **string** | Machine&#39;s hostname | [optional]
+**Os** | Pointer to [**SyscollectorOSOs**](SyscollectorOSOs.md) |  | [optional]
+**Release** | Pointer to **string** | Release name | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**Sysname** | Pointer to **string** | System name | [optional]
+**Version** | Pointer to **string** | Release version | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

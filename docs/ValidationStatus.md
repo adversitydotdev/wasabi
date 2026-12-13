@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Node name | [optional] 
-**Status** | Pointer to **string** | Status value | [optional] 
+**Name** | Pointer to **string** | Node name | [optional]
+**Status** | Pointer to **string** | Status value | [optional]
 
 ## Methods
 

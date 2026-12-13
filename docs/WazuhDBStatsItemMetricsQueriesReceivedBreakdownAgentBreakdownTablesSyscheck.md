@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FimFile** | Pointer to **int32** |  | [optional] 
-**FimRegistry** | Pointer to **int32** |  | [optional] 
-**FimRegistryKey** | Pointer to **int32** |  | [optional] 
-**FimRegistryValue** | Pointer to **int32** |  | [optional] 
-**Syscheck** | Pointer to **int32** |  | [optional] 
+**FimFile** | Pointer to **int32** |  | [optional]
+**FimRegistry** | Pointer to **int32** |  | [optional]
+**FimRegistryKey** | Pointer to **int32** |  | [optional]
+**FimRegistryValue** | Pointer to **int32** |  | [optional]
+**Syscheck** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

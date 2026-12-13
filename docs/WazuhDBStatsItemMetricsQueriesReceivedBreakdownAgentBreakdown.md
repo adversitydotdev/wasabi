@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Db** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb.md) |  | [optional] 
-**Tables** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables.md) |  | [optional] 
+**Db** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb.md) |  | [optional]
+**Tables** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables.md) |  | [optional]
 
 ## Methods
 

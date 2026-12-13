@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sql** | Pointer to **int32** |  | [optional] 
+**Sql** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

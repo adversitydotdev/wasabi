@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Begin** | Pointer to **int32** |  | [optional] 
-**Close** | Pointer to **int32** |  | [optional] 
-**Commit** | Pointer to **int32** |  | [optional] 
-**Remove** | Pointer to **int32** |  | [optional] 
-**Sql** | Pointer to **int32** |  | [optional] 
+**Begin** | Pointer to **int32** |  | [optional]
+**Close** | Pointer to **int32** |  | [optional]
+**Commit** | Pointer to **int32** |  | [optional]
+**Remove** | Pointer to **int32** |  | [optional]
+**Sql** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

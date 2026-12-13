@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,21 +16,20 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
-	"reflect"
 	"os"
+	"reflect"
+	"strings"
 )
-
 
 // ClusterAPIService ClusterAPI service
 type ClusterAPIService service
 
 type ApiApiControllersClusterControllerGetApiConfigRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	nodesList *[]string
+	nodesList       *[]string
 }
 
 // Show results in human-readable format
@@ -60,24 +59,25 @@ ApiControllersClusterControllerGetApiConfig Get nodes API config
 
 Return the API configuration of all nodes (or a list of them) in JSON format
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetApiConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetApiConfigRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfig(ctx context.Context) ApiApiControllersClusterControllerGetApiConfigRequest {
 	return ApiApiControllersClusterControllerGetApiConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
+//
+//	@return map[string]interface{}
 func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r ApiApiControllersClusterControllerGetApiConfigRequest) (map[string]interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetApiConfig")
@@ -160,8 +160,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -171,8 +171,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -182,8 +182,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -193,8 +193,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -204,8 +204,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -223,9 +223,9 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetApiConfigExecute(r
 }
 
 type ApiApiControllersClusterControllerGetClusterNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -250,24 +250,25 @@ ApiControllersClusterControllerGetClusterNode Get local node info
 
 Return basic information about the cluster node receiving the request
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetClusterNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetClusterNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNode(ctx context.Context) ApiApiControllersClusterControllerGetClusterNodeRequest {
 	return ApiApiControllersClusterControllerGetClusterNodeRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetClusterNode200Response
+//
+//	@return ApiControllersClusterControllerGetClusterNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute(r ApiApiControllersClusterControllerGetClusterNodeRequest) (*ApiControllersClusterControllerGetClusterNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetClusterNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetClusterNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetClusterNode")
@@ -339,8 +340,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -350,8 +351,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -361,8 +362,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -372,8 +373,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -383,8 +384,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -402,19 +403,19 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodeExecute
 }
 
 type ApiApiControllersClusterControllerGetClusterNodesRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	type_ *string
-	nodesList *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	type_           *string
+	nodesList       *[]string
+	q               *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -435,7 +436,7 @@ func (r ApiApiControllersClusterControllerGetClusterNodesRequest) Offset(offset 
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersClusterControllerGetClusterNodesRequest) Limit(limit int32) ApiApiControllersClusterControllerGetClusterNodesRequest {
 	r.limit = &limit
 	return r
@@ -492,24 +493,25 @@ ApiControllersClusterControllerGetClusterNodes Get nodes info
 
 Get information about all nodes in the cluster or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetClusterNodesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetClusterNodesRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodes(ctx context.Context) ApiApiControllersClusterControllerGetClusterNodesRequest {
 	return ApiApiControllersClusterControllerGetClusterNodesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetClusterNodes200Response
+//
+//	@return ApiControllersClusterControllerGetClusterNodes200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecute(r ApiApiControllersClusterControllerGetClusterNodesRequest) (*ApiControllersClusterControllerGetClusterNodes200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetClusterNodes200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetClusterNodes200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetClusterNodes")
@@ -633,8 +635,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -644,8 +646,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -655,8 +657,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -666,8 +668,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -677,8 +679,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -696,11 +698,11 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetClusterNodesExecut
 }
 
 type ApiApiControllersClusterControllerGetConfValidationRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	nodesList *[]string
+	nodesList       *[]string
 }
 
 // Show results in human-readable format
@@ -730,24 +732,25 @@ ApiControllersClusterControllerGetConfValidation Check nodes config
 
 Return whether the Wazuh configuration is correct or not in all cluster nodes or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetConfValidationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetConfValidationRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidation(ctx context.Context) ApiApiControllersClusterControllerGetConfValidationRequest {
 	return ApiApiControllersClusterControllerGetConfValidationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetConfValidation200Response
+//
+//	@return ApiControllersClusterControllerGetConfValidation200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExecute(r ApiApiControllersClusterControllerGetConfValidationRequest) (*ApiControllersClusterControllerGetConfValidation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetConfValidation200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetConfValidation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetConfValidation")
@@ -830,8 +833,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -841,8 +844,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -852,8 +855,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -863,8 +866,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -874,8 +877,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -893,9 +896,9 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfValidationExec
 }
 
 type ApiApiControllersClusterControllerGetConfigRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -920,24 +923,25 @@ ApiControllersClusterControllerGetConfig Get local node config
 
 Return the current node cluster configuration
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetConfigRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfig(ctx context.Context) ApiApiControllersClusterControllerGetConfigRequest {
 	return ApiApiControllersClusterControllerGetConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetConfig200Response
+//
+//	@return ApiControllersClusterControllerGetConfig200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r ApiApiControllersClusterControllerGetConfigRequest) (*ApiControllersClusterControllerGetConfig200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetConfig200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetConfig200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetConfig")
@@ -1009,8 +1013,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1020,8 +1024,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1031,8 +1035,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1042,8 +1046,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1053,8 +1057,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1072,14 +1076,14 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigExecute(r Ap
 }
 
 type ApiApiControllersClusterControllerGetConfigurationNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
-	raw *bool
-	section *string
-	field *string
+	raw             *bool
+	section         *string
+	field           *string
 }
 
 // Show results in human-readable format
@@ -1121,26 +1125,27 @@ ApiControllersClusterControllerGetConfigurationNode Get node config
 
 Return wazuh configuration used in node {node_id}. The 'section' and 'field' parameters will be ignored if 'raw' parameter is provided.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetConfigurationNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetConfigurationNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetConfigurationNodeRequest {
 	return ApiApiControllersClusterControllerGetConfigurationNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetConfigurationNode200Response
+//
+//	@return ApiControllersClusterControllerGetConfigurationNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeExecute(r ApiApiControllersClusterControllerGetConfigurationNodeRequest) (*ApiControllersClusterControllerGetConfigurationNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetConfigurationNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetConfigurationNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetConfigurationNode")
@@ -1222,8 +1227,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1233,8 +1238,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1244,8 +1249,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1255,8 +1260,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1266,8 +1271,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1285,12 +1290,12 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetConfigurationNodeE
 }
 
 type ApiApiControllersClusterControllerGetDaemonStatsNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
-	daemonsList *[]string
+	daemonsList     *[]string
 }
 
 // Show results in human-readable format
@@ -1320,26 +1325,27 @@ ApiControllersClusterControllerGetDaemonStatsNode Get Wazuh daemon stats from a 
 
 Return Wazuh statistical information from specified daemons in a specified cluster node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetDaemonStatsNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetDaemonStatsNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetDaemonStatsNodeRequest {
 	return ApiApiControllersClusterControllerGetDaemonStatsNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetDaemonStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetDaemonStatsNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExecute(r ApiApiControllersClusterControllerGetDaemonStatsNodeRequest) (*ApiControllersClusterControllerGetDaemonStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetDaemonStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetDaemonStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetDaemonStatsNode")
@@ -1423,8 +1429,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1434,8 +1440,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1445,8 +1451,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1456,8 +1462,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1467,8 +1473,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1486,11 +1492,11 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetDaemonStatsNodeExe
 }
 
 type ApiApiControllersClusterControllerGetHealthcheckRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	nodesList *[]string
+	nodesList       *[]string
 }
 
 // Show results in human-readable format
@@ -1520,24 +1526,25 @@ ApiControllersClusterControllerGetHealthcheck Get nodes healthcheck
 
 Return cluster healthcheck information for all nodes or a list of them. Such information includes last keep alive, last synchronization time and number of agents reporting on each node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetHealthcheckRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetHealthcheckRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheck(ctx context.Context) ApiApiControllersClusterControllerGetHealthcheckRequest {
 	return ApiApiControllersClusterControllerGetHealthcheckRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetHealthcheck200Response
+//
+//	@return ApiControllersClusterControllerGetHealthcheck200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute(r ApiApiControllersClusterControllerGetHealthcheckRequest) (*ApiControllersClusterControllerGetHealthcheck200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetHealthcheck200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetHealthcheck200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetHealthcheck")
@@ -1620,8 +1627,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1631,8 +1638,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1642,8 +1649,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1653,8 +1660,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1664,8 +1671,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1683,10 +1690,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetHealthcheckExecute
 }
 
 type ApiApiControllersClusterControllerGetInfoNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1711,26 +1718,27 @@ ApiControllersClusterControllerGetInfoNode Get node info
 
 Return basic information about a specified node such as version, compilation date, installation path
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetInfoNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetInfoNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetInfoNodeRequest {
 	return ApiApiControllersClusterControllerGetInfoNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetInfoNode200Response
+//
+//	@return ApiControllersClusterControllerGetInfoNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r ApiApiControllersClusterControllerGetInfoNodeRequest) (*ApiControllersClusterControllerGetInfoNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetInfoNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetInfoNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetInfoNode")
@@ -1803,8 +1811,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1814,8 +1822,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1825,8 +1833,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1836,8 +1844,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1847,8 +1855,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1866,20 +1874,20 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetInfoNodeExecute(r 
 }
 
 type ApiApiControllersClusterControllerGetLogNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	tag *string
-	level *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	tag             *string
+	level           *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -1957,26 +1965,27 @@ ApiControllersClusterControllerGetLogNode Get node logs
 
 Return the last 2000 wazuh log entries in the specified node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetLogNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetLogNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetLogNodeRequest {
 	return ApiApiControllersClusterControllerGetLogNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetLogNode200Response
+//
+//	@return ApiControllersClusterControllerGetLogNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r ApiApiControllersClusterControllerGetLogNodeRequest) (*ApiControllersClusterControllerGetLogNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetLogNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetLogNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetLogNode")
@@ -2093,8 +2102,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2104,8 +2113,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2115,8 +2124,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2126,8 +2135,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2137,8 +2146,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2156,10 +2165,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogNodeExecute(r A
 }
 
 type ApiApiControllersClusterControllerGetLogSummaryNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2184,26 +2193,27 @@ ApiControllersClusterControllerGetLogSummaryNode Get node logs summary
 
 Return a summary of the last 2000 wazuh log entries in the specified node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetLogSummaryNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetLogSummaryNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetLogSummaryNodeRequest {
 	return ApiApiControllersClusterControllerGetLogSummaryNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetLogSummaryNode200Response
+//
+//	@return ApiControllersClusterControllerGetLogSummaryNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExecute(r ApiApiControllersClusterControllerGetLogSummaryNodeRequest) (*ApiControllersClusterControllerGetLogSummaryNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetLogSummaryNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetLogSummaryNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetLogSummaryNode")
@@ -2276,8 +2286,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2287,8 +2297,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2298,8 +2308,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2309,8 +2319,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2320,8 +2330,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2339,12 +2349,12 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetLogSummaryNodeExec
 }
 
 type ApiApiControllersClusterControllerGetNodeConfigRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	component string
-	configuration string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	component       string
+	configuration   string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2369,30 +2379,31 @@ ApiControllersClusterControllerGetNodeConfig Get node active configuration
 
 Return the requested configuration in JSON format for the specified node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @param component Selected agent's component
- @param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table> 
- @return ApiApiControllersClusterControllerGetNodeConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@param component Selected agent's component
+	@param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table>
+	@return ApiApiControllersClusterControllerGetNodeConfigRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfig(ctx context.Context, nodeId string, component string, configuration string) ApiApiControllersClusterControllerGetNodeConfigRequest {
 	return ApiApiControllersClusterControllerGetNodeConfigRequest{
-		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
-		component: component,
+		ApiService:    a,
+		ctx:           ctx,
+		nodeId:        nodeId,
+		component:     component,
 		configuration: configuration,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetNodeConfig200Response
+//
+//	@return ApiControllersClusterControllerGetNodeConfig200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(r ApiApiControllersClusterControllerGetNodeConfigRequest) (*ApiControllersClusterControllerGetNodeConfig200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetNodeConfig200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetNodeConfig200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetNodeConfig")
@@ -2467,8 +2478,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2478,8 +2489,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2489,8 +2500,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2500,8 +2511,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2511,8 +2522,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2530,11 +2541,11 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodeConfigExecute(
 }
 
 type ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	nodesList *[]string
+	nodesList       *[]string
 }
 
 // Show results in human-readable format
@@ -2564,24 +2575,25 @@ ApiControllersClusterControllerGetNodesRulesetSyncStatus Get cluster nodes rules
 
 Return ruleset synchronization status for all nodes or a list of them. This synchronization only covers the user custom ruleset
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncStatus(ctx context.Context) ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest {
 	return ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
+//
+//	@return ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncStatusExecute(r ApiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest) (*ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetNodesRulesetSyncStatus")
@@ -2664,8 +2676,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2675,8 +2687,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2686,8 +2698,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2697,8 +2709,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2708,8 +2720,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2727,10 +2739,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetNodesRulesetSyncSt
 }
 
 type ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2755,29 +2767,31 @@ ApiControllersClusterControllerGetStatsAnalysisdNode Get node stats analysisd
 
 Return Wazuh analysisd statistical information in node {node_id}
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest
 
 Deprecated
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest {
 	return ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
+//
 // Deprecated
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNodeExecute(r ApiApiControllersClusterControllerGetStatsAnalysisdNodeRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatsAnalysisdNode")
@@ -2850,8 +2864,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2861,8 +2875,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2872,8 +2886,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2883,8 +2897,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2894,8 +2908,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2913,10 +2927,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsAnalysisdNode
 }
 
 type ApiApiControllersClusterControllerGetStatsHourlyNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2941,26 +2955,27 @@ ApiControllersClusterControllerGetStatsHourlyNode Get node stats hour
 
 Return Wazuh statistical information in node {node_id} per hour. Each number in the averages field represents the average of alerts per hour
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatsHourlyNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatsHourlyNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatsHourlyNodeRequest {
 	return ApiApiControllersClusterControllerGetStatsHourlyNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExecute(r ApiApiControllersClusterControllerGetStatsHourlyNodeRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatsHourlyNode")
@@ -3033,8 +3048,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3044,8 +3059,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3055,8 +3070,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3066,8 +3081,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3077,8 +3092,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3096,12 +3111,12 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsHourlyNodeExe
 }
 
 type ApiApiControllersClusterControllerGetStatsNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
-	date *string
+	date            *string
 }
 
 // Show results in human-readable format
@@ -3131,26 +3146,27 @@ ApiControllersClusterControllerGetStatsNode Get node stats
 
 Return Wazuh statistical information in node {node_id} for the current or specified date
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatsNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatsNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatsNodeRequest {
 	return ApiApiControllersClusterControllerGetStatsNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r ApiApiControllersClusterControllerGetStatsNodeRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatsNode")
@@ -3226,8 +3242,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3237,8 +3253,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3248,8 +3264,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3259,8 +3275,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3270,8 +3286,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3289,10 +3305,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsNodeExecute(r
 }
 
 type ApiApiControllersClusterControllerGetStatsRemotedNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3317,29 +3333,31 @@ ApiControllersClusterControllerGetStatsRemotedNode Get node stats remoted
 
 Return Wazuh remoted statistical information in node {node_id}
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatsRemotedNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatsRemotedNodeRequest
 
 Deprecated
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatsRemotedNodeRequest {
 	return ApiApiControllersClusterControllerGetStatsRemotedNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
+//
 // Deprecated
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeExecute(r ApiApiControllersClusterControllerGetStatsRemotedNodeRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatsRemotedNode")
@@ -3412,8 +3430,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3423,8 +3441,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3434,8 +3452,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3445,8 +3463,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3456,8 +3474,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3475,10 +3493,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsRemotedNodeEx
 }
 
 type ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3503,26 +3521,27 @@ ApiControllersClusterControllerGetStatsWeeklyNode Get node stats week
 
 Return Wazuh statistical information in node {node_id} per week. Each number in the averages field represents the average of alerts per hour for that specific day
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest {
 	return ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExecute(r ApiApiControllersClusterControllerGetStatsWeeklyNodeRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatsWeeklyNode")
@@ -3595,8 +3614,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3606,8 +3625,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3617,8 +3636,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3628,8 +3647,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3639,8 +3658,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3658,9 +3677,9 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatsWeeklyNodeExe
 }
 
 type ApiApiControllersClusterControllerGetStatusRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3685,24 +3704,25 @@ ApiControllersClusterControllerGetStatus Get cluster status
 
 Return information about the cluster status
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerGetStatusRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerGetStatusRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatus(ctx context.Context) ApiApiControllersClusterControllerGetStatusRequest {
 	return ApiApiControllersClusterControllerGetStatusRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatus200Response
+//
+//	@return ApiControllersClusterControllerGetStatus200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r ApiApiControllersClusterControllerGetStatusRequest) (*ApiControllersClusterControllerGetStatus200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatus200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatus200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatus")
@@ -3774,8 +3794,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3785,8 +3805,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3796,8 +3816,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3807,8 +3827,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3818,8 +3838,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3837,10 +3857,10 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusExecute(r Ap
 }
 
 type ApiApiControllersClusterControllerGetStatusNodeRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3865,26 +3885,27 @@ ApiControllersClusterControllerGetStatusNode Get node status
 
 Return the status of all Wazuh daemons in node node_id
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerGetStatusNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerGetStatusNodeRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNode(ctx context.Context, nodeId string) ApiApiControllersClusterControllerGetStatusNodeRequest {
 	return ApiApiControllersClusterControllerGetStatusNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatusNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatusNode200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(r ApiApiControllersClusterControllerGetStatusNodeRequest) (*ApiControllersClusterControllerGetStatusNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatusNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatusNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerGetStatusNode")
@@ -3957,8 +3978,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3968,8 +3989,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3979,8 +4000,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3990,8 +4011,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4001,8 +4022,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4020,11 +4041,11 @@ func (a *ClusterAPIService) ApiControllersClusterControllerGetStatusNodeExecute(
 }
 
 type ApiApiControllersClusterControllerPutRestartRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	pretty          *bool
 	waitForComplete *bool
-	nodesList *[]string
+	nodesList       *[]string
 }
 
 // Show results in human-readable format
@@ -4054,24 +4075,25 @@ ApiControllersClusterControllerPutRestart Restart nodes
 
 Restart all nodes in the cluster or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersClusterControllerPutRestartRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersClusterControllerPutRestartRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerPutRestart(ctx context.Context) ApiApiControllersClusterControllerPutRestartRequest {
 	return ApiApiControllersClusterControllerPutRestartRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerPutRestart200Response
+//
+//	@return ApiControllersClusterControllerPutRestart200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r ApiApiControllersClusterControllerPutRestartRequest) (*ApiControllersClusterControllerPutRestart200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerPutRestart200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerPutRestart200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerPutRestart")
@@ -4154,8 +4176,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4165,8 +4187,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4176,8 +4198,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4187,8 +4209,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4198,8 +4220,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4217,11 +4239,11 @@ func (a *ClusterAPIService) ApiControllersClusterControllerPutRestartExecute(r A
 }
 
 type ApiApiControllersClusterControllerUpdateConfigurationRequest struct {
-	ctx context.Context
-	ApiService *ClusterAPIService
-	nodeId string
-	body *os.File
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ClusterAPIService
+	nodeId          string
+	body            *os.File
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4252,26 +4274,27 @@ ApiControllersClusterControllerUpdateConfiguration Update node configuration
 
 Replace wazuh configuration for the given node with the data contained in the API request
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersClusterControllerUpdateConfigurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersClusterControllerUpdateConfigurationRequest
 */
 func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfiguration(ctx context.Context, nodeId string) ApiApiControllersClusterControllerUpdateConfigurationRequest {
 	return ApiApiControllersClusterControllerUpdateConfigurationRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerUpdateConfiguration200Response
+//
+//	@return ApiControllersClusterControllerUpdateConfiguration200Response
 func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationExecute(r ApiApiControllersClusterControllerUpdateConfigurationRequest) (*ApiControllersClusterControllerUpdateConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerUpdateConfiguration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerUpdateConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClusterAPIService.ApiControllersClusterControllerUpdateConfiguration")
@@ -4349,8 +4372,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4360,8 +4383,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4371,8 +4394,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4382,8 +4405,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -4393,8 +4416,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -4404,8 +4427,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4415,8 +4438,8 @@ func (a *ClusterAPIService) ApiControllersClusterControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

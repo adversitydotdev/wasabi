@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Title** | **string** |  | 
-**Detail** | **string** |  | 
-**Error** | Pointer to **int32** |  | [optional] 
+**Title** | **string** |  |
+**Detail** | **string** |  |
+**Error** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

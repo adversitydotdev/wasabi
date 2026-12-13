@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BoardSerial** | Pointer to **string** | Motherboard serial number. This value will be empty in virtual machines | [optional] 
-**Cpu** | Pointer to [**SyscollectorHardwareCpu**](SyscollectorHardwareCpu.md) |  | [optional] 
-**Ram** | Pointer to [**SyscollectorHardwareRam**](SyscollectorHardwareRam.md) |  | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**BoardSerial** | Pointer to **string** | Motherboard serial number. This value will be empty in virtual machines | [optional]
+**Cpu** | Pointer to [**SyscollectorHardwareCpu**](SyscollectorHardwareCpu.md) |  | [optional]
+**Ram** | Pointer to [**SyscollectorHardwareRam**](SyscollectorHardwareRam.md) |  | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

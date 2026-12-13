@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ApiControllersAgentControllerGetGroupFile200ResponseData**](ApiControllersAgentControllerGetGroupFile200ResponseData.md) |  | [optional] 
+**Data** | Pointer to [**ApiControllersAgentControllerGetGroupFile200ResponseData**](ApiControllersAgentControllerGetGroupFile200ResponseData.md) |  | [optional]
 
 ## Methods
 

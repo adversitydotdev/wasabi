@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,19 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // GroupsAPIService GroupsAPI service
 type GroupsAPIService service
 
 type ApiApiControllersAgentControllerDeleteGroupsRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupsList *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	groupsList      *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -59,24 +58,25 @@ ApiControllersAgentControllerDeleteGroups Delete groups
 
 Delete all groups or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerDeleteGroupsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerDeleteGroupsRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroups(ctx context.Context) ApiApiControllersAgentControllerDeleteGroupsRequest {
 	return ApiApiControllersAgentControllerDeleteGroupsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerDeleteGroups200Response
+//
+//	@return ApiControllersAgentControllerDeleteGroups200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r ApiApiControllersAgentControllerDeleteGroupsRequest) (*ApiControllersAgentControllerDeleteGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerDeleteGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerDeleteGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerDeleteGroups")
@@ -162,8 +162,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -173,8 +173,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -184,8 +184,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -195,8 +195,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -206,8 +206,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -225,19 +225,19 @@ func (a *GroupsAPIService) ApiControllersAgentControllerDeleteGroupsExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerGetAgentsInGroupRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	groupId         string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
-	status *[]string
-	q *string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
+	status          *[]string
+	q               *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -258,7 +258,7 @@ func (r ApiApiControllersAgentControllerGetAgentsInGroupRequest) Offset(offset i
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetAgentsInGroupRequest) Limit(limit int32) ApiApiControllersAgentControllerGetAgentsInGroupRequest {
 	r.limit = &limit
 	return r
@@ -309,26 +309,27 @@ ApiControllersAgentControllerGetAgentsInGroup Get agents in a group
 
 Return the list of agents that belong to the specified group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerGetAgentsInGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerGetAgentsInGroupRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroup(ctx context.Context, groupId string) ApiApiControllersAgentControllerGetAgentsInGroupRequest {
 	return ApiApiControllersAgentControllerGetAgentsInGroupRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
+		ctx:        ctx,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgents200Response
+//
+//	@return ApiControllersAgentControllerGetAgents200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(r ApiApiControllersAgentControllerGetAgentsInGroupRequest) (*ApiControllersAgentControllerGetAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgents200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerGetAgentsInGroup")
@@ -450,8 +451,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -461,8 +462,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -472,8 +473,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -483,8 +484,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -494,8 +495,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -505,8 +506,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -524,13 +525,13 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetAgentsInGroupExecute(
 }
 
 type ApiApiControllersAgentControllerGetGroupConfigRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	groupId         string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
+	offset          *int32
+	limit           *int32
 }
 
 // Show results in human-readable format
@@ -551,7 +552,7 @@ func (r ApiApiControllersAgentControllerGetGroupConfigRequest) Offset(offset int
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetGroupConfigRequest) Limit(limit int32) ApiApiControllersAgentControllerGetGroupConfigRequest {
 	r.limit = &limit
 	return r
@@ -566,26 +567,27 @@ ApiControllersAgentControllerGetGroupConfig Get group configuration
 
 Return the group configuration defined in the `agent.conf` file
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerGetGroupConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerGetGroupConfigRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfig(ctx context.Context, groupId string) ApiApiControllersAgentControllerGetGroupConfigRequest {
 	return ApiApiControllersAgentControllerGetGroupConfigRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
+		ctx:        ctx,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetGroupConfig200Response
+//
+//	@return ApiControllersAgentControllerGetGroupConfig200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r ApiApiControllersAgentControllerGetGroupConfigRequest) (*ApiControllersAgentControllerGetGroupConfig200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetGroupConfig200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetGroupConfig200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerGetGroupConfig")
@@ -670,8 +672,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -681,8 +683,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -692,8 +694,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -703,8 +705,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -714,8 +716,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -725,8 +727,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -744,14 +746,14 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupConfigExecute(r 
 }
 
 type ApiApiControllersAgentControllerGetGroupFileRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupId string
-	fileName string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	groupId         string
+	fileName        string
+	pretty          *bool
 	waitForComplete *bool
-	type_ *[]string
-	raw *bool
+	type_           *[]string
+	raw             *bool
 }
 
 // Show results in human-readable format
@@ -787,28 +789,29 @@ ApiControllersAgentControllerGetGroupFile Get a file in group
 
 Return the content of the specified group file
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @param fileName Filename
- @return ApiApiControllersAgentControllerGetGroupFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@param fileName Filename
+	@return ApiApiControllersAgentControllerGetGroupFileRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFile(ctx context.Context, groupId string, fileName string) ApiApiControllersAgentControllerGetGroupFileRequest {
 	return ApiApiControllersAgentControllerGetGroupFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
-		fileName: fileName,
+		ctx:        ctx,
+		groupId:    groupId,
+		fileName:   fileName,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetGroupFile200Response
+//
+//	@return ApiControllersAgentControllerGetGroupFile200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r ApiApiControllersAgentControllerGetGroupFileRequest) (*ApiControllersAgentControllerGetGroupFile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetGroupFile200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetGroupFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerGetGroupFile")
@@ -896,8 +899,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -907,8 +910,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -918,8 +921,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -929,8 +932,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -940,8 +943,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -951,8 +954,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -970,19 +973,19 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFileExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerGetGroupFilesRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	groupId         string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	hash *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	hash            *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -1003,7 +1006,7 @@ func (r ApiApiControllersAgentControllerGetGroupFilesRequest) Offset(offset int3
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetGroupFilesRequest) Limit(limit int32) ApiApiControllersAgentControllerGetGroupFilesRequest {
 	r.limit = &limit
 	return r
@@ -1054,26 +1057,27 @@ ApiControllersAgentControllerGetGroupFiles Get group files
 
 Return the files placed under the group directory
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerGetGroupFilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerGetGroupFilesRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFiles(ctx context.Context, groupId string) ApiApiControllersAgentControllerGetGroupFilesRequest {
 	return ApiApiControllersAgentControllerGetGroupFilesRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
+		ctx:        ctx,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetGroupFiles200Response
+//
+//	@return ApiControllersAgentControllerGetGroupFiles200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r ApiApiControllersAgentControllerGetGroupFilesRequest) (*ApiControllersAgentControllerGetGroupFiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetGroupFiles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetGroupFiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerGetGroupFiles")
@@ -1187,8 +1191,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1198,8 +1202,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1209,8 +1213,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1220,8 +1224,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1231,8 +1235,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1242,8 +1246,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1261,19 +1265,19 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetGroupFilesExecute(r A
 }
 
 type ApiApiControllersAgentControllerGetListGroupRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	groupsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	hash *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	groupsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	hash            *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -1300,7 +1304,7 @@ func (r ApiApiControllersAgentControllerGetListGroupRequest) Offset(offset int32
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetListGroupRequest) Limit(limit int32) ApiApiControllersAgentControllerGetListGroupRequest {
 	r.limit = &limit
 	return r
@@ -1351,24 +1355,25 @@ ApiControllersAgentControllerGetListGroup Get groups
 
 Get information about all groups or a list of them. Returns a list containing basic information about each group such as number of agents belonging to the group and the checksums of the configuration and shared files
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetListGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetListGroupRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroup(ctx context.Context) ApiApiControllersAgentControllerGetListGroupRequest {
 	return ApiApiControllersAgentControllerGetListGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetListGroup200Response
+//
+//	@return ApiControllersAgentControllerGetListGroup200Response
 func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r ApiApiControllersAgentControllerGetListGroupRequest) (*ApiControllersAgentControllerGetListGroup200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetListGroup200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetListGroup200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerGetListGroup")
@@ -1492,8 +1497,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1503,8 +1508,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1514,8 +1519,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1525,8 +1530,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1536,8 +1541,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1555,9 +1560,9 @@ func (a *GroupsAPIService) ApiControllersAgentControllerGetListGroupExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerPostGroupRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *GroupsAPIService
+	pretty          *bool
 	waitForComplete *bool
 	createGroupBody *CreateGroupBody
 }
@@ -1588,24 +1593,25 @@ ApiControllersAgentControllerPostGroup Create a group
 
 Create a new group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerPostGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerPostGroupRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerPostGroup(ctx context.Context) ApiApiControllersAgentControllerPostGroupRequest {
 	return ApiApiControllersAgentControllerPostGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiApiControllersAgentControllerPostGroupRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerPostGroup")
@@ -1679,8 +1685,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1690,8 +1696,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1701,8 +1707,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1712,8 +1718,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1723,8 +1729,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1742,12 +1748,12 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPostGroupExecute(r ApiAp
 }
 
 type ApiApiControllersAgentControllerPutGroupConfigRequest struct {
-	ctx context.Context
-	ApiService *GroupsAPIService
-	groupId string
+	ctx                                                context.Context
+	ApiService                                         *GroupsAPIService
+	groupId                                            string
 	apiControllersAgentControllerPutGroupConfigRequest *ApiControllersAgentControllerPutGroupConfigRequest
-	pretty *bool
-	waitForComplete *bool
+	pretty                                             *bool
+	waitForComplete                                    *bool
 }
 
 func (r ApiApiControllersAgentControllerPutGroupConfigRequest) ApiControllersAgentControllerPutGroupConfigRequest(apiControllersAgentControllerPutGroupConfigRequest ApiControllersAgentControllerPutGroupConfigRequest) ApiApiControllersAgentControllerPutGroupConfigRequest {
@@ -1776,26 +1782,27 @@ ApiControllersAgentControllerPutGroupConfig Update group configuration
 
 Update an specified group's configuration. This API call expects a full valid XML file with the shared configuration tags/syntax
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerPutGroupConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerPutGroupConfigRequest
 */
 func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfig(ctx context.Context, groupId string) ApiApiControllersAgentControllerPutGroupConfigRequest {
 	return ApiApiControllersAgentControllerPutGroupConfigRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
+		ctx:        ctx,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r ApiApiControllersAgentControllerPutGroupConfigRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupsAPIService.ApiControllersAgentControllerPutGroupConfig")
@@ -1873,8 +1880,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1884,8 +1891,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1895,8 +1902,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1906,8 +1913,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1917,8 +1924,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -1928,8 +1935,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -1939,8 +1946,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1950,8 +1957,8 @@ func (a *GroupsAPIService) ApiControllersAgentControllerPutGroupConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

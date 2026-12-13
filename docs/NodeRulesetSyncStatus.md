@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Node name | [optional] 
-**Synced** | Pointer to **bool** | Whether the ruleset is synchronized or not | [optional] 
+**Name** | Pointer to **string** | Node name | [optional]
+**Synced** | Pointer to **bool** | Whether the ruleset is synchronized or not | [optional]
 
 ## Methods
 

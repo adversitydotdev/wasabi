@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to **string** | Configuration status | [optional] 
+**Status** | Pointer to **string** | Configuration status | [optional]
 
 ## Methods
 

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Actions** | Pointer to **[]string** | Actions to perform | [optional] 
-**Resources** | Pointer to **[]string** | Resources to apply the actions on | [optional] 
-**Effect** | Pointer to **string** | Effect of the policy | [optional] 
+**Actions** | Pointer to **[]string** | Actions to perform | [optional]
+**Resources** | Pointer to **[]string** | Resources to apply the actions on | [optional]
+**Effect** | Pointer to **string** | Effect of the policy | [optional]
 
 ## Methods
 

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Control** | Pointer to **int32** | Control messages received from agent | [optional] 
-**ControlBreakdown** | Pointer to [**WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown**](WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown.md) |  | [optional] 
-**Event** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agent | [optional] 
+**Control** | Pointer to **int32** | Control messages received from agent | [optional]
+**ControlBreakdown** | Pointer to [**WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown**](WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown.md) |  | [optional]
+**Event** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agent | [optional]
 
 ## Methods
 

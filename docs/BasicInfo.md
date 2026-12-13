@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Title** | Pointer to **string** | API title name | [optional] 
-**ApiVersion** | Pointer to **string** | API version in the manager | [optional] 
-**Revision** | Pointer to **string** | API revision | [optional] 
-**LicenseName** | Pointer to **string** | API license name | [optional] 
-**LicenseUrl** | Pointer to **string** | API license url | [optional] 
-**Hostname** | Pointer to **string** | Server hostname | [optional] 
-**Timestamp** | Pointer to **string** |  | [optional] 
+**Title** | Pointer to **string** | API title name | [optional]
+**ApiVersion** | Pointer to **string** | API version in the manager | [optional]
+**Revision** | Pointer to **string** | API revision | [optional]
+**LicenseName** | Pointer to **string** | API license name | [optional]
+**LicenseUrl** | Pointer to **string** | API license url | [optional]
+**Hostname** | Pointer to **string** | Server hostname | [optional]
+**Timestamp** | Pointer to **string** |  | [optional]
 
 ## Methods
 

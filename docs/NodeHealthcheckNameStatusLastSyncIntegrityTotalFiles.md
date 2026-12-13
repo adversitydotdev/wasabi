@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Extra** | Pointer to **int32** |  | [optional] 
-**ExtraValid** | Pointer to **int32** |  | [optional] 
-**Missing** | Pointer to **int32** |  | [optional] 
-**Shared** | Pointer to **int32** |  | [optional] 
+**Extra** | Pointer to **int32** |  | [optional]
+**ExtraValid** | Pointer to **int32** |  | [optional]
+**Missing** | Pointer to **int32** |  | [optional]
+**Shared** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Uptime** | Pointer to **time.Time** | When the count of the metrics started | [optional] 
-**Timestamp** | Pointer to **time.Time** | Daemon stats request time | [optional] 
-**Name** | Pointer to **string** | Daemon name | [optional] 
-**Metrics** | Pointer to [**WazuhAnalysisdStatsItemMetrics**](WazuhAnalysisdStatsItemMetrics.md) |  | [optional] 
+**Uptime** | Pointer to **time.Time** | When the count of the metrics started | [optional]
+**Timestamp** | Pointer to **time.Time** | Daemon stats request time | [optional]
+**Name** | Pointer to **string** | Daemon name | [optional]
+**Metrics** | Pointer to [**WazuhAnalysisdStatsItemMetrics**](WazuhAnalysisdStatsItemMetrics.md) |  | [optional]
 
 ## Methods
 

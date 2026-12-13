@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** | Node type | [optional] 
-**Version** | Pointer to **string** | Wazuh version installed in the node | [optional] 
-**Ip** | Pointer to **string** | IP the node is using to communicate with other nodes in the cluster | [optional] 
+**Type** | Pointer to **string** | Node type | [optional]
+**Version** | Pointer to **string** | Wazuh version installed in the node | [optional]
+**Ip** | Pointer to **string** | IP the node is using to communicate with other nodes in the cluster | [optional]
 
 ## Methods
 

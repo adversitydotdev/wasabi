@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filename** | Pointer to **string** | File name | [optional] 
-**Hash** | Pointer to **string** | File content hash | [optional] 
+**Filename** | Pointer to **string** | File name | [optional]
+**Hash** | Pointer to **string** | File content hash | [optional]
 
 ## Methods
 

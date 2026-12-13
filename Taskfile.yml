@@ -3,13 +3,50 @@
 version: '3'
 
 vars:
-  GREETING: Hello, World!
+  GENERATOR_VERSION: 7.13.0
+  SPEC: api/openapi.yaml
+  PKG_VERSION:
+    sh: cat VERSION
+  # Override to run without docker, e.g.
+  #   task codegen OPENAPI_GENERATOR="java -jar openapi-generator-cli.jar"
+  OPENAPI_GENERATOR: >-
+    docker run --rm -u "$(id -u):$(id -g)"
+    -v "{{.ROOT_DIR}}:{{.ROOT_DIR}}" -w "{{.ROOT_DIR}}"
+    openapitools/openapi-generator-cli:v{{.GENERATOR_VERSION}}
 
 tasks:
   default:
     cmds:
-      - echo "{{.GREETING}}"
+      - task --list
     silent: true
+
   codegen:
+    desc: Regenerate the client from {{.SPEC}}, then format and verify
+    dir: '{{.ROOT_DIR}}'
     cmds:
-      - oapi-codegen --config=oapi-codegen.yaml  wazuh-openapi-patched.yaml
+      - >-
+        {{.OPENAPI_GENERATOR}} generate
+        -g go
+        -i {{.SPEC}}
+        -o .
+        --git-host github.com --git-user-id EpykLab --git-repo-id wasabi
+        -p packageName=api
+        -p packageVersion={{.PKG_VERSION}}
+      - task: fmt
+      - go mod tidy
+      - task: check
+
+  fmt:
+    desc: gofmt Go sources and strip trailing whitespace from docs
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - gofmt -w .
+      - find . -name '*.md' -not -path './.git/*' -exec perl -pi -e 's/[ \t]+$//' {} +
+
+  check:
+    desc: Build, vet and test
+    dir: '{{.ROOT_DIR}}'
+    cmds:
+      - go build ./...
+      - go vet ./...
+      - go test ./...

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Arguments** | Pointer to **[]string** | Command arguments | [optional] 
-**Command** | **string** | Command running in the agent. If this value starts with &#x60;!&#x60;, then it refers to a script name instead of a command name | 
-**Alert** | Pointer to [**ActiveResponseBodyAlert**](ActiveResponseBodyAlert.md) |  | [optional] 
+**Arguments** | Pointer to **[]string** | Command arguments | [optional]
+**Command** | **string** | Command running in the agent. If this value starts with &#x60;!&#x60;, then it refers to a script name instead of a command name |
+**Alert** | Pointer to [**ActiveResponseBodyAlert**](ActiveResponseBodyAlert.md) |  | [optional]
 
 ## Methods
 

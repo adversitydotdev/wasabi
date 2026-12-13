@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Changes** | Pointer to **int32** | Number of changes applied | [optional] 
-**Sha1** | Pointer to **string** | SHA1 checksum of the file | [optional] 
-**File** | Pointer to **string** | File name that raised the alert | [optional] 
-**Md5** | Pointer to **string** | MD5 checksum of the file | [optional] 
-**Inode** | Pointer to **int32** | Inode of the file. Only available in Linux agents | [optional] 
-**Uid** | Pointer to **string** | UID of the file | [optional] 
-**Date** | Pointer to **time.Time** | Date when the alert was raised | [optional] 
-**Perm** | Pointer to **string** | File permissions | [optional] 
-**Gname** | Pointer to **string** | Group name. Only available in Linux agents | [optional] 
-**Uname** | Pointer to **string** | User name of the file | [optional] 
-**Size** | Pointer to **int64** | File size in bytes | [optional] 
-**Gid** | Pointer to **string** | GID of the file. Only available in Linux agents | [optional] 
-**Mtime** | Pointer to **string** | Last modification date of the file | [optional] 
-**Sha256** | Pointer to **string** | SHA256 checksum of the file | [optional] 
+**Changes** | Pointer to **int32** | Number of changes applied | [optional]
+**Sha1** | Pointer to **string** | SHA1 checksum of the file | [optional]
+**File** | Pointer to **string** | File name that raised the alert | [optional]
+**Md5** | Pointer to **string** | MD5 checksum of the file | [optional]
+**Inode** | Pointer to **int32** | Inode of the file. Only available in Linux agents | [optional]
+**Uid** | Pointer to **string** | UID of the file | [optional]
+**Date** | Pointer to **time.Time** | Date when the alert was raised | [optional]
+**Perm** | Pointer to **string** | File permissions | [optional]
+**Gname** | Pointer to **string** | Group name. Only available in Linux agents | [optional]
+**Uname** | Pointer to **string** | User name of the file | [optional]
+**Size** | Pointer to **int64** | File size in bytes | [optional]
+**Gid** | Pointer to **string** | GID of the file. Only available in Linux agents | [optional]
+**Mtime** | Pointer to **string** | Last modification date of the file | [optional]
+**Sha256** | Pointer to **string** | SHA256 checksum of the file | [optional]
 
 ## Methods
 

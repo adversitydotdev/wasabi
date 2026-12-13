@@ -19,25 +19,25 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent struct {
-	DeleteAgent *int32 `json:"delete-agent,omitempty"`
-	DisconnectAgents *int32 `json:"disconnect-agents,omitempty"`
-	FindAgent *int32 `json:"find-agent,omitempty"`
-	GetAgentInfo *int32 `json:"get-agent-info,omitempty"`
+	DeleteAgent                 *int32 `json:"delete-agent,omitempty"`
+	DisconnectAgents            *int32 `json:"disconnect-agents,omitempty"`
+	FindAgent                   *int32 `json:"find-agent,omitempty"`
+	GetAgentInfo                *int32 `json:"get-agent-info,omitempty"`
 	GetAgentsByConnectionStatus *int32 `json:"get-agents-by-connection-status,omitempty"`
-	GetAllAgents *int32 `json:"get-all-agents,omitempty"`
-	GetGroupsIntegrity *int32 `json:"get-groups-integrity,omitempty"`
-	InsertAgent *int32 `json:"insert-agent,omitempty"`
-	ResetAgentsConnection *int32 `json:"reset-agents-connection,omitempty"`
-	SelectAgentGroup *int32 `json:"select-agent-group,omitempty"`
-	SelectAgentName *int32 `json:"select-agent-name,omitempty"`
-	SetAgentGroups *int32 `json:"set-agent-groups,omitempty"`
-	SyncAgentGroupsGet *int32 `json:"sync-agent-groups-get,omitempty"`
-	SyncAgentInfoGet *int32 `json:"sync-agent-info-get,omitempty"`
-	SyncAgentInfoSet *int32 `json:"sync-agent-info-set",omitempty"`
-	UpdateAgentData *int32 `json:"update-agent-data,omitempty"`
-	UpdateAgentName *int32 `json:"update-agent-name,omitempty"`
-	UpdateConnectionStatus *int32 `json:"update-connection-status,omitempty"`
-	UpdateKeepalive *int32 `json:"update-keepalive,omitempty"`
+	GetAllAgents                *int32 `json:"get-all-agents,omitempty"`
+	GetGroupsIntegrity          *int32 `json:"get-groups-integrity,omitempty"`
+	InsertAgent                 *int32 `json:"insert-agent,omitempty"`
+	ResetAgentsConnection       *int32 `json:"reset-agents-connection,omitempty"`
+	SelectAgentGroup            *int32 `json:"select-agent-group,omitempty"`
+	SelectAgentName             *int32 `json:"select-agent-name,omitempty"`
+	SetAgentGroups              *int32 `json:"set-agent-groups,omitempty"`
+	SyncAgentGroupsGet          *int32 `json:"sync-agent-groups-get,omitempty"`
+	SyncAgentInfoGet            *int32 `json:"sync-agent-info-get,omitempty"`
+	SyncAgentInfoSet            *int32 `json:"sync-agent-info-set,omitempty"`
+	UpdateAgentData             *int32 `json:"update-agent-data,omitempty"`
+	UpdateAgentName             *int32 `json:"update-agent-name,omitempty"`
+	UpdateConnectionStatus      *int32 `json:"update-connection-status,omitempty"`
+	UpdateKeepalive             *int32 `json:"update-keepalive,omitempty"`
 }
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent object
@@ -666,7 +666,7 @@ func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAge
 }
 
 func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}

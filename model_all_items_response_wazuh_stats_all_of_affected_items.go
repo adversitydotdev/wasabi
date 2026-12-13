@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -15,13 +15,12 @@ import (
 	"fmt"
 )
 
-
 // AllItemsResponseWazuhStatsAllOfAffectedItems struct for AllItemsResponseWazuhStatsAllOfAffectedItems
 type AllItemsResponseWazuhStatsAllOfAffectedItems struct {
-	WazuhAnalysisdStats *WazuhAnalysisdStats
-	WazuhHourlyStats *WazuhHourlyStats
-	WazuhRemotedStats *WazuhRemotedStats
-	WazuhWeeklyStats *WazuhWeeklyStats
+	WazuhAnalysisdStats    *WazuhAnalysisdStats
+	WazuhHourlyStats       *WazuhHourlyStats
+	WazuhRemotedStats      *WazuhRemotedStats
+	WazuhWeeklyStats       *WazuhWeeklyStats
 	ArrayOfWazuhStatsInner *[]WazuhStatsInner
 }
 
@@ -29,7 +28,7 @@ type AllItemsResponseWazuhStatsAllOfAffectedItems struct {
 func (dst *AllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(data []byte) error {
 	var err error
 	// try to unmarshal JSON data into WazuhAnalysisdStats
-	err = json.Unmarshal(data, &dst.WazuhAnalysisdStats);
+	err = json.Unmarshal(data, &dst.WazuhAnalysisdStats)
 	if err == nil {
 		jsonWazuhAnalysisdStats, _ := json.Marshal(dst.WazuhAnalysisdStats)
 		if string(jsonWazuhAnalysisdStats) == "{}" { // empty struct
@@ -42,7 +41,7 @@ func (dst *AllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(data []by
 	}
 
 	// try to unmarshal JSON data into WazuhHourlyStats
-	err = json.Unmarshal(data, &dst.WazuhHourlyStats);
+	err = json.Unmarshal(data, &dst.WazuhHourlyStats)
 	if err == nil {
 		jsonWazuhHourlyStats, _ := json.Marshal(dst.WazuhHourlyStats)
 		if string(jsonWazuhHourlyStats) == "{}" { // empty struct
@@ -55,7 +54,7 @@ func (dst *AllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(data []by
 	}
 
 	// try to unmarshal JSON data into WazuhRemotedStats
-	err = json.Unmarshal(data, &dst.WazuhRemotedStats);
+	err = json.Unmarshal(data, &dst.WazuhRemotedStats)
 	if err == nil {
 		jsonWazuhRemotedStats, _ := json.Marshal(dst.WazuhRemotedStats)
 		if string(jsonWazuhRemotedStats) == "{}" { // empty struct
@@ -68,7 +67,7 @@ func (dst *AllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(data []by
 	}
 
 	// try to unmarshal JSON data into WazuhWeeklyStats
-	err = json.Unmarshal(data, &dst.WazuhWeeklyStats);
+	err = json.Unmarshal(data, &dst.WazuhWeeklyStats)
 	if err == nil {
 		jsonWazuhWeeklyStats, _ := json.Marshal(dst.WazuhWeeklyStats)
 		if string(jsonWazuhWeeklyStats) == "{}" { // empty struct
@@ -81,7 +80,7 @@ func (dst *AllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(data []by
 	}
 
 	// try to unmarshal JSON data into ArrayOfWazuhStatsInner
-	err = json.Unmarshal(data, &dst.ArrayOfWazuhStatsInner);
+	err = json.Unmarshal(data, &dst.ArrayOfWazuhStatsInner)
 	if err == nil {
 		jsonArrayOfWazuhStatsInner, _ := json.Marshal(dst.ArrayOfWazuhStatsInner)
 		if string(jsonArrayOfWazuhStatsInner) == "{}" { // empty struct
@@ -121,7 +120,6 @@ func (src AllItemsResponseWazuhStatsAllOfAffectedItems) MarshalJSON() ([]byte, e
 	return nil, nil // no data in anyOf schemas
 }
 
-
 type NullableAllItemsResponseWazuhStatsAllOfAffectedItems struct {
 	value *AllItemsResponseWazuhStatsAllOfAffectedItems
 	isSet bool
@@ -157,5 +155,3 @@ func (v *NullableAllItemsResponseWazuhStatsAllOfAffectedItems) UnmarshalJSON(src
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

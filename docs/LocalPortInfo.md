@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ip** | Pointer to **string** | Bind IP | [optional] 
-**Port** | Pointer to **int32** | Port used | [optional] 
+**Ip** | Pointer to **string** | Bind IP | [optional]
+**Port** | Pointer to **int32** | Port used | [optional]
 
 ## Methods
 

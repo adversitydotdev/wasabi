@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector discarded because the queue was full | [optional] 
-**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector discarded because the queue was full | [optional] 
-**Macos** | Pointer to **int32** | MacOS events collected by logcollector discarded because the queue was full | [optional] 
-**Others** | Pointer to **int32** | Other events collected by logcollector discarded because the queue was full | [optional] 
+**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector discarded because the queue was full | [optional]
+**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector discarded because the queue was full | [optional]
+**Macos** | Pointer to **int32** | MacOS events collected by logcollector discarded because the queue was full | [optional]
+**Others** | Pointer to **int32** | Other events collected by logcollector discarded because the queue was full | [optional]
 
 ## Methods
 

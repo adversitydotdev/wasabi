@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Benchmark** | Pointer to **string** | CIS-CAT benchmark where the profile is defined | [optional] 
-**Error** | Pointer to **int32** | Number of checks that CIS-CAT was not able to run | [optional] 
-**Fail** | Pointer to **int32** | Number of failed checks. If this number is higher than 0 the host will probably have a vulnerability | [optional] 
-**Notchecked** | Pointer to **int32** | Number of not passed checks | [optional] 
-**Pass** | Pointer to **int32** | Number of passed checks | [optional] 
-**Profile** | Pointer to **string** | CIS-CAT profile scanned | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**Score** | Pointer to **int32** | Percentage of passed checks | [optional] 
-**Unknown** | Pointer to **int32** | Number of checks which status CIS-CAT was not able to determine | [optional] 
+**Benchmark** | Pointer to **string** | CIS-CAT benchmark where the profile is defined | [optional]
+**Error** | Pointer to **int32** | Number of checks that CIS-CAT was not able to run | [optional]
+**Fail** | Pointer to **int32** | Number of failed checks. If this number is higher than 0 the host will probably have a vulnerability | [optional]
+**Notchecked** | Pointer to **int32** | Number of not passed checks | [optional]
+**Pass** | Pointer to **int32** | Number of passed checks | [optional]
+**Profile** | Pointer to **string** | CIS-CAT profile scanned | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**Score** | Pointer to **int32** | Percentage of passed checks | [optional]
+**Unknown** | Pointer to **int32** | Number of checks which status CIS-CAT was not able to determine | [optional]
 
 ## Methods
 

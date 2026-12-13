@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Info** | Pointer to [**NodeHealthcheckNameInfo**](NodeHealthcheckNameInfo.md) |  | [optional] 
-**Status** | Pointer to [**NodeHealthcheckNameStatus**](NodeHealthcheckNameStatus.md) |  | [optional] 
+**Info** | Pointer to [**NodeHealthcheckNameInfo**](NodeHealthcheckNameInfo.md) |  | [optional]
+**Status** | Pointer to [**NodeHealthcheckNameStatus**](NodeHealthcheckNameStatus.md) |  | [optional]
 
 ## Methods
 

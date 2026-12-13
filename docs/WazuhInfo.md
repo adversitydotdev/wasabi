@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Path** | Pointer to **string** | Wazuh installation path | [optional] 
-**Version** | Pointer to **string** | Wazuh version | [optional] 
-**Type** | Pointer to **string** | Wazuh installation type | [optional] 
-**MaxAgents** | Pointer to **string** | Maximum number of agents that can be registered. | [optional] 
-**OpensslSupport** | Pointer to **string** |  | [optional] 
-**TzOffset** | Pointer to **string** |  | [optional] 
-**TzName** | Pointer to **string** |  | [optional] 
+**Path** | Pointer to **string** | Wazuh installation path | [optional]
+**Version** | Pointer to **string** | Wazuh version | [optional]
+**Type** | Pointer to **string** | Wazuh installation type | [optional]
+**MaxAgents** | Pointer to **string** | Maximum number of agents that can be registered. | [optional]
+**OpensslSupport** | Pointer to **string** |  | [optional]
+**TzOffset** | Pointer to **string** |  | [optional]
+**TzName** | Pointer to **string** |  | [optional]
 
 ## Methods
 

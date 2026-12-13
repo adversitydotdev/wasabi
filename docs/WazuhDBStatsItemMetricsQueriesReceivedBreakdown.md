@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to **int32** | Number of agent queries through WazuhDB socket | [optional] 
-**AgentBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown.md) |  | [optional] 
-**Global** | Pointer to **int32** | Number of global queries through WazuhDB socket | [optional] 
-**GlobalBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown.md) |  | [optional] 
-**Mitre** | Pointer to **int32** | Number of mitre queries through WazuhDB socket | [optional] 
-**MitreBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown.md) |  | [optional] 
-**Task** | Pointer to **int32** | Number of task queries through WazuhDB socket | [optional] 
-**TaskBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown.md) |  | [optional] 
-**Wazuhdb** | Pointer to **int32** | Number of wazuhdb queries through WazuhDB socket | [optional] 
-**WazuhdbBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown.md) |  | [optional] 
+**Agent** | Pointer to **int32** | Number of agent queries through WazuhDB socket | [optional]
+**AgentBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown.md) |  | [optional]
+**Global** | Pointer to **int32** | Number of global queries through WazuhDB socket | [optional]
+**GlobalBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown.md) |  | [optional]
+**Mitre** | Pointer to **int32** | Number of mitre queries through WazuhDB socket | [optional]
+**MitreBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown.md) |  | [optional]
+**Task** | Pointer to **int32** | Number of task queries through WazuhDB socket | [optional]
+**TaskBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown.md) |  | [optional]
+**Wazuhdb** | Pointer to **int32** | Number of wazuhdb queries through WazuhDB socket | [optional]
+**WazuhdbBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown.md) |  | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Message** | Pointer to **string** | Human readable description to explain the result of the request | [optional] 
-**Data** | Pointer to [**AllItemsResponseAgentsSynced**](AllItemsResponseAgentsSynced.md) |  | [optional] 
+**Message** | Pointer to **string** | Human readable description to explain the result of the request | [optional]
+**Data** | Pointer to [**AllItemsResponseAgentsSynced**](AllItemsResponseAgentsSynced.md) |  | [optional]
 
 ## Methods
 

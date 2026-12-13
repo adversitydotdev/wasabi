@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to [**NodeHealthcheckName**](NodeHealthcheckName.md) |  | [optional] 
+**Name** | Pointer to [**NodeHealthcheckName**](NodeHealthcheckName.md) |  | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | Pointer to **int32** |  | [optional] 
-**NodeName** | Pointer to **string** |  | [optional] 
+**Count** | Pointer to **int32** |  | [optional]
+**NodeName** | Pointer to **string** |  | [optional]
 
 ## Methods
 

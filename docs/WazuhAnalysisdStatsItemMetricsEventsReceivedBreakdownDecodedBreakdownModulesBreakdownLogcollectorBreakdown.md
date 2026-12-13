@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector | [optional] 
-**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector | [optional] 
-**Macos** | Pointer to **int32** | MacOS events collected by logcollector | [optional] 
-**Others** | Pointer to **int32** | Other events collected by logcollector | [optional] 
+**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector | [optional]
+**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector | [optional]
+**Macos** | Pointer to **int32** | MacOS events collected by logcollector | [optional]
+**Others** | Pointer to **int32** | Other events collected by logcollector | [optional]
 
 ## Methods
 

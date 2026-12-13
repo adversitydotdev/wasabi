@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to **int32** | Events coming from agentd | [optional] 
-**Agentless** | Pointer to **int32** | Events coming from agentlessd | [optional] 
-**Dbsync** | Pointer to **int32** | Synchronization events | [optional] 
-**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.md) |  | [optional] 
-**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.md) |  | [optional] 
-**Monitor** | Pointer to **int32** | Events coming from monitord | [optional] 
-**Remote** | Pointer to **int32** | Events coming from remoted | [optional] 
-**Syslog** | Pointer to **int32** | Events coming from syslog remoted | [optional] 
+**Agent** | Pointer to **int32** | Events coming from agentd | [optional]
+**Agentless** | Pointer to **int32** | Events coming from agentlessd | [optional]
+**Dbsync** | Pointer to **int32** | Synchronization events | [optional]
+**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.md) |  | [optional]
+**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.md) |  | [optional]
+**Monitor** | Pointer to **int32** | Events coming from monitord | [optional]
+**Remote** | Pointer to **int32** | Events coming from remoted | [optional]
+**Syslog** | Pointer to **int32** | Events coming from syslog remoted | [optional]
 
 ## Methods
 

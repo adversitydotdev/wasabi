@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Received** | Pointer to [**WazuhRemotedStatsItemMetricsQueuesReceived**](WazuhRemotedStatsItemMetricsQueuesReceived.md) |  | [optional] 
+**Received** | Pointer to [**WazuhRemotedStatsItemMetricsQueuesReceived**](WazuhRemotedStatsItemMetricsQueuesReceived.md) |  | [optional]
 
 ## Methods
 

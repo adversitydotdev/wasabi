@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Execution** | Pointer to **int32** | Total time taken by all the queries (milliseconds) | [optional] 
-**ExecutionBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdown.md) |  | [optional] 
+**Execution** | Pointer to **int32** | Total time taken by all the queries (milliseconds) | [optional]
+**ExecutionBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdown.md) |  | [optional]
 
 ## Methods
 

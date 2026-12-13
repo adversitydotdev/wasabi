@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Title** | **string** |  | 
-**Detail** | **string** |  | 
-**Instance** | Pointer to **string** |  | [optional] 
-**Code** | Pointer to **int32** |  | [optional] 
-**Remediation** | Pointer to **string** |  | [optional] 
-**DapiErrors** | Pointer to [**map[string]ApiErrorDapiErrorsValue**](ApiErrorDapiErrorsValue.md) |  | [optional] 
+**Title** | **string** |  |
+**Detail** | **string** |  |
+**Instance** | Pointer to **string** |  | [optional]
+**Code** | Pointer to **int32** |  | [optional]
+**Remediation** | Pointer to **string** |  | [optional]
+**DapiErrors** | Pointer to [**map[string]ApiErrorDapiErrorsValue**](ApiErrorDapiErrorsValue.md) |  | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Rule name | [optional] 
-**Rule** | Pointer to **map[string]interface{}** | Rule body | [optional] 
+**Name** | Pointer to **string** | Rule name | [optional]
+**Rule** | Pointer to **map[string]interface{}** | Rule body | [optional]
 
 ## Methods
 

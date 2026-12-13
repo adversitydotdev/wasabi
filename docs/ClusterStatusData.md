@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enabled** | Pointer to **string** | Whether the cluster is enabled in the Wazuh configuration | [optional] 
-**Running** | Pointer to **string** | Whether the cluster daemon is running | [optional] 
+**Enabled** | Pointer to **string** | Whether the cluster is enabled in the Wazuh configuration | [optional]
+**Running** | Pointer to **string** | Whether the cluster daemon is running | [optional]
 
 ## Methods
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Bytes** | Pointer to [**WazuhAnalysisdStatsItemMetricsBytes**](WazuhAnalysisdStatsItemMetricsBytes.md) |  | [optional] 
-**Eps** | Pointer to [**WazuhAnalysisdStatsItemMetricsEps**](WazuhAnalysisdStatsItemMetricsEps.md) |  | [optional] 
-**Events** | Pointer to [**WazuhAnalysisdStatsItemMetricsEvents**](WazuhAnalysisdStatsItemMetricsEvents.md) |  | [optional] 
-**Queues** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueues**](WazuhAnalysisdStatsItemMetricsQueues.md) |  | [optional] 
+**Bytes** | Pointer to [**WazuhAnalysisdStatsItemMetricsBytes**](WazuhAnalysisdStatsItemMetricsBytes.md) |  | [optional]
+**Eps** | Pointer to [**WazuhAnalysisdStatsItemMetricsEps**](WazuhAnalysisdStatsItemMetricsEps.md) |  | [optional]
+**Events** | Pointer to [**WazuhAnalysisdStatsItemMetricsEvents**](WazuhAnalysisdStatsItemMetricsEvents.md) |  | [optional]
+**Queues** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueues**](WazuhAnalysisdStatsItemMetricsQueues.md) |  | [optional]
 
 ## Methods
 

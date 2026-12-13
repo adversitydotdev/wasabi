@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AvailableCredits** | Pointer to **int32** | Available credits to process events in the current timeframe | [optional] 
-**AvailableCreditsPrev** | Pointer to **int32** | Available credits to process events in the previous timeframe | [optional] 
-**EventsDropped** | Pointer to **int32** | Events discarded because the EPS limit was reached and queues were full | [optional] 
-**EventsDroppedNotEps** | Pointer to **int32** | Events discarded due to causes unrelated to EPS limit | [optional] 
-**SecondsOverLimit** | Pointer to **int32** | Time in seconds the EPS limit was exceeded | [optional] 
+**AvailableCredits** | Pointer to **int32** | Available credits to process events in the current timeframe | [optional]
+**AvailableCreditsPrev** | Pointer to **int32** | Available credits to process events in the previous timeframe | [optional]
+**EventsDropped** | Pointer to **int32** | Events discarded because the EPS limit was reached and queues were full | [optional]
+**EventsDroppedNotEps** | Pointer to **int32** | Events discarded due to causes unrelated to EPS limit | [optional]
+**SecondsOverLimit** | Pointer to **int32** | Time in seconds the EPS limit was exceeded | [optional]
 
 ## Methods
 

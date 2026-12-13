@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,19 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // SyscheckAPIService SyscheckAPI service
 type SyscheckAPIService service
 
 type ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest struct {
-	ctx context.Context
-	ApiService *SyscheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SyscheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -53,26 +52,27 @@ ApiControllersSyscheckControllerDeleteSyscheckAgent Clear results
 
 Clear file integrity monitoring scan results for a specified agent. Only available for agents < 3.12.0, it doesn't apply for more recent ones
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest
 */
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent(ctx context.Context, agentId string) ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest {
 	return ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgentExecute(r ApiApiControllersSyscheckControllerDeleteSyscheckAgentRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SyscheckAPIService.ApiControllersSyscheckControllerDeleteSyscheckAgent")
@@ -148,8 +148,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -159,8 +159,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -170,8 +170,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -181,8 +181,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -192,8 +192,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -211,10 +211,10 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerDeleteSyscheckAgent
 }
 
 type ApiApiControllersSyscheckControllerGetLastScanAgentRequest struct {
-	ctx context.Context
-	ApiService *SyscheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SyscheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -239,26 +239,27 @@ ApiControllersSyscheckControllerGetLastScanAgent Get last scan datetime
 
 Return when the last syscheck scan started and ended. If the scan is still in progress the end date will be unknown
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersSyscheckControllerGetLastScanAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersSyscheckControllerGetLastScanAgentRequest
 */
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgent(ctx context.Context, agentId string) ApiApiControllersSyscheckControllerGetLastScanAgentRequest {
 	return ApiApiControllersSyscheckControllerGetLastScanAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSyscheckControllerGetLastScanAgent200Response
+//
+//	@return ApiControllersSyscheckControllerGetLastScanAgent200Response
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExecute(r ApiApiControllersSyscheckControllerGetLastScanAgentRequest) (*ApiControllersSyscheckControllerGetLastScanAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSyscheckControllerGetLastScanAgent200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSyscheckControllerGetLastScanAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SyscheckAPIService.ApiControllersSyscheckControllerGetLastScanAgent")
@@ -334,8 +335,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -345,8 +346,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -356,8 +357,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -367,8 +368,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -378,8 +379,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -397,28 +398,28 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetLastScanAgentExe
 }
 
 type ApiApiControllersSyscheckControllerGetSyscheckAgentRequest struct {
-	ctx context.Context
-	ApiService *SyscheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SyscheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	file *string
-	arch *string
-	valueName *string
-	valueType *string
-	type_ *string
-	summary *bool
-	md5 *string
-	sha1 *string
-	sha256 *string
-	hash *string
-	distinct *bool
-	q *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	file            *string
+	arch            *string
+	valueName       *string
+	valueType       *string
+	type_           *string
+	summary         *bool
+	md5             *string
+	sha1            *string
+	sha256          *string
+	hash            *string
+	distinct        *bool
+	q               *string
 }
 
 // Show results in human-readable format
@@ -439,7 +440,7 @@ func (r ApiApiControllersSyscheckControllerGetSyscheckAgentRequest) Offset(offse
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersSyscheckControllerGetSyscheckAgentRequest) Limit(limit int32) ApiApiControllersSyscheckControllerGetSyscheckAgentRequest {
 	r.limit = &limit
 	return r
@@ -544,26 +545,27 @@ ApiControllersSyscheckControllerGetSyscheckAgent Get results
 
 Return FIM findings in the specified agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersSyscheckControllerGetSyscheckAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersSyscheckControllerGetSyscheckAgentRequest
 */
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgent(ctx context.Context, agentId string) ApiApiControllersSyscheckControllerGetSyscheckAgentRequest {
 	return ApiApiControllersSyscheckControllerGetSyscheckAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSyscheckControllerGetSyscheckAgent200Response
+//
+//	@return ApiControllersSyscheckControllerGetSyscheckAgent200Response
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExecute(r ApiApiControllersSyscheckControllerGetSyscheckAgentRequest) (*ApiControllersSyscheckControllerGetSyscheckAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSyscheckControllerGetSyscheckAgent200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSyscheckControllerGetSyscheckAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SyscheckAPIService.ApiControllersSyscheckControllerGetSyscheckAgent")
@@ -710,8 +712,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -721,8 +723,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -732,8 +734,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -743,8 +745,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -754,8 +756,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -773,10 +775,10 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerGetSyscheckAgentExe
 }
 
 type ApiApiControllersSyscheckControllerPutSyscheckRequest struct {
-	ctx context.Context
-	ApiService *SyscheckAPIService
-	agentsList *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SyscheckAPIService
+	agentsList      *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -807,24 +809,25 @@ ApiControllersSyscheckControllerPutSyscheck Run scan
 
 Run FIM scan in all agents
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSyscheckControllerPutSyscheckRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSyscheckControllerPutSyscheckRequest
 */
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheck(ctx context.Context) ApiApiControllersSyscheckControllerPutSyscheckRequest {
 	return ApiApiControllersSyscheckControllerPutSyscheckRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgentsByNode200Response
+//
+//	@return ApiControllersAgentControllerRestartAgentsByNode200Response
 func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(r ApiApiControllersSyscheckControllerPutSyscheckRequest) (*ApiControllersAgentControllerRestartAgentsByNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgentsByNode200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgentsByNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SyscheckAPIService.ApiControllersSyscheckControllerPutSyscheck")
@@ -907,8 +910,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -918,8 +921,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -929,8 +932,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -940,8 +943,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -951,8 +954,8 @@ func (a *SyscheckAPIService) ApiControllersSyscheckControllerPutSyscheckExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

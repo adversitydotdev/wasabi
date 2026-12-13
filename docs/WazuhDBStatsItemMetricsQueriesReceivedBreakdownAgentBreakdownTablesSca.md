@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sca** | Pointer to **int32** |  | [optional] 
+**Sca** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

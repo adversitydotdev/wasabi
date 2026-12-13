@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Received** | Pointer to **int32** | Bytes received from agents and local modules | [optional] 
+**Received** | Pointer to **int32** | Bytes received from agents and local modules | [optional]
 
 ## Methods
 

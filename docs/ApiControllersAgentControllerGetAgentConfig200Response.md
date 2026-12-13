@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Message** | Pointer to **string** | Human readable description to explain the result of the request | [optional] 
-**Data** | Pointer to **map[string]interface{}** | Current agent&#39;s configuration. The output varies with requested component and the agent configuration | [optional] 
+**Message** | Pointer to **string** | Human readable description to explain the result of the request | [optional]
+**Data** | Pointer to **map[string]interface{}** | Current agent&#39;s configuration. The output varies with requested component and the agent configuration | [optional]
 
 ## Methods
 

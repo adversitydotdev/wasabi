@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Processed** | Pointer to **int32** | Total processed events (analyzed by rules) from agent | [optional] 
-**ReceivedBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown.md) |  | [optional] 
-**WrittenBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown.md) |  | [optional] 
+**Processed** | Pointer to **int32** | Total processed events (analyzed by rules) from agent | [optional]
+**ReceivedBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown.md) |  | [optional]
+**WrittenBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown.md) |  | [optional]
 
 ## Methods
 

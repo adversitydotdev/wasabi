@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Enable CORS | [optional] [default to false]
-**SourceRoute** | Pointer to **string** | Sources for which the resources will be available. For example &#39;http://client.example.org&#39; | [optional] 
-**ExposeHeaders** | Pointer to **string** | Which headers can be exposed as part of the response | [optional] 
-**AllowHeaders** | Pointer to **string** | Which HTTP headers can be used during the actual request | [optional] 
+**SourceRoute** | Pointer to **string** | Sources for which the resources will be available. For example &#39;http://client.example.org&#39; | [optional]
+**ExposeHeaders** | Pointer to **string** | Which headers can be exposed as part of the response | [optional]
+**AllowHeaders** | Pointer to **string** | Which HTTP headers can be used during the actual request | [optional]
 **AllowCredentials** | Pointer to **bool** | Browsers will only expose the response to frontend JavaScript code if this is enabled | [optional] [default to false]
 
 ## Methods

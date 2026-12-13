@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** | User&#39;s id | [optional] 
-**Username** | Pointer to **string** |  | [optional] 
-**AllowRunAs** | Pointer to **bool** | Flag to enable the user to log in using authorization context | [optional] 
-**Roles** | Pointer to **[]string** | User&#39;s roles | [optional] 
+**Id** | Pointer to **int32** | User&#39;s id | [optional]
+**Username** | Pointer to **string** |  | [optional]
+**AllowRunAs** | Pointer to **bool** | Flag to enable the user to log in using authorization context | [optional]
+**Roles** | Pointer to **[]string** | User&#39;s roles | [optional]
 
 ## Methods
 

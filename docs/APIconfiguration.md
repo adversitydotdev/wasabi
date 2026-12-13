@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Access** | Pointer to [**APIconfigurationAccess**](APIconfigurationAccess.md) |  | [optional] 
-**Logs** | Pointer to [**APIconfigurationLogs**](APIconfigurationLogs.md) |  | [optional] 
-**Cors** | Pointer to [**APIconfigurationCors**](APIconfigurationCors.md) |  | [optional] 
+**Access** | Pointer to [**APIconfigurationAccess**](APIconfigurationAccess.md) |  | [optional]
+**Logs** | Pointer to [**APIconfigurationLogs**](APIconfigurationLogs.md) |  | [optional]
+**Cors** | Pointer to [**APIconfigurationCors**](APIconfigurationCors.md) |  | [optional]
 **ExperimentalFeatures** | Pointer to **bool** | Enable features under development | [optional] [default to false]
 **AuthenticationPoolSize** | Pointer to **int32** | Number of processes dedicated to processing authentication requests | [optional] [default to 2]
 

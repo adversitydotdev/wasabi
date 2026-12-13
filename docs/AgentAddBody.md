@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Agent name | 
-**Ip** | Pointer to **string** | If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY | [optional] 
+**Name** | **string** | Agent name |
+**Ip** | Pointer to **string** | If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY | [optional]
 
 ## Methods
 

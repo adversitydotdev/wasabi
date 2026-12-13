@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedItems** | [**[]ItemAffectedAffectedItemsInner**](ItemAffectedAffectedItemsInner.md) | Items that successfully applied the API call action | 
+**AffectedItems** | [**[]ItemAffectedAffectedItemsInner**](ItemAffectedAffectedItemsInner.md) | Items that successfully applied the API call action |
 
 ## Methods
 

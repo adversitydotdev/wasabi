@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Bytes** | Pointer to **int32** | Number of bytes in the network interface | [optional] 
-**Dropped** | Pointer to **int32** | Number of dropped packages in the network interface | [optional] 
-**Error** | Pointer to **int32** | Number of packages containing any error in the network interface | [optional] 
-**Packets** | Pointer to **int32** | Number of packages in the network interface | [optional] 
+**Bytes** | Pointer to **int32** | Number of bytes in the network interface | [optional]
+**Dropped** | Pointer to **int32** | Number of dropped packages in the network interface | [optional]
+**Error** | Pointer to **int32** | Number of packages containing any error in the network interface | [optional]
+**Packets** | Pointer to **int32** | Number of packages in the network interface | [optional]
 
 ## Methods
 

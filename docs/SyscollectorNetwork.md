@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Address** | Pointer to **string** | IP address associated with the network interface | [optional] 
-**Broadcast** | Pointer to **string** | IP address associated with the broadcast | [optional] 
-**Iface** | Pointer to **string** | Network interface name | [optional] 
-**Netmask** | Pointer to **string** | Netmask associated with the network interface | [optional] 
-**Proto** | Pointer to **string** | Protocol associated with the network interface | [optional] 
-**ScanId** | Pointer to **int64** | Scan ID | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**Address** | Pointer to **string** | IP address associated with the network interface | [optional]
+**Broadcast** | Pointer to **string** | IP address associated with the broadcast | [optional]
+**Iface** | Pointer to **string** | Network interface name | [optional]
+**Netmask** | Pointer to **string** | Netmask associated with the network interface | [optional]
+**Proto** | Pointer to **string** | Protocol associated with the network interface | [optional]
+**ScanId** | Pointer to **int64** | Scan ID | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

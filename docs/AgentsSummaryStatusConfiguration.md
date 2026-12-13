@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | Pointer to **int32** |  | [optional] 
-**Synced** | Pointer to **int32** |  | [optional] 
-**NotSynced** | Pointer to **int32** |  | [optional] 
+**Total** | Pointer to **int32** |  | [optional]
+**Synced** | Pointer to **int32** |  | [optional]
+**NotSynced** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

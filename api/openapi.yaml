@@ -42913,7 +42913,7 @@ components:
         sync-agent-info-get:
           format: int32
           type: integer
-        sync-agent-info-set":
+        sync-agent-info-set:
           format: int32
           type: integer
         update-agent-data:

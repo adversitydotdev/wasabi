@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTokenExpTimeout** | Pointer to **int32** | Time in seconds until the token expires | [optional] 
-**RbacMode** | Pointer to **string** | RBAC mode (white/black) | [optional] 
+**AuthTokenExpTimeout** | Pointer to **int32** | Time in seconds until the token expires | [optional]
+**RbacMode** | Pointer to **string** | RBAC mode (white/black) | [optional]
 
 ## Methods
 

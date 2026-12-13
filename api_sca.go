@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,30 +16,29 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // SCAAPIService SCAAPI service
 type SCAAPIService service
 
 type ApiApiControllersScaControllerGetScaAgentRequest struct {
-	ctx context.Context
-	ApiService *SCAAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SCAAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
-	name *string
-	description *string
-	references *string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	name            *string
+	description     *string
+	references      *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -78,7 +77,7 @@ func (r ApiApiControllersScaControllerGetScaAgentRequest) Offset(offset int32) A
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersScaControllerGetScaAgentRequest) Limit(limit int32) ApiApiControllersScaControllerGetScaAgentRequest {
 	r.limit = &limit
 	return r
@@ -123,26 +122,27 @@ ApiControllersScaControllerGetScaAgent Get results
 
 Return the security SCA database of an agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersScaControllerGetScaAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersScaControllerGetScaAgentRequest
 */
 func (a *SCAAPIService) ApiControllersScaControllerGetScaAgent(ctx context.Context, agentId string) ApiApiControllersScaControllerGetScaAgentRequest {
 	return ApiApiControllersScaControllerGetScaAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersScaControllerGetScaAgent200Response
+//
+//	@return ApiControllersScaControllerGetScaAgent200Response
 func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiControllersScaControllerGetScaAgentRequest) (*ApiControllersScaControllerGetScaAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersScaControllerGetScaAgent200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersScaControllerGetScaAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SCAAPIService.ApiControllersScaControllerGetScaAgent")
@@ -265,8 +265,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -276,8 +276,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -287,8 +287,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -298,8 +298,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -309,8 +309,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -328,32 +328,32 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaAgentExecute(r ApiApiCo
 }
 
 type ApiApiControllersScaControllerGetScaChecksRequest struct {
-	ctx context.Context
-	ApiService *SCAAPIService
-	agentId string
-	policyId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SCAAPIService
+	agentId         string
+	policyId        string
+	pretty          *bool
 	waitForComplete *bool
-	title *string
-	description *string
-	rationale *string
-	remediation *string
-	command *string
-	reason *string
-	file *string
-	process *string
-	directory *string
-	registry *string
-	references *string
-	result *string
-	condition *string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
+	title           *string
+	description     *string
+	rationale       *string
+	remediation     *string
+	command         *string
+	reason          *string
+	file            *string
+	process         *string
+	directory       *string
+	registry        *string
+	references      *string
+	result          *string
+	condition       *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -452,7 +452,7 @@ func (r ApiApiControllersScaControllerGetScaChecksRequest) Offset(offset int32) 
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersScaControllerGetScaChecksRequest) Limit(limit int32) ApiApiControllersScaControllerGetScaChecksRequest {
 	r.limit = &limit
 	return r
@@ -497,28 +497,29 @@ ApiControllersScaControllerGetScaChecks Get policy checks
 
 Return the policy monitoring alerts for a given policy
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @param policyId Filter by policy id
- @return ApiApiControllersScaControllerGetScaChecksRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@param policyId Filter by policy id
+	@return ApiApiControllersScaControllerGetScaChecksRequest
 */
 func (a *SCAAPIService) ApiControllersScaControllerGetScaChecks(ctx context.Context, agentId string, policyId string) ApiApiControllersScaControllerGetScaChecksRequest {
 	return ApiApiControllersScaControllerGetScaChecksRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
-		policyId: policyId,
+		ctx:        ctx,
+		agentId:    agentId,
+		policyId:   policyId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersScaControllerGetScaChecks200Response
+//
+//	@return ApiControllersScaControllerGetScaChecks200Response
 func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiControllersScaControllerGetScaChecksRequest) (*ApiControllersScaControllerGetScaChecks200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersScaControllerGetScaChecks200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersScaControllerGetScaChecks200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SCAAPIService.ApiControllersScaControllerGetScaChecks")
@@ -672,8 +673,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -683,8 +684,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -694,8 +695,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -705,8 +706,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -716,8 +717,8 @@ func (a *SCAAPIService) ApiControllersScaControllerGetScaChecksExecute(r ApiApiC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

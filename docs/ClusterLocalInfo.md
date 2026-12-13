@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ClusterLocalInfoData**](ClusterLocalInfoData.md) |  | [optional] 
+**Data** | Pointer to [**ClusterLocalInfoData**](ClusterLocalInfoData.md) |  | [optional]
 
 ## Methods
 

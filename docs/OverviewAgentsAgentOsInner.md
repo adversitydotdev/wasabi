@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | Pointer to **int32** |  | [optional] 
-**Os** | Pointer to [**OverviewAgentsAgentOsInnerOs**](OverviewAgentsAgentOsInnerOs.md) |  | [optional] 
+**Count** | Pointer to **int32** |  | [optional]
+**Os** | Pointer to [**OverviewAgentsAgentOsInnerOs**](OverviewAgentsAgentOsInnerOs.md) |  | [optional]
 
 ## Methods
 

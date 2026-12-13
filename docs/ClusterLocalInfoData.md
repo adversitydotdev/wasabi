@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Node** | Pointer to **string** | Node name | [optional] 
-**Cluster** | Pointer to **string** | Cluster name the node belongs to | [optional] 
-**Type** | Pointer to **string** | Node type | [optional] 
+**Node** | Pointer to **string** | Node name | [optional]
+**Cluster** | Pointer to **string** | Cluster name the node belongs to | [optional]
+**Type** | Pointer to **string** | Node type | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DecodedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown.md) |  | [optional] 
-**DroppedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown.md) |  | [optional] 
+**DecodedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown.md) |  | [optional]
+**DroppedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown.md) |  | [optional]
 
 ## Methods
 

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DateStartMaster** | Pointer to **string** |  | [optional] 
-**DateEndMaster** | Pointer to **string** |  | [optional] 
-**TotalFiles** | Pointer to [**NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles**](NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles.md) |  | [optional] 
+**DateStartMaster** | Pointer to **string** |  | [optional]
+**DateEndMaster** | Pointer to **string** |  | [optional]
+**TotalFiles** | Pointer to [**NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles**](NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles.md) |  | [optional]
 
 ## Methods
 

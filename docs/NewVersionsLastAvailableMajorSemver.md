@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Major** | Pointer to **int32** |  | [optional] 
-**Minor** | Pointer to **int32** |  | [optional] 
-**Patch** | Pointer to **int32** |  | [optional] 
+**Major** | Pointer to **int32** |  | [optional]
+**Minor** | Pointer to **int32** |  | [optional]
+**Patch** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

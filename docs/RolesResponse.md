@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** | Role id | [optional] 
-**Name** | Pointer to **string** | Role name | [optional] 
-**Rule** | Pointer to **map[string]interface{}** | Role rule | [optional] 
+**Id** | Pointer to **int32** | Role id | [optional]
+**Name** | Pointer to **string** | Role name | [optional]
+**Rule** | Pointer to **map[string]interface{}** | Role rule | [optional]
 
 ## Methods
 

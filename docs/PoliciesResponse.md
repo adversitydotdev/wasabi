@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** | Policy id | [optional] 
-**Name** | Pointer to **string** | Policy name | [optional] 
-**Policy** | Pointer to [**PoliciesResponsePolicy**](PoliciesResponsePolicy.md) |  | [optional] 
+**Id** | Pointer to **int32** | Policy id | [optional]
+**Name** | Pointer to **string** | Policy name | [optional]
+**Policy** | Pointer to [**PoliciesResponsePolicy**](PoliciesResponsePolicy.md) |  | [optional]
 
 ## Methods
 

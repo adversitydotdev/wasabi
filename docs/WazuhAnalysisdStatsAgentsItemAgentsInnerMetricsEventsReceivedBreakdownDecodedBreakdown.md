@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to **int32** | Events coming from agentd (this agent) | [optional] 
-**Dbsync** | Pointer to **int32** | Synchronization events (this agent) | [optional] 
-**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.md) |  | [optional] 
-**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.md) |  | [optional] 
-**Monitor** | Pointer to **int32** | Events coming from monitord (this agent) | [optional] 
-**Remote** | Pointer to **int32** | Events coming from remoted (this agent) | [optional] 
+**Agent** | Pointer to **int32** | Events coming from agentd (this agent) | [optional]
+**Dbsync** | Pointer to **int32** | Synchronization events (this agent) | [optional]
+**IntegrationsBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.md) |  | [optional]
+**ModulesBreakdown** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.md) |  | [optional]
+**Monitor** | Pointer to **int32** | Events coming from monitord (this agent) | [optional]
+**Remote** | Pointer to **int32** | Events coming from remoted (this agent) | [optional]
 
 ## Methods
 

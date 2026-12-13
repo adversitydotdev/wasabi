@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Backup** | Pointer to **int32** |  | [optional] 
-**Sql** | Pointer to **int32** |  | [optional] 
+**Backup** | Pointer to **int32** |  | [optional]
+**Sql** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Username** | **string** |  | 
-**Password** | **string** |  | 
+**Username** | **string** |  |
+**Password** | **string** |  |
 
 ## Methods
 

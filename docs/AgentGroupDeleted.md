@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedItems** | **[]string** | List of removed groups, agents belonging exclusively to the removed groups will be reassigned to group default | 
+**AffectedItems** | **[]string** | List of removed groups, agents belonging exclusively to the removed groups will be reassigned to group default |
 
 ## Methods
 

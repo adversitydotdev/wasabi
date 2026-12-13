@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | Pointer to **string** | Log message | [optional] 
-**Level** | Pointer to **string** | Log level | [optional] 
-**Tag** | Pointer to **string** | Wazuh component that logged the event | [optional] 
-**Timestamp** | Pointer to **time.Time** |  | [optional] 
+**Description** | Pointer to **string** | Log message | [optional]
+**Level** | Pointer to **string** | Log level | [optional]
+**Tag** | Pointer to **string** | Wazuh component that logged the event | [optional]
+**Timestamp** | Pointer to **time.Time** |  | [optional]
 
 ## Methods
 

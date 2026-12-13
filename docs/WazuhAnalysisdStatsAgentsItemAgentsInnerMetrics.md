@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Events** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents.md) |  | [optional] 
+**Events** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents.md) |  | [optional]
 
 ## Methods
 

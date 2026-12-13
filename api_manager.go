@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,19 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
-	"reflect"
 	"os"
+	"reflect"
+	"strings"
 )
-
 
 // ManagerAPIService ManagerAPI service
 type ManagerAPIService service
 
 type ApiApiControllersManagerControllerCheckAvailableVersionRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ManagerAPIService
-	pretty *bool
+	pretty     *bool
 	forceQuery *bool
 }
 
@@ -53,24 +52,25 @@ ApiControllersManagerControllerCheckAvailableVersion Check available updates
 
 Return if there is any available update
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerCheckAvailableVersionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerCheckAvailableVersionRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion(ctx context.Context) ApiApiControllersManagerControllerCheckAvailableVersionRequest {
 	return ApiApiControllersManagerControllerCheckAvailableVersionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersManagerControllerCheckAvailableVersion200Response
+//
+//	@return ApiControllersManagerControllerCheckAvailableVersion200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersionExecute(r ApiApiControllersManagerControllerCheckAvailableVersionRequest) (*ApiControllersManagerControllerCheckAvailableVersion200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersManagerControllerCheckAvailableVersion200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersManagerControllerCheckAvailableVersion200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerCheckAvailableVersion")
@@ -142,8 +142,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -153,8 +153,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -164,8 +164,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -175,8 +175,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -186,8 +186,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -205,9 +205,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerCheckAvailableVersion
 }
 
 type ApiApiControllersManagerControllerGetApiConfigRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -232,24 +232,25 @@ ApiControllersManagerControllerGetApiConfig Get API config
 
 Return the local API configuration in JSON format
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetApiConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetApiConfigRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfig(ctx context.Context) ApiApiControllersManagerControllerGetApiConfigRequest {
 	return ApiApiControllersManagerControllerGetApiConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r ApiApiControllersManagerControllerGetApiConfigRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetApiConfig")
@@ -321,8 +322,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -332,8 +333,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -343,8 +344,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -354,8 +355,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -365,8 +366,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -384,9 +385,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetApiConfigExecute(r
 }
 
 type ApiApiControllersManagerControllerGetConfValidationRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -411,24 +412,25 @@ ApiControllersManagerControllerGetConfValidation Check config
 
 Return whether the Wazuh configuration is correct
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetConfValidationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetConfValidationRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidation(ctx context.Context) ApiApiControllersManagerControllerGetConfValidationRequest {
 	return ApiApiControllersManagerControllerGetConfValidationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ConfigurationValidation
+//
+//	@return ConfigurationValidation
 func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExecute(r ApiApiControllersManagerControllerGetConfValidationRequest) (*ConfigurationValidation, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ConfigurationValidation
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ConfigurationValidation
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetConfValidation")
@@ -500,8 +502,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -511,8 +513,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -522,8 +524,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -533,8 +535,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -544,8 +546,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -563,14 +565,14 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfValidationExec
 }
 
 type ApiApiControllersManagerControllerGetConfigurationRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
-	raw *bool
-	section *string
-	field *string
-	distinct *bool
+	raw             *bool
+	section         *string
+	field           *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -618,24 +620,25 @@ ApiControllersManagerControllerGetConfiguration Get configuration
 
 Return wazuh configuration used. The 'section' and 'field' parameters will be ignored if 'raw' parameter is provided.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetConfigurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetConfigurationRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetConfiguration(ctx context.Context) ApiApiControllersManagerControllerGetConfigurationRequest {
 	return ApiApiControllersManagerControllerGetConfigurationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetConfigurationNode200Response
+//
+//	@return ApiControllersClusterControllerGetConfigurationNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecute(r ApiApiControllersManagerControllerGetConfigurationRequest) (*ApiControllersClusterControllerGetConfigurationNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetConfigurationNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetConfigurationNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetConfiguration")
@@ -722,8 +725,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -733,8 +736,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -744,8 +747,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -755,8 +758,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -766,8 +769,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -785,11 +788,11 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetConfigurationExecu
 }
 
 type ApiApiControllersManagerControllerGetDaemonStatsRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
-	daemonsList *[]string
+	daemonsList     *[]string
 }
 
 // Show results in human-readable format
@@ -819,24 +822,25 @@ ApiControllersManagerControllerGetDaemonStats Get Wazuh daemon stats
 
 Return Wazuh statistical information from specified daemons
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetDaemonStatsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetDaemonStatsRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStats(ctx context.Context) ApiApiControllersManagerControllerGetDaemonStatsRequest {
 	return ApiApiControllersManagerControllerGetDaemonStatsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetDaemonStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetDaemonStatsNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute(r ApiApiControllersManagerControllerGetDaemonStatsRequest) (*ApiControllersClusterControllerGetDaemonStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetDaemonStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetDaemonStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetDaemonStats")
@@ -919,8 +923,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -930,8 +934,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -941,8 +945,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -952,8 +956,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -963,8 +967,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -982,9 +986,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetDaemonStatsExecute
 }
 
 type ApiApiControllersManagerControllerGetInfoRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1009,24 +1013,25 @@ ApiControllersManagerControllerGetInfo Get information
 
 Return basic information such as version, compilation date, installation path
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetInfoRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetInfo(ctx context.Context) ApiApiControllersManagerControllerGetInfoRequest {
 	return ApiApiControllersManagerControllerGetInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetInfoNode200Response
+//
+//	@return ApiControllersClusterControllerGetInfoNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiApiControllersManagerControllerGetInfoRequest) (*ApiControllersClusterControllerGetInfoNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetInfoNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetInfoNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetInfo")
@@ -1098,8 +1103,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1109,8 +1114,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1120,8 +1125,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1131,8 +1136,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1142,8 +1147,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1161,19 +1166,19 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetInfoExecute(r ApiA
 }
 
 type ApiApiControllersManagerControllerGetLogRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	tag *string
-	level *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	tag             *string
+	level           *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -1251,24 +1256,25 @@ ApiControllersManagerControllerGetLog Get logs
 
 Return the last 2000 wazuh log entries
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetLogRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetLogRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetLog(ctx context.Context) ApiApiControllersManagerControllerGetLogRequest {
 	return ApiApiControllersManagerControllerGetLogRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetLogNode200Response
+//
+//	@return ApiControllersClusterControllerGetLogNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiApiControllersManagerControllerGetLogRequest) (*ApiControllersClusterControllerGetLogNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetLogNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetLogNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetLog")
@@ -1384,8 +1390,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1395,8 +1401,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1406,8 +1412,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1417,8 +1423,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1428,8 +1434,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1447,9 +1453,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogExecute(r ApiAp
 }
 
 type ApiApiControllersManagerControllerGetLogSummaryRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1474,24 +1480,25 @@ ApiControllersManagerControllerGetLogSummary Get logs summary
 
 Return a summary of the last 2000 wazuh log entries
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetLogSummaryRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetLogSummaryRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummary(ctx context.Context) ApiApiControllersManagerControllerGetLogSummaryRequest {
 	return ApiApiControllersManagerControllerGetLogSummaryRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetLogSummaryNode200Response
+//
+//	@return ApiControllersClusterControllerGetLogSummaryNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(r ApiApiControllersManagerControllerGetLogSummaryRequest) (*ApiControllersClusterControllerGetLogSummaryNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetLogSummaryNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetLogSummaryNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetLogSummary")
@@ -1563,8 +1570,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1574,8 +1581,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1585,8 +1592,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1596,8 +1603,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1607,8 +1614,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1626,11 +1633,11 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetLogSummaryExecute(
 }
 
 type ApiApiControllersManagerControllerGetManagerConfigOndemandRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	component string
-	configuration string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	component       string
+	configuration   string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1655,28 +1662,29 @@ ApiControllersManagerControllerGetManagerConfigOndemand Get active configuration
 
 Return the requested active configuration in JSON format
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param component Selected agent's component
- @param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table> 
- @return ApiApiControllersManagerControllerGetManagerConfigOndemandRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param component Selected agent's component
+	@param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table>
+	@return ApiApiControllersManagerControllerGetManagerConfigOndemandRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndemand(ctx context.Context, component string, configuration string) ApiApiControllersManagerControllerGetManagerConfigOndemandRequest {
 	return ApiApiControllersManagerControllerGetManagerConfigOndemandRequest{
-		ApiService: a,
-		ctx: ctx,
-		component: component,
+		ApiService:    a,
+		ctx:           ctx,
+		component:     component,
 		configuration: configuration,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndemandExecute(r ApiApiControllersManagerControllerGetManagerConfigOndemandRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetManagerConfigOndemand")
@@ -1750,8 +1758,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1761,8 +1769,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1772,8 +1780,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1783,8 +1791,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1794,8 +1802,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1813,11 +1821,11 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetManagerConfigOndem
 }
 
 type ApiApiControllersManagerControllerGetStatsRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
-	date *string
+	date            *string
 }
 
 // Show results in human-readable format
@@ -1847,24 +1855,25 @@ ApiControllersManagerControllerGetStats Get stats
 
 Return Wazuh statistical information for the current or specified date
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatsRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStats(ctx context.Context) ApiApiControllersManagerControllerGetStatsRequest {
 	return ApiApiControllersManagerControllerGetStatsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r ApiApiControllersManagerControllerGetStatsRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStats")
@@ -1939,8 +1948,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1950,8 +1959,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1961,8 +1970,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1972,8 +1981,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1983,8 +1992,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2002,9 +2011,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsExecute(r Api
 }
 
 type ApiApiControllersManagerControllerGetStatsAnalysisdRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2029,27 +2038,29 @@ ApiControllersManagerControllerGetStatsAnalysisd Get stats analysisd
 
 Return Wazuh analysisd statistical information
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatsAnalysisdRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatsAnalysisdRequest
 
 Deprecated
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisd(ctx context.Context) ApiApiControllersManagerControllerGetStatsAnalysisdRequest {
 	return ApiApiControllersManagerControllerGetStatsAnalysisdRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
+//
 // Deprecated
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExecute(r ApiApiControllersManagerControllerGetStatsAnalysisdRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStatsAnalysisd")
@@ -2121,8 +2132,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2132,8 +2143,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2143,8 +2154,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2154,8 +2165,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2165,8 +2176,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2184,9 +2195,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsAnalysisdExec
 }
 
 type ApiApiControllersManagerControllerGetStatsHourlyRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2211,24 +2222,25 @@ ApiControllersManagerControllerGetStatsHourly Get stats hour
 
 Return Wazuh statistical information per hour. Each number in the averages field represents the average of alerts per hour
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatsHourlyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatsHourlyRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourly(ctx context.Context) ApiApiControllersManagerControllerGetStatsHourlyRequest {
 	return ApiApiControllersManagerControllerGetStatsHourlyRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute(r ApiApiControllersManagerControllerGetStatsHourlyRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStatsHourly")
@@ -2300,8 +2312,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2311,8 +2323,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2322,8 +2334,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2333,8 +2345,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2344,8 +2356,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2363,9 +2375,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsHourlyExecute
 }
 
 type ApiApiControllersManagerControllerGetStatsRemotedRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2390,27 +2402,29 @@ ApiControllersManagerControllerGetStatsRemoted Get stats remoted
 
 Return Wazuh remoted statistical information
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatsRemotedRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatsRemotedRequest
 
 Deprecated
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemoted(ctx context.Context) ApiApiControllersManagerControllerGetStatsRemotedRequest {
 	return ApiApiControllersManagerControllerGetStatsRemotedRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
+//
 // Deprecated
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecute(r ApiApiControllersManagerControllerGetStatsRemotedRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStatsRemoted")
@@ -2482,8 +2496,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2493,8 +2507,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2504,8 +2518,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2515,8 +2529,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2526,8 +2540,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2545,9 +2559,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsRemotedExecut
 }
 
 type ApiApiControllersManagerControllerGetStatsWeeklyRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2572,24 +2586,25 @@ ApiControllersManagerControllerGetStatsWeekly Get stats week
 
 Return Wazuh statistical information per week. Each number in the averages field represents the average of alerts per hour for that specific day
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatsWeeklyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatsWeeklyRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeekly(ctx context.Context) ApiApiControllersManagerControllerGetStatsWeeklyRequest {
 	return ApiApiControllersManagerControllerGetStatsWeeklyRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatsNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatsNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute(r ApiApiControllersManagerControllerGetStatsWeeklyRequest) (*ApiControllersClusterControllerGetStatsNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatsNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatsNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStatsWeekly")
@@ -2661,8 +2676,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2672,8 +2687,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2683,8 +2698,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2694,8 +2709,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2705,8 +2720,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2724,9 +2739,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatsWeeklyExecute
 }
 
 type ApiApiControllersManagerControllerGetStatusRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2751,24 +2766,25 @@ ApiControllersManagerControllerGetStatus Get status
 
 Return the status of all Wazuh daemons
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerGetStatusRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerGetStatusRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatus(ctx context.Context) ApiApiControllersManagerControllerGetStatusRequest {
 	return ApiApiControllersManagerControllerGetStatusRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerGetStatusNode200Response
+//
+//	@return ApiControllersClusterControllerGetStatusNode200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r ApiApiControllersManagerControllerGetStatusRequest) (*ApiControllersClusterControllerGetStatusNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerGetStatusNode200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerGetStatusNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerGetStatus")
@@ -2840,8 +2856,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2851,8 +2867,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2862,8 +2878,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2873,8 +2889,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2884,8 +2900,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2903,9 +2919,9 @@ func (a *ManagerAPIService) ApiControllersManagerControllerGetStatusExecute(r Ap
 }
 
 type ApiApiControllersManagerControllerPutRestartRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2930,24 +2946,25 @@ ApiControllersManagerControllerPutRestart Restart manager
 
 Restart the wazuh manager
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerPutRestartRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerPutRestartRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerPutRestart(ctx context.Context) ApiApiControllersManagerControllerPutRestartRequest {
 	return ApiApiControllersManagerControllerPutRestartRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r ApiApiControllersManagerControllerPutRestartRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerPutRestart")
@@ -3019,8 +3036,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3030,8 +3047,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3041,8 +3058,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3052,8 +3069,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3063,8 +3080,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3082,10 +3099,10 @@ func (a *ManagerAPIService) ApiControllersManagerControllerPutRestartExecute(r A
 }
 
 type ApiApiControllersManagerControllerUpdateConfigurationRequest struct {
-	ctx context.Context
-	ApiService *ManagerAPIService
-	body *os.File
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ManagerAPIService
+	body            *os.File
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3116,24 +3133,25 @@ ApiControllersManagerControllerUpdateConfiguration Update Wazuh configuration
 
 Replace Wazuh configuration with the data contained in the API request
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersManagerControllerUpdateConfigurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersManagerControllerUpdateConfigurationRequest
 */
 func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfiguration(ctx context.Context) ApiApiControllersManagerControllerUpdateConfigurationRequest {
 	return ApiApiControllersManagerControllerUpdateConfigurationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerUpdateConfiguration200Response
+//
+//	@return ApiControllersClusterControllerUpdateConfiguration200Response
 func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationExecute(r ApiApiControllersManagerControllerUpdateConfigurationRequest) (*ApiControllersClusterControllerUpdateConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerUpdateConfiguration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerUpdateConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ManagerAPIService.ApiControllersManagerControllerUpdateConfiguration")
@@ -3210,8 +3228,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3221,8 +3239,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3232,8 +3250,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3243,8 +3261,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -3254,8 +3272,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -3265,8 +3283,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 415 {
@@ -3276,8 +3294,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3287,8 +3305,8 @@ func (a *ManagerAPIService) ApiControllersManagerControllerUpdateConfigurationEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

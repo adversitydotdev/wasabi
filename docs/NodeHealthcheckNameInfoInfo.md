@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **string** | Node type | [optional] 
-**Version** | Pointer to **string** | Wazuh version installed in the node | [optional] 
-**Ip** | Pointer to **string** | IP the node is using to communicate with other nodes in the cluster | [optional] 
-**TotalActiveAgents** | Pointer to **int32** | Number of agents currently reporting to that node | [optional] 
+**Type** | Pointer to **string** | Node type | [optional]
+**Version** | Pointer to **string** | Wazuh version installed in the node | [optional]
+**Ip** | Pointer to **string** | IP the node is using to communicate with other nodes in the cluster | [optional]
+**TotalActiveAgents** | Pointer to **int32** | Number of agents currently reporting to that node | [optional]
 
 ## Methods
 

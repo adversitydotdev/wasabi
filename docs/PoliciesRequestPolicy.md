@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Actions** | **[]string** | Actions to perform | 
-**Resources** | **[]string** | Resources to apply the actions on | 
-**Effect** | **string** | Effect of the policy | 
+**Actions** | **[]string** | Actions to perform |
+**Resources** | **[]string** | Resources to apply the actions on |
+**Effect** | **string** | Effect of the policy |
 
 ## Methods
 

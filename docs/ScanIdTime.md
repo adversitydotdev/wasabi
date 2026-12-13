@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int64** | Scan ID | [optional] 
-**Time** | Pointer to **time.Time** | Date when the scan was performed | [optional] 
+**Id** | Pointer to **int64** | Scan ID | [optional]
+**Time** | Pointer to **time.Time** | Date when the scan was performed | [optional]
 
 ## Methods
 

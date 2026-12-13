@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SyscollectorHotfixes** | Pointer to **int32** |  | [optional] 
-**SyscollectorHwinfo** | Pointer to **int32** |  | [optional] 
-**SyscollectorNetworkAddress** | Pointer to **int32** |  | [optional] 
-**SyscollectorNetworkIface** | Pointer to **int32** |  | [optional] 
-**SyscollectorNetworkProtocol** | Pointer to **int32** |  | [optional] 
-**SyscollectorOsinfo** | Pointer to **int32** |  | [optional] 
-**SyscollectorPackages** | Pointer to **int32** |  | [optional] 
-**SyscollectorPorts** | Pointer to **int32** |  | [optional] 
-**SyscollectorProcesses** | Pointer to **int32** |  | [optional] 
-**Deprecated** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated.md) |  | [optional] 
+**SyscollectorHotfixes** | Pointer to **int32** |  | [optional]
+**SyscollectorHwinfo** | Pointer to **int32** |  | [optional]
+**SyscollectorNetworkAddress** | Pointer to **int32** |  | [optional]
+**SyscollectorNetworkIface** | Pointer to **int32** |  | [optional]
+**SyscollectorNetworkProtocol** | Pointer to **int32** |  | [optional]
+**SyscollectorOsinfo** | Pointer to **int32** |  | [optional]
+**SyscollectorPackages** | Pointer to **int32** |  | [optional]
+**SyscollectorPorts** | Pointer to **int32** |  | [optional]
+**SyscollectorProcesses** | Pointer to **int32** |  | [optional]
+**Deprecated** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated.md) |  | [optional]
 
 ## Methods
 

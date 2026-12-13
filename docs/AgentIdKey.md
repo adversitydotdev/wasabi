@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **string** | Agent ID | 
-**Key** | **string** |  | 
+**Id** | **string** | Agent ID |
+**Key** | **string** |  |
 
 ## Methods
 

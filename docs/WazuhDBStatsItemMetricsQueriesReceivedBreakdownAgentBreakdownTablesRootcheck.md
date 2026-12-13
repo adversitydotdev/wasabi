@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rootcheck** | Pointer to **int32** |  | [optional] 
+**Rootcheck** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

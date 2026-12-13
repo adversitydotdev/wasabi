@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | Pointer to **string** | Brief description of what the policy is checking | [optional] 
-**EndScan** | Pointer to **time.Time** | When the last scan finished | [optional] 
-**Fail** | Pointer to **int32** | Number of failed checks. If this number is higher than 0 the host has a vulnerability | [optional] 
-**Name** | Pointer to **string** | Policy name | [optional] 
-**Pass** | Pointer to **int32** | Number of passed checks | [optional] 
-**PolicyId** | Pointer to **string** | Policy ID | [optional] 
-**References** | Pointer to **string** | A link to a documentation page about the policy | [optional] 
-**Score** | Pointer to **int32** | Percentage of passed checks | [optional] 
-**StartScan** | Pointer to **time.Time** | When the last scan started | [optional] 
+**Description** | Pointer to **string** | Brief description of what the policy is checking | [optional]
+**EndScan** | Pointer to **time.Time** | When the last scan finished | [optional]
+**Fail** | Pointer to **int32** | Number of failed checks. If this number is higher than 0 the host has a vulnerability | [optional]
+**Name** | Pointer to **string** | Policy name | [optional]
+**Pass** | Pointer to **int32** | Number of passed checks | [optional]
+**PolicyId** | Pointer to **string** | Policy ID | [optional]
+**References** | Pointer to **string** | A link to a documentation page about the policy | [optional]
+**Score** | Pointer to **int32** | Percentage of passed checks | [optional]
+**StartScan** | Pointer to **time.Time** | When the last scan started | [optional]
 
 ## Methods
 

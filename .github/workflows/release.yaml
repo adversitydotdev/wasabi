@@ -61,7 +61,7 @@ jobs:
             echo "go get github.com/EpykLab/wasabi/v$major@v$V"
             echo '```'
             echo
-            echo "**Compatibility:** supported for Wazuh $V; expected to work with newer Wazuh $major.x servers; not supported for older servers or other majors. See the README contract."
+            echo "**Compatibility:** supported for Wazuh $V; usually works with newer Wazuh $major.x servers (Wazuh sometimes changes APIs within a major; see apidiff below); not supported for older servers or other majors. See the README contract."
             echo
           } > .build/notes.md
           if [ -n "$PREV" ]; then

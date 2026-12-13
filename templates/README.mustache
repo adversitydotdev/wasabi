@@ -10,7 +10,7 @@ generated from the OpenAPI spec published with Wazuh `vX.Y.Z`
 | Your Wazuh server | Use wasabi | Status |
 | --- | --- | --- |
 | exactly `X.Y.Z` | `vX.Y.Z` | Supported: generated from that spec and integration-tested against that Wazuh release |
-| newer, same major | the highest wasabi `<=` your server | Expected to work: Wazuh's API is additive within a major |
+| newer, same major | the highest wasabi `<=` your server | Usually works, but not guaranteed. Wazuh sometimes removes or changes fields and responses within a major (e.g. 4.12 to 4.14). Check the apidiff section of the release notes |
 | older than the wasabi version | (pick an older wasabi) | Not supported: endpoints and fields added later may not exist on your server |
 | different major | the matching `/vN` module | Not supported across majors |
 

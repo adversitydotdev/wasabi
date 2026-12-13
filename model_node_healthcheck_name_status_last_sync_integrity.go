@@ -19,10 +19,13 @@ var _ MappedNullable = &NodeHealthcheckNameStatusLastSyncIntegrity{}
 
 // NodeHealthcheckNameStatusLastSyncIntegrity struct for NodeHealthcheckNameStatusLastSyncIntegrity
 type NodeHealthcheckNameStatusLastSyncIntegrity struct {
-	DateStartMaster *string                                               `json:"date_start_master,omitempty"`
-	DateEndMaster   *string                                               `json:"date_end_master,omitempty"`
-	TotalFiles      *NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles `json:"total_files,omitempty"`
+	DateStartMaster      *string                                               `json:"date_start_master,omitempty"`
+	DateEndMaster        *string                                               `json:"date_end_master,omitempty"`
+	TotalFiles           *NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles `json:"total_files,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckNameStatusLastSyncIntegrity NodeHealthcheckNameStatusLastSyncIntegrity
 
 // NewNodeHealthcheckNameStatusLastSyncIntegrity instantiates a new NodeHealthcheckNameStatusLastSyncIntegrity object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o NodeHealthcheckNameStatusLastSyncIntegrity) ToMap() (map[string]interfac
 	if !IsNil(o.TotalFiles) {
 		toSerialize["total_files"] = o.TotalFiles
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameStatusLastSyncIntegrity) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameStatusLastSyncIntegrity := _NodeHealthcheckNameStatusLastSyncIntegrity{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameStatusLastSyncIntegrity)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameStatusLastSyncIntegrity(varNodeHealthcheckNameStatusLastSyncIntegrity)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date_start_master")
+		delete(additionalProperties, "date_end_master")
+		delete(additionalProperties, "total_files")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameStatusLastSyncIntegrity struct {

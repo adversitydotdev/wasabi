@@ -30,8 +30,11 @@ type WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown struct {
 	// SCA messages sent to agent
 	Sca *int32 `json:"sca,omitempty"`
 	// Shared configuration messages (merged.mg) sent to agent
-	Shared *int32 `json:"shared,omitempty"`
+	Shared               *int32 `json:"shared,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown
 
 // NewWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown instantiates a new WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -270,7 +273,38 @@ func (o WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown) ToMa
 	if !IsNil(o.Shared) {
 		toSerialize["shared"] = o.Shared
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown := _WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown(varWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ack")
+		delete(additionalProperties, "ar")
+		delete(additionalProperties, "discarded")
+		delete(additionalProperties, "request")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "shared")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown struct {

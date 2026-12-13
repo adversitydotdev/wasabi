@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSyscheckControllerGetLastScanAgent200Respo
 // ApiControllersSyscheckControllerGetLastScanAgent200Response struct for ApiControllersSyscheckControllerGetLastScanAgent200Response
 type ApiControllersSyscheckControllerGetLastScanAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseLastScan `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseLastScan `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSyscheckControllerGetLastScanAgent200Response ApiControllersSyscheckControllerGetLastScanAgent200Response
 
 // NewApiControllersSyscheckControllerGetLastScanAgent200Response instantiates a new ApiControllersSyscheckControllerGetLastScanAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSyscheckControllerGetLastScanAgent200Response) ToMap() (ma
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSyscheckControllerGetLastScanAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSyscheckControllerGetLastScanAgent200Response := _ApiControllersSyscheckControllerGetLastScanAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSyscheckControllerGetLastScanAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSyscheckControllerGetLastScanAgent200Response(varApiControllersSyscheckControllerGetLastScanAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSyscheckControllerGetLastScanAgent200Response struct {

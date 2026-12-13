@@ -19,9 +19,12 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBre
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb Number of queries per operation
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb struct {
-	Backup *int32 `json:"backup,omitempty"`
-	Sql    *int32 `json:"sql,omitempty"`
+	Backup               *int32 `json:"backup,omitempty"`
+	Sql                  *int32 `json:"sql,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb) ToMap(
 	if !IsNil(o.Sql) {
 		toSerialize["sql"] = o.Sql
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "backup")
+		delete(additionalProperties, "sql")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb struct {

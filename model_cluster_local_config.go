@@ -19,8 +19,11 @@ var _ MappedNullable = &ClusterLocalConfig{}
 
 // ClusterLocalConfig struct for ClusterLocalConfig
 type ClusterLocalConfig struct {
-	Data *ClusterLocalConfigData `json:"data,omitempty"`
+	Data                 *ClusterLocalConfigData `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterLocalConfig ClusterLocalConfig
 
 // NewClusterLocalConfig instantiates a new ClusterLocalConfig object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ClusterLocalConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterLocalConfig) UnmarshalJSON(data []byte) (err error) {
+	varClusterLocalConfig := _ClusterLocalConfig{}
+
+	err = json.Unmarshal(data, &varClusterLocalConfig)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterLocalConfig(varClusterLocalConfig)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterLocalConfig struct {

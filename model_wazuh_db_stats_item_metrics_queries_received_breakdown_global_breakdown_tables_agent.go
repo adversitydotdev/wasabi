@@ -38,7 +38,10 @@ type WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent s
 	UpdateAgentName             *int32 `json:"update-agent-name,omitempty"`
 	UpdateConnectionStatus      *int32 `json:"update-connection-status,omitempty"`
 	UpdateKeepalive             *int32 `json:"update-keepalive,omitempty"`
+	AdditionalProperties        map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent object
 // This constructor will assign default values to properties that have it defined,
@@ -732,7 +735,51 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgen
 	if !IsNil(o.UpdateKeepalive) {
 		toSerialize["update-keepalive"] = o.UpdateKeepalive
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "delete-agent")
+		delete(additionalProperties, "disconnect-agents")
+		delete(additionalProperties, "find-agent")
+		delete(additionalProperties, "get-agent-info")
+		delete(additionalProperties, "get-agents-by-connection-status")
+		delete(additionalProperties, "get-all-agents")
+		delete(additionalProperties, "get-groups-integrity")
+		delete(additionalProperties, "insert-agent")
+		delete(additionalProperties, "reset-agents-connection")
+		delete(additionalProperties, "select-agent-group")
+		delete(additionalProperties, "select-agent-name")
+		delete(additionalProperties, "set-agent-groups")
+		delete(additionalProperties, "sync-agent-groups-get")
+		delete(additionalProperties, "sync-agent-info-get")
+		delete(additionalProperties, "sync-agent-info-set")
+		delete(additionalProperties, "update-agent-data")
+		delete(additionalProperties, "update-agent-name")
+		delete(additionalProperties, "update-connection-status")
+		delete(additionalProperties, "update-keepalive")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent struct {

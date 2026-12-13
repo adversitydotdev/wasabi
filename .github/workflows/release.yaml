@@ -1,56 +1,81 @@
-name: Create GitHub Release
+name: release
 
-# This workflow runs when a new Git tag is pushed to the repository.
-# It means that every time you run your semver_increment.sh script and then
-# push the new tag (e.g., `git push --tags`), this workflow will activate.
+# Tags and publishes wasabi v$(cat VERSION) once ci (incl. integration tests)
+# has passed on master and that tag doesn't exist yet. Version == the Wazuh
+# version the client was generated from; tags are immutable.
+
 on:
-  push:
-    tags:
-      - 'v*.*.*' # Matches tags like v1.0.0, v1.2.3, etc.
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: write
+
+env:
+  APIDIFF_VERSION: v0.0.0-20261211212107-2c960c75c82f
 
 jobs:
   release:
-    runs-on: ubuntu-latest # The type of runner that the job will execute on
-
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Checkout code
-        # Checks out your repository code so the workflow can access it.
-        uses: actions/checkout@v4
-
-      - name: Get tag name
-        # Extracts the tag name from the ref (e.g., 'v1.0.0' from 'refs/tags/v1.0.0').
-        id: get_tag
-        run: echo "TAG=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
 
-      - name: Build, vet and test
-        # Don't publish a release of a client that doesn't compile or vet cleanly.
+      - name: decide
+        id: decide
         run: |
-          go build ./...
-          go vet ./...
-          go test ./...
+          v=$(cat VERSION)
+          if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+            echo "v$v already released; nothing to do."; exit 0
+          fi
+          prev=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          if [ -n "$prev" ] && [ "$(printf '%s\n%s\n' "${prev#v}" "$v" | sort -V | tail -1)" != "$v" ]; then
+            echo "::error::VERSION $v is lower than existing tag $prev"; exit 1
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
 
-      - name: Create GitHub Release
-        # This action creates a new release on GitHub.
-        # It requires the 'GITHUB_TOKEN' for authentication.
-        uses: softprops/action-gh-release@v1
-        with:
-          # The name of the tag used to create the release.
-          # This is automatically picked up from GITHUB_REF, or you can specify it.
-          tag_name: ${{ steps.get_tag.outputs.TAG }}
-          # The title of the release.
-          name: Release ${{ steps.get_tag.outputs.TAG }}
-          # Auto-generate notes from commits/PRs since the previous tag.
-          generate_release_notes: true
-          # Set to true to create a draft release. Set to false for a published release.
-          draft: false
-          # Set to true to mark the release as a pre-release.
-          prerelease: false
+      - name: release notes
+        if: steps.decide.outputs.version
         env:
-          # GITHUB_TOKEN is a special token provided by GitHub Actions
-          # that grants permissions to interact with the GitHub API.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.decide.outputs.version }}
+          PREV: ${{ steps.decide.outputs.prev }}
+        run: |
+          mkdir -p .build
+          major=${V%%.*}
+          {
+            echo "Generated from the [Wazuh v$V](https://github.com/wazuh/wazuh/releases/tag/v$V) OpenAPI spec and integration-tested against \`wazuh/wazuh-manager:$V\`."
+            echo
+            echo '```sh'
+            echo "go get github.com/EpykLab/wasabi/v$major@v$V"
+            echo '```'
+            echo
+            echo "**Compatibility:** supported for Wazuh $V; expected to work with newer Wazuh $major.x servers; not supported for older servers or other majors. See the README contract."
+            echo
+          } > .build/notes.md
+          if [ -n "$PREV" ]; then
+            go install golang.org/x/exp/cmd/apidiff@${APIDIFF_VERSION}
+            set +e; scripts/apidiff.sh "$PREV" .build/apidiff.md >/dev/null; rc=$?; set -e
+            [ $rc -eq 0 ] || [ $rc -eq 3 ] || exit $rc
+            sed "s/working tree/v$V/" .build/apidiff.md >> .build/notes.md
+          fi
+
+      - name: tag and publish
+        if: steps.decide.outputs.version
+        env:
+          V: ${{ steps.decide.outputs.version }}
+        run: |
+          gh release create "v$V" --target "$SHA" \
+            --title "wasabi v$V (Wazuh v$V)" \
+            --notes-file .build/notes.md --generate-notes

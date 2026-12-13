@@ -32,8 +32,11 @@ type SyscollectorOS struct {
 	// Release version
 	Version *string `json:"version,omitempty"`
 	// Agent ID
-	AgentId *string `json:"agent_id,omitempty"`
+	AgentId              *string `json:"agent_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorOS SyscollectorOS
 
 // NewSyscollectorOS instantiates a new SyscollectorOS object
 // This constructor will assign default values to properties that have it defined,
@@ -342,7 +345,40 @@ func (o SyscollectorOS) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agent_id"] = o.AgentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorOS) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorOS := _SyscollectorOS{}
+
+	err = json.Unmarshal(data, &varSyscollectorOS)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorOS(varSyscollectorOS)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "architecture")
+		delete(additionalProperties, "hostname")
+		delete(additionalProperties, "os")
+		delete(additionalProperties, "release")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "sysname")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "agent_id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorOS struct {

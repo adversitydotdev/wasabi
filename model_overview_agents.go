@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -29,8 +28,9 @@ type OverviewAgents struct {
 	AgentOs     []OverviewAgentsAgentOsInner `json:"agent_os"`
 	AgentStatus AgentsSummaryStatus          `json:"agent_status"`
 	// Recount of the number of Wazuh agents group by version
-	AgentVersion        []OverviewAgentsAgentVersionInner `json:"agent_version"`
-	LastRegisteredAgent []Agent                           `json:"last_registered_agent"`
+	AgentVersion         []OverviewAgentsAgentVersionInner `json:"agent_version"`
+	LastRegisteredAgent  []Agent                           `json:"last_registered_agent"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _OverviewAgents OverviewAgents
@@ -218,6 +218,11 @@ func (o OverviewAgents) ToMap() (map[string]interface{}, error) {
 	toSerialize["agent_status"] = o.AgentStatus
 	toSerialize["agent_version"] = o.AgentVersion
 	toSerialize["last_registered_agent"] = o.LastRegisteredAgent
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -250,15 +255,25 @@ func (o *OverviewAgents) UnmarshalJSON(data []byte) (err error) {
 
 	varOverviewAgents := _OverviewAgents{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varOverviewAgents)
+	err = json.Unmarshal(data, &varOverviewAgents)
 
 	if err != nil {
 		return err
 	}
 
 	*o = OverviewAgents(varOverviewAgents)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "nodes")
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "agent_os")
+		delete(additionalProperties, "agent_status")
+		delete(additionalProperties, "agent_version")
+		delete(additionalProperties, "last_registered_agent")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

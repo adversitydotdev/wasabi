@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerDeleteGroups200Response{}
 // ApiControllersAgentControllerDeleteGroups200Response struct for ApiControllersAgentControllerDeleteGroups200Response
 type ApiControllersAgentControllerDeleteGroups200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string            `json:"message,omitempty"`
-	Data    *AgentGroupDeleted `json:"data,omitempty"`
+	Message              *string            `json:"message,omitempty"`
+	Data                 *AgentGroupDeleted `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerDeleteGroups200Response ApiControllersAgentControllerDeleteGroups200Response
 
 // NewApiControllersAgentControllerDeleteGroups200Response instantiates a new ApiControllersAgentControllerDeleteGroups200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerDeleteGroups200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerDeleteGroups200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerDeleteGroups200Response := _ApiControllersAgentControllerDeleteGroups200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerDeleteGroups200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerDeleteGroups200Response(varApiControllersAgentControllerDeleteGroups200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerDeleteGroups200Response struct {

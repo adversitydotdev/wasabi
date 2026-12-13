@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -28,7 +27,8 @@ type AllItemsResponseAgentsDistinct struct {
 	// Number of items that have failed applying the requested operation
 	TotalFailedItems int32 `json:"total_failed_items"`
 	// Items that successfully applied the API call action
-	AffectedItems []AgentDistinct `json:"affected_items"`
+	AffectedItems        []AgentDistinct `json:"affected_items"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AllItemsResponseAgentsDistinct AllItemsResponseAgentsDistinct
@@ -164,6 +164,11 @@ func (o AllItemsResponseAgentsDistinct) ToMap() (map[string]interface{}, error) 
 	toSerialize["failed_items"] = o.FailedItems
 	toSerialize["total_failed_items"] = o.TotalFailedItems
 	toSerialize["affected_items"] = o.AffectedItems
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -194,15 +199,23 @@ func (o *AllItemsResponseAgentsDistinct) UnmarshalJSON(data []byte) (err error) 
 
 	varAllItemsResponseAgentsDistinct := _AllItemsResponseAgentsDistinct{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAllItemsResponseAgentsDistinct)
+	err = json.Unmarshal(data, &varAllItemsResponseAgentsDistinct)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AllItemsResponseAgentsDistinct(varAllItemsResponseAgentsDistinct)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "total_affected_items")
+		delete(additionalProperties, "failed_items")
+		delete(additionalProperties, "total_failed_items")
+		delete(additionalProperties, "affected_items")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

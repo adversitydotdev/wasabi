@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -22,7 +21,8 @@ var _ MappedNullable = &CreateGroupBody{}
 // CreateGroupBody struct for CreateGroupBody
 type CreateGroupBody struct {
 	// Group name. It can contain any of the characters between a-z, A-Z, 0-9, '_', '-' and '.'. Names '.' and '..' are restricted.
-	GroupId string `json:"group_id"`
+	GroupId              string `json:"group_id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateGroupBody CreateGroupBody
@@ -80,6 +80,11 @@ func (o CreateGroupBody) MarshalJSON() ([]byte, error) {
 func (o CreateGroupBody) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["group_id"] = o.GroupId
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -107,15 +112,20 @@ func (o *CreateGroupBody) UnmarshalJSON(data []byte) (err error) {
 
 	varCreateGroupBody := _CreateGroupBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varCreateGroupBody)
+	err = json.Unmarshal(data, &varCreateGroupBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = CreateGroupBody(varCreateGroupBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "group_id")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

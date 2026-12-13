@@ -28,7 +28,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/EpykLab/wasabi"
+	openapiclient "github.com/EpykLab/wasabi/v4"
 )
 
 func main() {
@@ -102,7 +102,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/EpykLab/wasabi"
+	openapiclient "github.com/EpykLab/wasabi/v4"
 )
 
 func main() {
@@ -176,7 +176,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/EpykLab/wasabi"
+	openapiclient "github.com/EpykLab/wasabi/v4"
 )
 
 func main() {
@@ -284,7 +284,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/EpykLab/wasabi"
+	openapiclient "github.com/EpykLab/wasabi/v4"
 )
 
 func main() {

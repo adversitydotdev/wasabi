@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersCdbListControllerGetFile200Response{}
 // ApiControllersCdbListControllerGetFile200Response struct for ApiControllersCdbListControllerGetFile200Response
 type ApiControllersCdbListControllerGetFile200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                     `json:"message,omitempty"`
-	Data    *AllItemsResponseListsFiles `json:"data,omitempty"`
+	Message              *string                     `json:"message,omitempty"`
+	Data                 *AllItemsResponseListsFiles `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersCdbListControllerGetFile200Response ApiControllersCdbListControllerGetFile200Response
 
 // NewApiControllersCdbListControllerGetFile200Response instantiates a new ApiControllersCdbListControllerGetFile200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersCdbListControllerGetFile200Response) ToMap() (map[string]i
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersCdbListControllerGetFile200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersCdbListControllerGetFile200Response := _ApiControllersCdbListControllerGetFile200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersCdbListControllerGetFile200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersCdbListControllerGetFile200Response(varApiControllersCdbListControllerGetFile200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersCdbListControllerGetFile200Response struct {

@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetSyncAgent200Response{}
 // ApiControllersAgentControllerGetSyncAgent200Response struct for ApiControllersAgentControllerGetSyncAgent200Response
 type ApiControllersAgentControllerGetSyncAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                       `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentsSynced `json:"data,omitempty"`
+	Message              *string                       `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentsSynced `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetSyncAgent200Response ApiControllersAgentControllerGetSyncAgent200Response
 
 // NewApiControllersAgentControllerGetSyncAgent200Response instantiates a new ApiControllersAgentControllerGetSyncAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetSyncAgent200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetSyncAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetSyncAgent200Response := _ApiControllersAgentControllerGetSyncAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetSyncAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetSyncAgent200Response(varApiControllersAgentControllerGetSyncAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetSyncAgent200Response struct {

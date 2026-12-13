@@ -28,8 +28,11 @@ type WazuhAnalysisdStatsItemMetricsEps struct {
 	// Events discarded due to causes unrelated to EPS limit
 	EventsDroppedNotEps *int32 `json:"events_dropped_not_eps,omitempty"`
 	// Time in seconds the EPS limit was exceeded
-	SecondsOverLimit *int32 `json:"seconds_over_limit,omitempty"`
+	SecondsOverLimit     *int32 `json:"seconds_over_limit,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEps WazuhAnalysisdStatsItemMetricsEps
 
 // NewWazuhAnalysisdStatsItemMetricsEps instantiates a new WazuhAnalysisdStatsItemMetricsEps object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o WazuhAnalysisdStatsItemMetricsEps) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.SecondsOverLimit) {
 		toSerialize["seconds_over_limit"] = o.SecondsOverLimit
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEps) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEps := _WazuhAnalysisdStatsItemMetricsEps{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEps)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEps(varWazuhAnalysisdStatsItemMetricsEps)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "available_credits")
+		delete(additionalProperties, "available_credits_prev")
+		delete(additionalProperties, "events_dropped")
+		delete(additionalProperties, "events_dropped_not_eps")
+		delete(additionalProperties, "seconds_over_limit")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEps struct {

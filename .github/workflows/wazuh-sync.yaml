@@ -1,0 +1,111 @@
+name: wazuh-sync
+
+# Nightly: if Wazuh published a newer stable release (same major as ./VERSION),
+# regenerate wasabi for it and open a PR. Nothing is released until a
+# maintainer merges that PR after CI (incl. integration tests) passes.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Wazuh version to generate (e.g. 4.14.11). Default: next release after ./VERSION'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: wazuh-sync
+
+env:
+  APIDIFF_VERSION: v0.0.0-20261211212107-2c960c75c82f
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: pick version
+        id: pick
+        run: |
+          if [ -n "$(gh pr list --label wazuh-sync --state open --json number --jq '.[].number')" ]; then
+            echo "A wazuh-sync PR is already open; merge or close it first."; exit 0
+          fi
+          v="${{ inputs.version }}"
+          v="${v#v}"
+          [ -n "$v" ] || v=$(scripts/next-wazuh-version.sh)
+          if [ -z "$v" ]; then echo "Up to date with Wazuh $(cat VERSION)."; exit 0; fi
+          if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then
+            echo "::error::Tag v$v already exists"; exit 1
+          fi
+          if ! docker manifest inspect "wazuh/wazuh-manager:$v" >/dev/null 2>&1; then
+            echo "wazuh/wazuh-manager:$v not published yet (needed for integration tests); retry tomorrow."; exit 0
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: generate
+        if: steps.pick.outputs.version
+        run: scripts/generate.sh "${{ steps.pick.outputs.version }}"
+
+      - name: quick check
+        if: steps.pick.outputs.version
+        run: go build ./... && go vet ./... && go test ./...
+
+      - name: apidiff vs master
+        id: diff
+        if: steps.pick.outputs.version
+        run: |
+          go install golang.org/x/exp/cmd/apidiff@${APIDIFF_VERSION}
+          set +e
+          scripts/apidiff.sh HEAD .build/apidiff.md
+          rc=$?
+          set -e
+          case $rc in 0) echo "breaking=false" >> "$GITHUB_OUTPUT" ;; 3) echo "breaking=true" >> "$GITHUB_OUTPUT" ;; *) exit $rc ;; esac
+
+      - name: open PR
+        if: steps.pick.outputs.version
+        env:
+          V: ${{ steps.pick.outputs.version }}
+          BREAKING: ${{ steps.diff.outputs.breaking }}
+        run: |
+          branch="wazuh/v$V"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A
+          git commit -q -m "feat: generate from Wazuh v$V spec"
+          git push -f origin "$branch"
+
+          gh label create wazuh-sync --color 0E8A16 --description "Automated Wazuh spec regeneration" --force
+          gh label create breaking --color B60205 --description "Incompatible Go API change" --force
+          labels="wazuh-sync"
+          [ "$BREAKING" = true ] && labels="$labels,breaking"
+
+          {
+            echo "Regenerates wasabi from the [Wazuh v$V](https://github.com/wazuh/wazuh/releases/tag/v$V) OpenAPI spec."
+            echo
+            echo "Merging releases **wasabi v$V** (generated from and integration-tested against Wazuh $V). See the README compatibility contract."
+            echo
+            echo "Merge only after **ci** passes, including the integration tests against \`wazuh/wazuh-manager:$V\`."
+            echo
+            cat .build/apidiff.md
+          } > .build/pr.md
+          gh pr create --base master --head "$branch" \
+            --title "feat: wasabi v$V (Wazuh v$V)" --body-file .build/pr.md --label "$labels"
+
+          # GITHUB_TOKEN-created PRs don't trigger pull_request workflows.
+          gh workflow run ci.yaml --ref "$branch"

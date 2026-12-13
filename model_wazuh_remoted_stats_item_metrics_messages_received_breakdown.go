@@ -31,8 +31,11 @@ type WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown struct {
 	// Ping messages received
 	Ping *int32 `json:"ping,omitempty"`
 	// Not recognized messages
-	Unknown *int32 `json:"unknown,omitempty"`
+	Unknown              *int32 `json:"unknown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown
 
 // NewWazuhRemotedStatsItemMetricsMessagesReceivedBreakdown instantiates a new WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -306,7 +309,39 @@ func (o WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) ToMap() (map[stri
 	if !IsNil(o.Unknown) {
 		toSerialize["unknown"] = o.Unknown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdown := _WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown(varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "control")
+		delete(additionalProperties, "control_breakdown")
+		delete(additionalProperties, "dequeued_after")
+		delete(additionalProperties, "discarded")
+		delete(additionalProperties, "event")
+		delete(additionalProperties, "ping")
+		delete(additionalProperties, "unknown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetricsMessagesReceivedBreakdown struct {

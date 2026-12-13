@@ -19,9 +19,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetGroupConfig200ResponseDa
 
 // ApiControllersAgentControllerGetGroupConfig200ResponseData struct for ApiControllersAgentControllerGetGroupConfig200ResponseData
 type ApiControllersAgentControllerGetGroupConfig200ResponseData struct {
-	AffectedItems      []GroupConfiguration `json:"affected_items,omitempty"`
-	TotalAffectedItems *int32               `json:"total_affected_items,omitempty"`
+	AffectedItems        []GroupConfiguration `json:"affected_items,omitempty"`
+	TotalAffectedItems   *int32               `json:"total_affected_items,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetGroupConfig200ResponseData ApiControllersAgentControllerGetGroupConfig200ResponseData
 
 // NewApiControllersAgentControllerGetGroupConfig200ResponseData instantiates a new ApiControllersAgentControllerGetGroupConfig200ResponseData object
 // This constructor will assign default values to properties that have it defined,
@@ -120,7 +123,34 @@ func (o ApiControllersAgentControllerGetGroupConfig200ResponseData) ToMap() (map
 	if !IsNil(o.TotalAffectedItems) {
 		toSerialize["total_affected_items"] = o.TotalAffectedItems
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetGroupConfig200ResponseData) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetGroupConfig200ResponseData := _ApiControllersAgentControllerGetGroupConfig200ResponseData{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetGroupConfig200ResponseData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetGroupConfig200ResponseData(varApiControllersAgentControllerGetGroupConfig200ResponseData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "affected_items")
+		delete(additionalProperties, "total_affected_items")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetGroupConfig200ResponseData struct {

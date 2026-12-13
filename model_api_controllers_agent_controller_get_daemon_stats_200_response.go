@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetDaemonStats200Response{}
 // ApiControllersAgentControllerGetDaemonStats200Response struct for ApiControllersAgentControllerGetDaemonStats200Response
 type ApiControllersAgentControllerGetDaemonStats200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                                 `json:"message,omitempty"`
-	Data    *AllItemsResponseWazuhDaemonStatsAgents `json:"data,omitempty"`
+	Message              *string                                 `json:"message,omitempty"`
+	Data                 *AllItemsResponseWazuhDaemonStatsAgents `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetDaemonStats200Response ApiControllersAgentControllerGetDaemonStats200Response
 
 // NewApiControllersAgentControllerGetDaemonStats200Response instantiates a new ApiControllersAgentControllerGetDaemonStats200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetDaemonStats200Response) ToMap() (map[str
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetDaemonStats200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetDaemonStats200Response := _ApiControllersAgentControllerGetDaemonStats200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetDaemonStats200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetDaemonStats200Response(varApiControllersAgentControllerGetDaemonStats200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetDaemonStats200Response struct {

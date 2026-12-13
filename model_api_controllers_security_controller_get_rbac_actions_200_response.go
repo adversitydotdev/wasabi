@@ -20,8 +20,11 @@ var _ MappedNullable = &ApiControllersSecurityControllerGetRbacActions200Respons
 // ApiControllersSecurityControllerGetRbacActions200Response struct for ApiControllersSecurityControllerGetRbacActions200Response
 type ApiControllersSecurityControllerGetRbacActions200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string `json:"message,omitempty"`
+	Message              *string `json:"message,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerGetRbacActions200Response ApiControllersSecurityControllerGetRbacActions200Response
 
 // NewApiControllersSecurityControllerGetRbacActions200Response instantiates a new ApiControllersSecurityControllerGetRbacActions200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o ApiControllersSecurityControllerGetRbacActions200Response) ToMap() (map[
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerGetRbacActions200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerGetRbacActions200Response := _ApiControllersSecurityControllerGetRbacActions200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerGetRbacActions200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerGetRbacActions200Response(varApiControllersSecurityControllerGetRbacActions200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerGetRbacActions200Response struct {

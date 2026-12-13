@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -24,7 +23,8 @@ type AgentAddBody struct {
 	// Agent name
 	Name string `json:"name"`
 	// If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY
-	Ip *string `json:"ip,omitempty"`
+	Ip                   *string `json:"ip,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _AgentAddBody AgentAddBody
@@ -117,6 +117,11 @@ func (o AgentAddBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -144,15 +149,21 @@ func (o *AgentAddBody) UnmarshalJSON(data []byte) (err error) {
 
 	varAgentAddBody := _AgentAddBody{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAgentAddBody)
+	err = json.Unmarshal(data, &varAgentAddBody)
 
 	if err != nil {
 		return err
 	}
 
 	*o = AgentAddBody(varAgentAddBody)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "ip")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

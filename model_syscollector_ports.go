@@ -37,8 +37,11 @@ type SyscollectorPorts struct {
 	// PID owner of the opened port
 	Pid *int32 `json:"pid,omitempty"`
 	// Name of the PID
-	Process *string `json:"process,omitempty"`
+	Process              *string `json:"process,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorPorts SyscollectorPorts
 
 // NewSyscollectorPorts instantiates a new SyscollectorPorts object
 // This constructor will assign default values to properties that have it defined,
@@ -452,7 +455,43 @@ func (o SyscollectorPorts) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Process) {
 		toSerialize["process"] = o.Process
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorPorts) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorPorts := _SyscollectorPorts{}
+
+	err = json.Unmarshal(data, &varSyscollectorPorts)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorPorts(varSyscollectorPorts)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "inode")
+		delete(additionalProperties, "local")
+		delete(additionalProperties, "protocol")
+		delete(additionalProperties, "remote")
+		delete(additionalProperties, "rx_queue")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "state")
+		delete(additionalProperties, "tx_queue")
+		delete(additionalProperties, "agent_id")
+		delete(additionalProperties, "pid")
+		delete(additionalProperties, "process")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorPorts struct {

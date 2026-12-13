@@ -32,8 +32,11 @@ type WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown struc
 	// Events coming from remoted
 	Remote *int32 `json:"remote,omitempty"`
 	// Events coming from syslog remoted
-	Syslog *int32 `json:"syslog,omitempty"`
+	Syslog               *int32 `json:"syslog,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown
 
 // NewWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown instantiates a new WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -342,7 +345,40 @@ func (o WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown) T
 	if !IsNil(o.Syslog) {
 		toSerialize["syslog"] = o.Syslog
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown := _WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown(varWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent")
+		delete(additionalProperties, "agentless")
+		delete(additionalProperties, "dbsync")
+		delete(additionalProperties, "integrations_breakdown")
+		delete(additionalProperties, "modules_breakdown")
+		delete(additionalProperties, "monitor")
+		delete(additionalProperties, "remote")
+		delete(additionalProperties, "syslog")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown struct {

@@ -26,8 +26,11 @@ type ClusterNode struct {
 	// IP the node is using to communicate with other nodes in the cluster
 	Ip *string `json:"ip,omitempty"`
 	// Node ID
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterNode ClusterNode
 
 // NewClusterNode instantiates a new ClusterNode object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o ClusterNode) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterNode) UnmarshalJSON(data []byte) (err error) {
+	varClusterNode := _ClusterNode{}
+
+	err = json.Unmarshal(data, &varClusterNode)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterNode(varClusterNode)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterNode struct {

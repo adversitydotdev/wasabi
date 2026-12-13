@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesEventchannel struct {
 	// EventChannel messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the eventchannel queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesEventchannel WazuhAnalysisdStatsItemMetricsQueuesEventchannel
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesEventchannel instantiates a new WazuhAnalysisdStatsItemMetricsQueuesEventchannel object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesEventchannel) ToMap() (map[string]in
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesEventchannel) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesEventchannel := _WazuhAnalysisdStatsItemMetricsQueuesEventchannel{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesEventchannel)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesEventchannel(varWazuhAnalysisdStatsItemMetricsQueuesEventchannel)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesEventchannel struct {

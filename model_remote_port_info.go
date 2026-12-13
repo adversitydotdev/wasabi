@@ -22,8 +22,11 @@ type RemotePortInfo struct {
 	// Bind IP
 	Ip *string `json:"ip,omitempty"`
 	// Port used
-	Port *int32 `json:"port,omitempty"`
+	Port                 *int32 `json:"port,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RemotePortInfo RemotePortInfo
 
 // NewRemotePortInfo instantiates a new RemotePortInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o RemotePortInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RemotePortInfo) UnmarshalJSON(data []byte) (err error) {
+	varRemotePortInfo := _RemotePortInfo{}
+
+	err = json.Unmarshal(data, &varRemotePortInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RemotePortInfo(varRemotePortInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "port")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRemotePortInfo struct {

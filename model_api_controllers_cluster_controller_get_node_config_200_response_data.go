@@ -13,19 +13,18 @@ package api
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
 // ApiControllersClusterControllerGetNodeConfig200ResponseData - struct for ApiControllersClusterControllerGetNodeConfig200ResponseData
 type ApiControllersClusterControllerGetNodeConfig200ResponseData struct {
-	ArrayOfString     *[]string
+	ArrayOfAny        *[]interface{}
 	MapmapOfStringAny *map[string]interface{}
 }
 
-// []stringAsApiControllersClusterControllerGetNodeConfig200ResponseData is a convenience function that returns []string wrapped in ApiControllersClusterControllerGetNodeConfig200ResponseData
-func ArrayOfStringAsApiControllersClusterControllerGetNodeConfig200ResponseData(v *[]string) ApiControllersClusterControllerGetNodeConfig200ResponseData {
+// []interface{}AsApiControllersClusterControllerGetNodeConfig200ResponseData is a convenience function that returns []interface{} wrapped in ApiControllersClusterControllerGetNodeConfig200ResponseData
+func ArrayOfAnyAsApiControllersClusterControllerGetNodeConfig200ResponseData(v *[]interface{}) ApiControllersClusterControllerGetNodeConfig200ResponseData {
 	return ApiControllersClusterControllerGetNodeConfig200ResponseData{
-		ArrayOfString: v,
+		ArrayOfAny: v,
 	}
 }
 
@@ -40,35 +39,27 @@ func MapmapOfStringAnyAsApiControllersClusterControllerGetNodeConfig200ResponseD
 func (dst *ApiControllersClusterControllerGetNodeConfig200ResponseData) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into ArrayOfString
-	err = newStrictDecoder(data).Decode(&dst.ArrayOfString)
+	// try to unmarshal data into ArrayOfAny
+	err = json.Unmarshal(data, &dst.ArrayOfAny)
 	if err == nil {
-		jsonArrayOfString, _ := json.Marshal(dst.ArrayOfString)
-		if string(jsonArrayOfString) == "{}" { // empty struct
-			dst.ArrayOfString = nil
+		jsonArrayOfAny, _ := json.Marshal(dst.ArrayOfAny)
+		if string(jsonArrayOfAny) == "{}" { // empty struct
+			dst.ArrayOfAny = nil
 		} else {
-			if err = validator.Validate(dst.ArrayOfString); err != nil {
-				dst.ArrayOfString = nil
-			} else {
-				match++
-			}
+			match++
 		}
 	} else {
-		dst.ArrayOfString = nil
+		dst.ArrayOfAny = nil
 	}
 
 	// try to unmarshal data into MapmapOfStringAny
-	err = newStrictDecoder(data).Decode(&dst.MapmapOfStringAny)
+	err = json.Unmarshal(data, &dst.MapmapOfStringAny)
 	if err == nil {
 		jsonMapmapOfStringAny, _ := json.Marshal(dst.MapmapOfStringAny)
 		if string(jsonMapmapOfStringAny) == "{}" { // empty struct
 			dst.MapmapOfStringAny = nil
 		} else {
-			if err = validator.Validate(dst.MapmapOfStringAny); err != nil {
-				dst.MapmapOfStringAny = nil
-			} else {
-				match++
-			}
+			match++
 		}
 	} else {
 		dst.MapmapOfStringAny = nil
@@ -76,7 +67,7 @@ func (dst *ApiControllersClusterControllerGetNodeConfig200ResponseData) Unmarsha
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.ArrayOfString = nil
+		dst.ArrayOfAny = nil
 		dst.MapmapOfStringAny = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(ApiControllersClusterControllerGetNodeConfig200ResponseData)")
@@ -89,8 +80,8 @@ func (dst *ApiControllersClusterControllerGetNodeConfig200ResponseData) Unmarsha
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ApiControllersClusterControllerGetNodeConfig200ResponseData) MarshalJSON() ([]byte, error) {
-	if src.ArrayOfString != nil {
-		return json.Marshal(&src.ArrayOfString)
+	if src.ArrayOfAny != nil {
+		return json.Marshal(&src.ArrayOfAny)
 	}
 
 	if src.MapmapOfStringAny != nil {
@@ -105,8 +96,8 @@ func (obj *ApiControllersClusterControllerGetNodeConfig200ResponseData) GetActua
 	if obj == nil {
 		return nil
 	}
-	if obj.ArrayOfString != nil {
-		return obj.ArrayOfString
+	if obj.ArrayOfAny != nil {
+		return obj.ArrayOfAny
 	}
 
 	if obj.MapmapOfStringAny != nil {
@@ -119,8 +110,8 @@ func (obj *ApiControllersClusterControllerGetNodeConfig200ResponseData) GetActua
 
 // Get the actual instance value
 func (obj ApiControllersClusterControllerGetNodeConfig200ResponseData) GetActualInstanceValue() interface{} {
-	if obj.ArrayOfString != nil {
-		return *obj.ArrayOfString
+	if obj.ArrayOfAny != nil {
+		return *obj.ArrayOfAny
 	}
 
 	if obj.MapmapOfStringAny != nil {

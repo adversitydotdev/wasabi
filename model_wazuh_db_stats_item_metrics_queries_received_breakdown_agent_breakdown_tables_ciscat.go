@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat struct {
-	Ciscat *int32 `json:"ciscat,omitempty"`
+	Ciscat               *int32 `json:"ciscat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCisca
 	if !IsNil(o.Ciscat) {
 		toSerialize["ciscat"] = o.Ciscat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "ciscat")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat struct {

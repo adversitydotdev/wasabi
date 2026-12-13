@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerAddAgent200Response{}
 // ApiControllersAgentControllerAddAgent200Response struct for ApiControllersAgentControllerAddAgent200Response
 type ApiControllersAgentControllerAddAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string     `json:"message,omitempty"`
-	Data    *AgentIdKey `json:"data,omitempty"`
+	Message              *string     `json:"message,omitempty"`
+	Data                 *AgentIdKey `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerAddAgent200Response ApiControllersAgentControllerAddAgent200Response
 
 // NewApiControllersAgentControllerAddAgent200Response instantiates a new ApiControllersAgentControllerAddAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerAddAgent200Response) ToMap() (map[string]in
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerAddAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerAddAgent200Response := _ApiControllersAgentControllerAddAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerAddAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerAddAgent200Response(varApiControllersAgentControllerAddAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerAddAgent200Response struct {

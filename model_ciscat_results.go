@@ -35,8 +35,11 @@ type CiscatResults struct {
 	// Percentage of passed checks
 	Score *int32 `json:"score,omitempty"`
 	// Number of checks which status CIS-CAT was not able to determine
-	Unknown *int32 `json:"unknown,omitempty"`
+	Unknown              *int32 `json:"unknown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _CiscatResults CiscatResults
 
 // NewCiscatResults instantiates a new CiscatResults object
 // This constructor will assign default values to properties that have it defined,
@@ -380,7 +383,41 @@ func (o CiscatResults) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Unknown) {
 		toSerialize["unknown"] = o.Unknown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *CiscatResults) UnmarshalJSON(data []byte) (err error) {
+	varCiscatResults := _CiscatResults{}
+
+	err = json.Unmarshal(data, &varCiscatResults)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CiscatResults(varCiscatResults)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "benchmark")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "fail")
+		delete(additionalProperties, "notchecked")
+		delete(additionalProperties, "pass")
+		delete(additionalProperties, "profile")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "score")
+		delete(additionalProperties, "unknown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableCiscatResults struct {

@@ -22,8 +22,11 @@ type WazuhRemotedStatsItemMetricsBytes struct {
 	// Bytes received from agents
 	Received *int32 `json:"received,omitempty"`
 	// Bytes sent to agents
-	Sent *int32 `json:"sent,omitempty"`
+	Sent                 *int32 `json:"sent,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetricsBytes WazuhRemotedStatsItemMetricsBytes
 
 // NewWazuhRemotedStatsItemMetricsBytes instantiates a new WazuhRemotedStatsItemMetricsBytes object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhRemotedStatsItemMetricsBytes) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.Sent) {
 		toSerialize["sent"] = o.Sent
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetricsBytes) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetricsBytes := _WazuhRemotedStatsItemMetricsBytes{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetricsBytes)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetricsBytes(varWazuhRemotedStatsItemMetricsBytes)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "received")
+		delete(additionalProperties, "sent")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetricsBytes struct {

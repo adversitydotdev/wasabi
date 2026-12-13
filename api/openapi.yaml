@@ -34513,14 +34513,14 @@ components:
         affected_items:
         - allow_run_as: true
           roles:
-          - roles
-          - roles
+          - 5
+          - 5
           id: 1
           username: username
         - allow_run_as: true
           roles:
-          - roles
-          - roles
+          - 5
+          - 5
           id: 1
           username: username
     AllItemsResponseGroupFiles:
@@ -35206,7 +35206,6 @@ components:
           description: "List of removed groups, agents belonging exclusively to the\
             \ removed groups will be reassigned to group default"
           items:
-            description: TODO default missing array inner type to string
             type: string
           type: array
       required:
@@ -35866,8 +35865,8 @@ components:
       example:
         allow_run_as: true
         roles:
-        - roles
-        - roles
+        - 5
+        - 5
         id: 1
         username: username
       properties:
@@ -35882,8 +35881,7 @@ components:
         roles:
           description: User's roles
           items:
-            description: TODO default missing array inner type to string
-            type: string
+            type: integer
           type: array
       type: object
     Token:
@@ -38704,9 +38702,7 @@ components:
         message: message
     api_controllers_agent_controller_get_group_file_200_response_data:
       oneOf:
-      - items:
-          description: TODO default missing array inner type to string
-          type: string
+      - items: {}
         type: array
       - description: "The output format depends on the type of file that has been\
           \ requested: rootkit file, rootkit trojans or rcl"
@@ -38714,8 +38710,8 @@ components:
     api_controllers_agent_controller_get_group_file_200_response:
       example:
         data:
-        - api_controllers_agent_controller_get_group_file_200_response_data
-        - api_controllers_agent_controller_get_group_file_200_response_data
+        - ""
+        - ""
       properties:
         data:
           $ref: '#/components/schemas/api_controllers_agent_controller_get_group_file_200_response_data'
@@ -39571,9 +39567,7 @@ components:
         error: 0
     api_controllers_cluster_controller_get_node_config_200_response_data:
       oneOf:
-      - items:
-          description: TODO default missing array inner type to string
-          type: string
+      - items: {}
         type: array
       - description: The output format depends on the configuration and component
           requested
@@ -39581,8 +39575,8 @@ components:
     api_controllers_cluster_controller_get_node_config_200_response:
       example:
         data:
-        - api_controllers_cluster_controller_get_node_config_200_response_data
-        - api_controllers_cluster_controller_get_node_config_200_response_data
+        - ""
+        - ""
       properties:
         data:
           $ref: '#/components/schemas/api_controllers_cluster_controller_get_node_config_200_response_data'
@@ -41030,14 +41024,14 @@ components:
           affected_items:
           - allow_run_as: true
             roles:
-            - roles
-            - roles
+            - 5
+            - 5
             id: 1
             username: username
           - allow_run_as: true
             roles:
-            - roles
-            - roles
+            - 5
+            - 5
             id: 1
             username: username
         message: message
@@ -41178,11 +41172,22 @@ components:
       - type: string
       - type: object
     AllItemsResponseWazuhDaemonStats_allOf_affected_items:
+      discriminator:
+        mapping:
+          wazuh-remoted: '#/components/schemas/WazuhRemotedStatsItem'
+          wazuh-analysisd: '#/components/schemas/WazuhAnalysisdStatsItem'
+          wazuh-db: '#/components/schemas/WazuhDBStatsItem'
+        propertyName: name
       oneOf:
       - $ref: '#/components/schemas/WazuhRemotedStatsItem'
       - $ref: '#/components/schemas/WazuhAnalysisdStatsItem'
       - $ref: '#/components/schemas/WazuhDBStatsItem'
     AllItemsResponseWazuhDaemonStatsAgents_allOf_affected_items:
+      discriminator:
+        mapping:
+          wazuh-remoted: '#/components/schemas/WazuhRemotedStatsAgentsItem'
+          wazuh-analysisd: '#/components/schemas/WazuhAnalysisdStatsAgentsItem'
+        propertyName: name
       oneOf:
       - $ref: '#/components/schemas/WazuhRemotedStatsAgentsItem'
       - $ref: '#/components/schemas/WazuhAnalysisdStatsAgentsItem'

@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerReconnectAgents200Response{
 // ApiControllersAgentControllerReconnectAgents200Response struct for ApiControllersAgentControllerReconnectAgents200Response
 type ApiControllersAgentControllerReconnectAgents200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerReconnectAgents200Response ApiControllersAgentControllerReconnectAgents200Response
 
 // NewApiControllersAgentControllerReconnectAgents200Response instantiates a new ApiControllersAgentControllerReconnectAgents200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerReconnectAgents200Response) ToMap() (map[st
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerReconnectAgents200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerReconnectAgents200Response := _ApiControllersAgentControllerReconnectAgents200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerReconnectAgents200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerReconnectAgents200Response(varApiControllersAgentControllerReconnectAgents200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerReconnectAgents200Response struct {

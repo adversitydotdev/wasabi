@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersOverviewControllerGetOverviewAgents200Resp
 // ApiControllersOverviewControllerGetOverviewAgents200Response struct for ApiControllersOverviewControllerGetOverviewAgents200Response
 type ApiControllersOverviewControllerGetOverviewAgents200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string         `json:"message,omitempty"`
-	Data    *OverviewAgents `json:"data,omitempty"`
+	Message              *string         `json:"message,omitempty"`
+	Data                 *OverviewAgents `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersOverviewControllerGetOverviewAgents200Response ApiControllersOverviewControllerGetOverviewAgents200Response
 
 // NewApiControllersOverviewControllerGetOverviewAgents200Response instantiates a new ApiControllersOverviewControllerGetOverviewAgents200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersOverviewControllerGetOverviewAgents200Response) ToMap() (m
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersOverviewControllerGetOverviewAgents200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersOverviewControllerGetOverviewAgents200Response := _ApiControllersOverviewControllerGetOverviewAgents200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersOverviewControllerGetOverviewAgents200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersOverviewControllerGetOverviewAgents200Response(varApiControllersOverviewControllerGetOverviewAgents200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersOverviewControllerGetOverviewAgents200Response struct {

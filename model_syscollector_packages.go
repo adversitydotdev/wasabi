@@ -43,8 +43,11 @@ type SyscollectorPackages struct {
 	// Release version installed
 	Version *string `json:"version,omitempty"`
 	// Agent ID
-	AgentId *string `json:"agent_id,omitempty"`
+	AgentId              *string `json:"agent_id,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorPackages SyscollectorPackages
 
 // NewSyscollectorPackages instantiates a new SyscollectorPackages object
 // This constructor will assign default values to properties that have it defined,
@@ -528,7 +531,45 @@ func (o SyscollectorPackages) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AgentId) {
 		toSerialize["agent_id"] = o.AgentId
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorPackages) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorPackages := _SyscollectorPackages{}
+
+	err = json.Unmarshal(data, &varSyscollectorPackages)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorPackages(varSyscollectorPackages)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "architecture")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "format")
+		delete(additionalProperties, "multiarch")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "priority")
+		delete(additionalProperties, "scan")
+		delete(additionalProperties, "section")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "vendor")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "agent_id")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorPackages struct {

@@ -19,14 +19,17 @@ var _ MappedNullable = &WazuhWeeklyStats{}
 
 // WazuhWeeklyStats struct for WazuhWeeklyStats
 type WazuhWeeklyStats struct {
-	Sun *WazuhHourlyStats `json:"Sun,omitempty"`
-	Mon *WazuhHourlyStats `json:"Mon,omitempty"`
-	Tue *WazuhHourlyStats `json:"Tue,omitempty"`
-	Wed *WazuhHourlyStats `json:"Wed,omitempty"`
-	Thu *WazuhHourlyStats `json:"Thu,omitempty"`
-	Fri *WazuhHourlyStats `json:"Fri,omitempty"`
-	Sat *WazuhHourlyStats `json:"Sat,omitempty"`
+	Sun                  *WazuhHourlyStats `json:"Sun,omitempty"`
+	Mon                  *WazuhHourlyStats `json:"Mon,omitempty"`
+	Tue                  *WazuhHourlyStats `json:"Tue,omitempty"`
+	Wed                  *WazuhHourlyStats `json:"Wed,omitempty"`
+	Thu                  *WazuhHourlyStats `json:"Thu,omitempty"`
+	Fri                  *WazuhHourlyStats `json:"Fri,omitempty"`
+	Sat                  *WazuhHourlyStats `json:"Sat,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhWeeklyStats WazuhWeeklyStats
 
 // NewWazuhWeeklyStats instantiates a new WazuhWeeklyStats object
 // This constructor will assign default values to properties that have it defined,
@@ -300,7 +303,39 @@ func (o WazuhWeeklyStats) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Sat) {
 		toSerialize["Sat"] = o.Sat
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhWeeklyStats) UnmarshalJSON(data []byte) (err error) {
+	varWazuhWeeklyStats := _WazuhWeeklyStats{}
+
+	err = json.Unmarshal(data, &varWazuhWeeklyStats)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhWeeklyStats(varWazuhWeeklyStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "Sun")
+		delete(additionalProperties, "Mon")
+		delete(additionalProperties, "Tue")
+		delete(additionalProperties, "Wed")
+		delete(additionalProperties, "Thu")
+		delete(additionalProperties, "Fri")
+		delete(additionalProperties, "Sat")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhWeeklyStats struct {

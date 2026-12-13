@@ -22,10 +22,13 @@ type WazuhAnalysisdStatsItemMetricsEvents struct {
 	// Total processed events (analyzed by rules)
 	Processed *int32 `json:"processed,omitempty"`
 	// Total received events from agents and local modules
-	Received          *int32                                                 `json:"received,omitempty"`
-	ReceivedBreakdown *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown `json:"received_breakdown,omitempty"`
-	WrittenBreakdown  *WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown  `json:"written_breakdown,omitempty"`
+	Received             *int32                                                 `json:"received,omitempty"`
+	ReceivedBreakdown    *WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown `json:"received_breakdown,omitempty"`
+	WrittenBreakdown     *WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown  `json:"written_breakdown,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEvents WazuhAnalysisdStatsItemMetricsEvents
 
 // NewWazuhAnalysisdStatsItemMetricsEvents instantiates a new WazuhAnalysisdStatsItemMetricsEvents object
 // This constructor will assign default values to properties that have it defined,
@@ -194,7 +197,36 @@ func (o WazuhAnalysisdStatsItemMetricsEvents) ToMap() (map[string]interface{}, e
 	if !IsNil(o.WrittenBreakdown) {
 		toSerialize["written_breakdown"] = o.WrittenBreakdown
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEvents) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEvents := _WazuhAnalysisdStatsItemMetricsEvents{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEvents)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEvents(varWazuhAnalysisdStatsItemMetricsEvents)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "processed")
+		delete(additionalProperties, "received")
+		delete(additionalProperties, "received_breakdown")
+		delete(additionalProperties, "written_breakdown")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEvents struct {

@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerRestartAgents200Response{}
 // ApiControllersAgentControllerRestartAgents200Response struct for ApiControllersAgentControllerRestartAgents200Response
 type ApiControllersAgentControllerRestartAgents200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerRestartAgents200Response ApiControllersAgentControllerRestartAgents200Response
 
 // NewApiControllersAgentControllerRestartAgents200Response instantiates a new ApiControllersAgentControllerRestartAgents200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerRestartAgents200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerRestartAgents200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerRestartAgents200Response := _ApiControllersAgentControllerRestartAgents200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerRestartAgents200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerRestartAgents200Response(varApiControllersAgentControllerRestartAgents200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerRestartAgents200Response struct {

@@ -28,8 +28,11 @@ type WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecod
 	// Events coming from monitord (this agent)
 	Monitor *int32 `json:"monitor,omitempty"`
 	// Events coming from remoted (this agent)
-	Remote *int32 `json:"remote,omitempty"`
+	Remote               *int32 `json:"remote,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -268,7 +271,38 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDe
 	if !IsNil(o.Remote) {
 		toSerialize["remote"] = o.Remote
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown := _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown(varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent")
+		delete(additionalProperties, "dbsync")
+		delete(additionalProperties, "integrations_breakdown")
+		delete(additionalProperties, "modules_breakdown")
+		delete(additionalProperties, "monitor")
+		delete(additionalProperties, "remote")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown struct {

@@ -24,8 +24,11 @@ type SyscollectorHardwareCpu struct {
 	// Mhz the CPU has
 	Mhz *float32 `json:"mhz,omitempty"`
 	// CPU name
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorHardwareCpu SyscollectorHardwareCpu
 
 // NewSyscollectorHardwareCpu instantiates a new SyscollectorHardwareCpu object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o SyscollectorHardwareCpu) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorHardwareCpu) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorHardwareCpu := _SyscollectorHardwareCpu{}
+
+	err = json.Unmarshal(data, &varSyscollectorHardwareCpu)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorHardwareCpu(varSyscollectorHardwareCpu)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "cores")
+		delete(additionalProperties, "mhz")
+		delete(additionalProperties, "name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorHardwareCpu struct {

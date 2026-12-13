@@ -26,11 +26,14 @@ type WazuhInfo struct {
 	// Wazuh installation type
 	Type *string `json:"type,omitempty"`
 	// Maximum number of agents that can be registered.
-	MaxAgents      *string `json:"max_agents,omitempty"`
-	OpensslSupport *string `json:"openssl_support,omitempty"`
-	TzOffset       *string `json:"tz_offset,omitempty"`
-	TzName         *string `json:"tz_name,omitempty"`
+	MaxAgents            *string `json:"max_agents,omitempty"`
+	OpensslSupport       *string `json:"openssl_support,omitempty"`
+	TzOffset             *string `json:"tz_offset,omitempty"`
+	TzName               *string `json:"tz_name,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhInfo WazuhInfo
 
 // NewWazuhInfo instantiates a new WazuhInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -304,7 +307,39 @@ func (o WazuhInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TzName) {
 		toSerialize["tz_name"] = o.TzName
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhInfo) UnmarshalJSON(data []byte) (err error) {
+	varWazuhInfo := _WazuhInfo{}
+
+	err = json.Unmarshal(data, &varWazuhInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhInfo(varWazuhInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "path")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "max_agents")
+		delete(additionalProperties, "openssl_support")
+		delete(additionalProperties, "tz_offset")
+		delete(additionalProperties, "tz_name")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhInfo struct {

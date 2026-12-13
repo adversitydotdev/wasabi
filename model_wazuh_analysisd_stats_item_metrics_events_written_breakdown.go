@@ -28,8 +28,11 @@ type WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown struct {
 	// Alerts written in FTS queue file
 	Fts *int32 `json:"fts,omitempty"`
 	// Alerts written in stats files
-	Stats *int32 `json:"stats,omitempty"`
+	Stats                *int32 `json:"stats,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown
 
 // NewWazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown instantiates a new WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -233,7 +236,37 @@ func (o WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown) ToMap() (map[strin
 	if !IsNil(o.Stats) {
 		toSerialize["stats"] = o.Stats
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown := _WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown(varWazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "alerts")
+		delete(additionalProperties, "archives")
+		delete(additionalProperties, "firewall")
+		delete(additionalProperties, "fts")
+		delete(additionalProperties, "stats")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown struct {

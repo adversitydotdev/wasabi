@@ -30,9 +30,12 @@ type BasicInfo struct {
 	// API license url
 	LicenseUrl *string `json:"license_url,omitempty"`
 	// Server hostname
-	Hostname  *string `json:"hostname,omitempty"`
-	Timestamp *string `json:"timestamp,omitempty"`
+	Hostname             *string `json:"hostname,omitempty"`
+	Timestamp            *string `json:"timestamp,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _BasicInfo BasicInfo
 
 // NewBasicInfo instantiates a new BasicInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -306,7 +309,39 @@ func (o BasicInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Timestamp) {
 		toSerialize["timestamp"] = o.Timestamp
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *BasicInfo) UnmarshalJSON(data []byte) (err error) {
+	varBasicInfo := _BasicInfo{}
+
+	err = json.Unmarshal(data, &varBasicInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BasicInfo(varBasicInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "api_version")
+		delete(additionalProperties, "revision")
+		delete(additionalProperties, "license_name")
+		delete(additionalProperties, "license_url")
+		delete(additionalProperties, "hostname")
+		delete(additionalProperties, "timestamp")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableBasicInfo struct {

@@ -23,9 +23,12 @@ type WazuhAnalysisdStatsAgentsItemAgentsInner struct {
 	// When the count of the metrics started
 	Uptime *time.Time `json:"uptime,omitempty"`
 	// Agent ID
-	Id      *int32                                           `json:"id,omitempty"`
-	Metrics *WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics `json:"metrics,omitempty"`
+	Id                   *int32                                           `json:"id,omitempty"`
+	Metrics              *WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics `json:"metrics,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInner WazuhAnalysisdStatsAgentsItemAgentsInner
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInner instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInner object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInner) ToMap() (map[string]interface{
 	if !IsNil(o.Metrics) {
 		toSerialize["metrics"] = o.Metrics
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInner) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInner := _WazuhAnalysisdStatsAgentsItemAgentsInner{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInner)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInner(varWazuhAnalysisdStatsAgentsItemAgentsInner)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "uptime")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "metrics")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInner struct {

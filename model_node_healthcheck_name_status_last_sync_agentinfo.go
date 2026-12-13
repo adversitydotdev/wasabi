@@ -19,10 +19,13 @@ var _ MappedNullable = &NodeHealthcheckNameStatusLastSyncAgentinfo{}
 
 // NodeHealthcheckNameStatusLastSyncAgentinfo struct for NodeHealthcheckNameStatusLastSyncAgentinfo
 type NodeHealthcheckNameStatusLastSyncAgentinfo struct {
-	DateStartMaster *string `json:"date_start_master,omitempty"`
-	DateEndMaster   *string `json:"date_end_master,omitempty"`
-	NSyncedChunks   *int32  `json:"n_synced_chunks,omitempty"`
+	DateStartMaster      *string `json:"date_start_master,omitempty"`
+	DateEndMaster        *string `json:"date_end_master,omitempty"`
+	NSyncedChunks        *int32  `json:"n_synced_chunks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckNameStatusLastSyncAgentinfo NodeHealthcheckNameStatusLastSyncAgentinfo
 
 // NewNodeHealthcheckNameStatusLastSyncAgentinfo instantiates a new NodeHealthcheckNameStatusLastSyncAgentinfo object
 // This constructor will assign default values to properties that have it defined,
@@ -156,7 +159,35 @@ func (o NodeHealthcheckNameStatusLastSyncAgentinfo) ToMap() (map[string]interfac
 	if !IsNil(o.NSyncedChunks) {
 		toSerialize["n_synced_chunks"] = o.NSyncedChunks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameStatusLastSyncAgentinfo) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameStatusLastSyncAgentinfo := _NodeHealthcheckNameStatusLastSyncAgentinfo{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameStatusLastSyncAgentinfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameStatusLastSyncAgentinfo(varNodeHealthcheckNameStatusLastSyncAgentinfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "date_start_master")
+		delete(additionalProperties, "date_end_master")
+		delete(additionalProperties, "n_synced_chunks")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameStatusLastSyncAgentinfo struct {

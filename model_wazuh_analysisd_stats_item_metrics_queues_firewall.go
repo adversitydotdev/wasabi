@@ -22,8 +22,11 @@ type WazuhAnalysisdStatsItemMetricsQueuesFirewall struct {
 	// Firewall messages queue size
 	Size *int32 `json:"size,omitempty"`
 	// Current usage of the firewall queue (percentage)
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsItemMetricsQueuesFirewall WazuhAnalysisdStatsItemMetricsQueuesFirewall
 
 // NewWazuhAnalysisdStatsItemMetricsQueuesFirewall instantiates a new WazuhAnalysisdStatsItemMetricsQueuesFirewall object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o WazuhAnalysisdStatsItemMetricsQueuesFirewall) ToMap() (map[string]interf
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsItemMetricsQueuesFirewall) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsItemMetricsQueuesFirewall := _WazuhAnalysisdStatsItemMetricsQueuesFirewall{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsItemMetricsQueuesFirewall)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsItemMetricsQueuesFirewall(varWazuhAnalysisdStatsItemMetricsQueuesFirewall)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "size")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsItemMetricsQueuesFirewall struct {

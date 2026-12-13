@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersCdbListControllerGetLists200Response{}
 // ApiControllersCdbListControllerGetLists200Response struct for ApiControllersCdbListControllerGetLists200Response
 type ApiControllersCdbListControllerGetLists200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseLists `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseLists `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersCdbListControllerGetLists200Response ApiControllersCdbListControllerGetLists200Response
 
 // NewApiControllersCdbListControllerGetLists200Response instantiates a new ApiControllersCdbListControllerGetLists200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersCdbListControllerGetLists200Response) ToMap() (map[string]
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersCdbListControllerGetLists200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersCdbListControllerGetLists200Response := _ApiControllersCdbListControllerGetLists200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersCdbListControllerGetLists200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersCdbListControllerGetLists200Response(varApiControllersCdbListControllerGetLists200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersCdbListControllerGetLists200Response struct {

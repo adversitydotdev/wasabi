@@ -20,8 +20,11 @@ var _ MappedNullable = &RulesetStatus{}
 // RulesetStatus struct for RulesetStatus
 type RulesetStatus struct {
 	// Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration
-	Status *string `json:"status,omitempty"`
+	Status               *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _RulesetStatus RulesetStatus
 
 // NewRulesetStatus instantiates a new RulesetStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o RulesetStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *RulesetStatus) UnmarshalJSON(data []byte) (err error) {
+	varRulesetStatus := _RulesetStatus{}
+
+	err = json.Unmarshal(data, &varRulesetStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = RulesetStatus(varRulesetStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRulesetStatus struct {

@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreak
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables Number of queries per operation in tables
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables struct {
-	Tasks *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks `json:"tasks,omitempty"`
+	Tasks                *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks `json:"tasks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables) ToMa
 	if !IsNil(o.Tasks) {
 		toSerialize["tasks"] = o.Tasks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tasks")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables struct {

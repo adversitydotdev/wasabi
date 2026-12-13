@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerRestartAgent200Response{}
 // ApiControllersAgentControllerRestartAgent200Response struct for ApiControllersAgentControllerRestartAgent200Response
 type ApiControllersAgentControllerRestartAgent200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string       `json:"message,omitempty"`
-	Data    *ItemAffected `json:"data,omitempty"`
+	Message              *string       `json:"message,omitempty"`
+	Data                 *ItemAffected `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerRestartAgent200Response ApiControllersAgentControllerRestartAgent200Response
 
 // NewApiControllersAgentControllerRestartAgent200Response instantiates a new ApiControllersAgentControllerRestartAgent200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerRestartAgent200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerRestartAgent200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerRestartAgent200Response := _ApiControllersAgentControllerRestartAgent200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerRestartAgent200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerRestartAgent200Response(varApiControllersAgentControllerRestartAgent200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerRestartAgent200Response struct {

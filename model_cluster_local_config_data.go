@@ -36,8 +36,11 @@ type ClusterLocalConfigData struct {
 	// Whether to hide the cluster information in the alerts
 	Hidden *string `json:"hidden,omitempty"`
 	// Whether the cluster is enabled or not
-	Disabled *bool `json:"disabled,omitempty"`
+	Disabled             *bool `json:"disabled,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterLocalConfigData ClusterLocalConfigData
 
 // NewClusterLocalConfigData instantiates a new ClusterLocalConfigData object
 // This constructor will assign default values to properties that have it defined,
@@ -381,7 +384,41 @@ func (o ClusterLocalConfigData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Disabled) {
 		toSerialize["disabled"] = o.Disabled
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterLocalConfigData) UnmarshalJSON(data []byte) (err error) {
+	varClusterLocalConfigData := _ClusterLocalConfigData{}
+
+	err = json.Unmarshal(data, &varClusterLocalConfigData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterLocalConfigData(varClusterLocalConfigData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "node_name")
+		delete(additionalProperties, "node_type")
+		delete(additionalProperties, "key")
+		delete(additionalProperties, "port")
+		delete(additionalProperties, "bind_addr")
+		delete(additionalProperties, "nodes")
+		delete(additionalProperties, "hidden")
+		delete(additionalProperties, "disabled")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterLocalConfigData struct {

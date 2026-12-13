@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetStatus200Response{}
 // ApiControllersClusterControllerGetStatus200Response struct for ApiControllersClusterControllerGetStatus200Response
 type ApiControllersClusterControllerGetStatus200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string            `json:"message,omitempty"`
-	Data    *ClusterStatusData `json:"data,omitempty"`
+	Message              *string            `json:"message,omitempty"`
+	Data                 *ClusterStatusData `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetStatus200Response ApiControllersClusterControllerGetStatus200Response
 
 // NewApiControllersClusterControllerGetStatus200Response instantiates a new ApiControllersClusterControllerGetStatus200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetStatus200Response) ToMap() (map[string
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetStatus200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetStatus200Response := _ApiControllersClusterControllerGetStatus200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetStatus200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetStatus200Response(varApiControllersClusterControllerGetStatus200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetStatus200Response struct {

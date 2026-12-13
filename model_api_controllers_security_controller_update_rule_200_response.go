@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSecurityControllerUpdateRule200Response{}
 // ApiControllersSecurityControllerUpdateRule200Response struct for ApiControllersSecurityControllerUpdateRule200Response
 type ApiControllersSecurityControllerUpdateRule200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseUsers `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseUsers `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerUpdateRule200Response ApiControllersSecurityControllerUpdateRule200Response
 
 // NewApiControllersSecurityControllerUpdateRule200Response instantiates a new ApiControllersSecurityControllerUpdateRule200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSecurityControllerUpdateRule200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerUpdateRule200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerUpdateRule200Response := _ApiControllersSecurityControllerUpdateRule200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerUpdateRule200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerUpdateRule200Response(varApiControllersSecurityControllerUpdateRule200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerUpdateRule200Response struct {

@@ -25,8 +25,11 @@ type WazuhRemotedStatsItemMetrics struct {
 	Messages        *WazuhRemotedStatsItemMetricsMessages `json:"messages,omitempty"`
 	Queues          *WazuhRemotedStatsItemMetricsQueues   `json:"queues,omitempty"`
 	// Current active TCP sessions (agents)
-	TcpSessions *int32 `json:"tcp_sessions,omitempty"`
+	TcpSessions          *int32 `json:"tcp_sessions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetrics WazuhRemotedStatsItemMetrics
 
 // NewWazuhRemotedStatsItemMetrics instantiates a new WazuhRemotedStatsItemMetrics object
 // This constructor will assign default values to properties that have it defined,
@@ -230,7 +233,37 @@ func (o WazuhRemotedStatsItemMetrics) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TcpSessions) {
 		toSerialize["tcp_sessions"] = o.TcpSessions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetrics) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetrics := _WazuhRemotedStatsItemMetrics{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetrics)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetrics(varWazuhRemotedStatsItemMetrics)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "bytes")
+		delete(additionalProperties, "keys_reload_count")
+		delete(additionalProperties, "messages")
+		delete(additionalProperties, "queues")
+		delete(additionalProperties, "tcp_sessions")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetrics struct {

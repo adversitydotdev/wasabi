@@ -19,36 +19,39 @@ var _ MappedNullable = &WazuhManagerConfiguration{}
 
 // WazuhManagerConfiguration struct for WazuhManagerConfiguration
 type WazuhManagerConfiguration struct {
-	ActiveResponse []map[string]interface{} `json:"active-response,omitempty"`
-	Agentless      []map[string]interface{} `json:"agentless,omitempty"`
-	Alerts         map[string]interface{}   `json:"alerts,omitempty"`
-	Auth           map[string]interface{}   `json:"auth,omitempty"`
-	Cluster        map[string]interface{}   `json:"cluster,omitempty"`
-	Command        []map[string]interface{} `json:"command,omitempty"`
-	DatabaseOutput map[string]interface{}   `json:"database_output,omitempty"`
-	EmailAlerts    map[string]interface{}   `json:"email_alerts,omitempty"`
-	GcpPubsub      map[string]interface{}   `json:"gcp-pubsub,omitempty"`
-	Global         map[string]interface{}   `json:"global,omitempty"`
-	Integration    []map[string]interface{} `json:"integration,omitempty"`
-	Labels         map[string]interface{}   `json:"labels,omitempty"`
-	Localfile      []map[string]interface{} `json:"localfile,omitempty"`
-	Logging        map[string]interface{}   `json:"logging,omitempty"`
-	Remote         []map[string]interface{} `json:"remote,omitempty"`
-	Reports        map[string]interface{}   `json:"reports,omitempty"`
-	Rootcheck      map[string]interface{}   `json:"rootcheck,omitempty"`
-	Ruleset        map[string]interface{}   `json:"ruleset,omitempty"`
-	Sca            map[string]interface{}   `json:"sca,omitempty"`
-	Socket         map[string]interface{}   `json:"socket,omitempty"`
-	Syscheck       map[string]interface{}   `json:"syscheck,omitempty"`
-	SyslogOutput   []map[string]interface{} `json:"syslog_output,omitempty"`
-	AwsS3          map[string]interface{}   `json:"aws-s3,omitempty"`
-	AzureLogs      map[string]interface{}   `json:"azure-logs,omitempty"`
-	CisCat         map[string]interface{}   `json:"cis-cat,omitempty"`
-	DockerListener map[string]interface{}   `json:"docker-listener,omitempty"`
-	OpenScap       map[string]interface{}   `json:"open-scap,omitempty"`
-	Osquery        map[string]interface{}   `json:"osquery,omitempty"`
-	Syscollector   map[string]interface{}   `json:"syscollector,omitempty"`
+	ActiveResponse       []map[string]interface{} `json:"active-response,omitempty"`
+	Agentless            []map[string]interface{} `json:"agentless,omitempty"`
+	Alerts               map[string]interface{}   `json:"alerts,omitempty"`
+	Auth                 map[string]interface{}   `json:"auth,omitempty"`
+	Cluster              map[string]interface{}   `json:"cluster,omitempty"`
+	Command              []map[string]interface{} `json:"command,omitempty"`
+	DatabaseOutput       map[string]interface{}   `json:"database_output,omitempty"`
+	EmailAlerts          map[string]interface{}   `json:"email_alerts,omitempty"`
+	GcpPubsub            map[string]interface{}   `json:"gcp-pubsub,omitempty"`
+	Global               map[string]interface{}   `json:"global,omitempty"`
+	Integration          []map[string]interface{} `json:"integration,omitempty"`
+	Labels               map[string]interface{}   `json:"labels,omitempty"`
+	Localfile            []map[string]interface{} `json:"localfile,omitempty"`
+	Logging              map[string]interface{}   `json:"logging,omitempty"`
+	Remote               []map[string]interface{} `json:"remote,omitempty"`
+	Reports              map[string]interface{}   `json:"reports,omitempty"`
+	Rootcheck            map[string]interface{}   `json:"rootcheck,omitempty"`
+	Ruleset              map[string]interface{}   `json:"ruleset,omitempty"`
+	Sca                  map[string]interface{}   `json:"sca,omitempty"`
+	Socket               map[string]interface{}   `json:"socket,omitempty"`
+	Syscheck             map[string]interface{}   `json:"syscheck,omitempty"`
+	SyslogOutput         []map[string]interface{} `json:"syslog_output,omitempty"`
+	AwsS3                map[string]interface{}   `json:"aws-s3,omitempty"`
+	AzureLogs            map[string]interface{}   `json:"azure-logs,omitempty"`
+	CisCat               map[string]interface{}   `json:"cis-cat,omitempty"`
+	DockerListener       map[string]interface{}   `json:"docker-listener,omitempty"`
+	OpenScap             map[string]interface{}   `json:"open-scap,omitempty"`
+	Osquery              map[string]interface{}   `json:"osquery,omitempty"`
+	Syscollector         map[string]interface{}   `json:"syscollector,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhManagerConfiguration WazuhManagerConfiguration
 
 // NewWazuhManagerConfiguration instantiates a new WazuhManagerConfiguration object
 // This constructor will assign default values to properties that have it defined,
@@ -1092,7 +1095,61 @@ func (o WazuhManagerConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Syscollector) {
 		toSerialize["syscollector"] = o.Syscollector
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhManagerConfiguration) UnmarshalJSON(data []byte) (err error) {
+	varWazuhManagerConfiguration := _WazuhManagerConfiguration{}
+
+	err = json.Unmarshal(data, &varWazuhManagerConfiguration)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhManagerConfiguration(varWazuhManagerConfiguration)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "active-response")
+		delete(additionalProperties, "agentless")
+		delete(additionalProperties, "alerts")
+		delete(additionalProperties, "auth")
+		delete(additionalProperties, "cluster")
+		delete(additionalProperties, "command")
+		delete(additionalProperties, "database_output")
+		delete(additionalProperties, "email_alerts")
+		delete(additionalProperties, "gcp-pubsub")
+		delete(additionalProperties, "global")
+		delete(additionalProperties, "integration")
+		delete(additionalProperties, "labels")
+		delete(additionalProperties, "localfile")
+		delete(additionalProperties, "logging")
+		delete(additionalProperties, "remote")
+		delete(additionalProperties, "reports")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "ruleset")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "socket")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "syslog_output")
+		delete(additionalProperties, "aws-s3")
+		delete(additionalProperties, "azure-logs")
+		delete(additionalProperties, "cis-cat")
+		delete(additionalProperties, "docker-listener")
+		delete(additionalProperties, "open-scap")
+		delete(additionalProperties, "osquery")
+		delete(additionalProperties, "syscollector")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhManagerConfiguration struct {

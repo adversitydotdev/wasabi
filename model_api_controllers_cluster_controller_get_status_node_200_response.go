@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetStatusNode200Response{
 // ApiControllersClusterControllerGetStatusNode200Response struct for ApiControllersClusterControllerGetStatusNode200Response
 type ApiControllersClusterControllerGetStatusNode200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string             `json:"message,omitempty"`
-	Data    *WazuhDaemonsStatus `json:"data,omitempty"`
+	Message              *string             `json:"message,omitempty"`
+	Data                 *WazuhDaemonsStatus `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetStatusNode200Response ApiControllersClusterControllerGetStatusNode200Response
 
 // NewApiControllersClusterControllerGetStatusNode200Response instantiates a new ApiControllersClusterControllerGetStatusNode200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetStatusNode200Response) ToMap() (map[st
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetStatusNode200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetStatusNode200Response := _ApiControllersClusterControllerGetStatusNode200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetStatusNode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetStatusNode200Response(varApiControllersClusterControllerGetStatusNode200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetStatusNode200Response struct {

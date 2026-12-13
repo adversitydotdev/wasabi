@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersRuleControllerGetRulesFiles200Response{}
 // ApiControllersRuleControllerGetRulesFiles200Response struct for ApiControllersRuleControllerGetRulesFiles200Response
 type ApiControllersRuleControllerGetRulesFiles200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                     `json:"message,omitempty"`
-	Data    *AllItemsResponseRulesFiles `json:"data,omitempty"`
+	Message              *string                     `json:"message,omitempty"`
+	Data                 *AllItemsResponseRulesFiles `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersRuleControllerGetRulesFiles200Response ApiControllersRuleControllerGetRulesFiles200Response
 
 // NewApiControllersRuleControllerGetRulesFiles200Response instantiates a new ApiControllersRuleControllerGetRulesFiles200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersRuleControllerGetRulesFiles200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersRuleControllerGetRulesFiles200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersRuleControllerGetRulesFiles200Response := _ApiControllersRuleControllerGetRulesFiles200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersRuleControllerGetRulesFiles200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersRuleControllerGetRulesFiles200Response(varApiControllersRuleControllerGetRulesFiles200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersRuleControllerGetRulesFiles200Response struct {

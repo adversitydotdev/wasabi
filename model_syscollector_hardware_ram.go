@@ -24,8 +24,11 @@ type SyscollectorHardwareRam struct {
 	// Total RAM memory
 	Total *int32 `json:"total,omitempty"`
 	// RAM memory currently used
-	Usage *int32 `json:"usage,omitempty"`
+	Usage                *int32 `json:"usage,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SyscollectorHardwareRam SyscollectorHardwareRam
 
 // NewSyscollectorHardwareRam instantiates a new SyscollectorHardwareRam object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o SyscollectorHardwareRam) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Usage) {
 		toSerialize["usage"] = o.Usage
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SyscollectorHardwareRam) UnmarshalJSON(data []byte) (err error) {
+	varSyscollectorHardwareRam := _SyscollectorHardwareRam{}
+
+	err = json.Unmarshal(data, &varSyscollectorHardwareRam)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SyscollectorHardwareRam(varSyscollectorHardwareRam)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "free")
+		delete(additionalProperties, "total")
+		delete(additionalProperties, "usage")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSyscollectorHardwareRam struct {

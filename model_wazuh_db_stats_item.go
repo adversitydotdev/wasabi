@@ -25,9 +25,12 @@ type WazuhDBStatsItem struct {
 	// Daemon stats request time
 	Timestamp *time.Time `json:"timestamp,omitempty"`
 	// Daemon name
-	Name    *string                  `json:"name,omitempty"`
-	Metrics *WazuhDBStatsItemMetrics `json:"metrics,omitempty"`
+	Name                 *string                  `json:"name,omitempty"`
+	Metrics              *WazuhDBStatsItemMetrics `json:"metrics,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItem WazuhDBStatsItem
 
 // NewWazuhDBStatsItem instantiates a new WazuhDBStatsItem object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o WazuhDBStatsItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Metrics) {
 		toSerialize["metrics"] = o.Metrics
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItem) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItem := _WazuhDBStatsItem{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItem)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItem(varWazuhDBStatsItem)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "uptime")
+		delete(additionalProperties, "timestamp")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "metrics")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItem struct {

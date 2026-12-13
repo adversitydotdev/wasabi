@@ -20,9 +20,12 @@ var _ MappedNullable = &PoliciesRequestNoRequired{}
 // PoliciesRequestNoRequired struct for PoliciesRequestNoRequired
 type PoliciesRequestNoRequired struct {
 	// Policy name
-	Name   *string                `json:"name,omitempty"`
-	Policy *PoliciesRequestPolicy `json:"policy,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Policy               *PoliciesRequestPolicy `json:"policy,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PoliciesRequestNoRequired PoliciesRequestNoRequired
 
 // NewPoliciesRequestNoRequired instantiates a new PoliciesRequestNoRequired object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o PoliciesRequestNoRequired) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Policy) {
 		toSerialize["policy"] = o.Policy
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PoliciesRequestNoRequired) UnmarshalJSON(data []byte) (err error) {
+	varPoliciesRequestNoRequired := _PoliciesRequestNoRequired{}
+
+	err = json.Unmarshal(data, &varPoliciesRequestNoRequired)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PoliciesRequestNoRequired(varPoliciesRequestNoRequired)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "policy")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePoliciesRequestNoRequired struct {

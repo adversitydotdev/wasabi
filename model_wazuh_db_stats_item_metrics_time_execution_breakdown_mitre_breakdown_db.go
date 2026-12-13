@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakd
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb Time taken by all queries per operation (milliseconds)
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb struct {
-	Sql *int32 `json:"sql,omitempty"`
+	Sql                  *int32 `json:"sql,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb) ToMap() (
 	if !IsNil(o.Sql) {
 		toSerialize["sql"] = o.Sql
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb := _WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb(varWazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sql")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb struct {

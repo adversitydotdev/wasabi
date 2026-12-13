@@ -19,13 +19,16 @@ var _ MappedNullable = &LogSummary{}
 
 // LogSummary struct for LogSummary
 type LogSummary struct {
-	All      *int32 `json:"all,omitempty"`
-	Critical *int32 `json:"critical,omitempty"`
-	Debug    *int32 `json:"debug,omitempty"`
-	Error    *int32 `json:"error,omitempty"`
-	Info     *int32 `json:"info,omitempty"`
-	Warning  *int32 `json:"warning,omitempty"`
+	All                  *int32 `json:"all,omitempty"`
+	Critical             *int32 `json:"critical,omitempty"`
+	Debug                *int32 `json:"debug,omitempty"`
+	Error                *int32 `json:"error,omitempty"`
+	Info                 *int32 `json:"info,omitempty"`
+	Warning              *int32 `json:"warning,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _LogSummary LogSummary
 
 // NewLogSummary instantiates a new LogSummary object
 // This constructor will assign default values to properties that have it defined,
@@ -264,7 +267,38 @@ func (o LogSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Warning) {
 		toSerialize["warning"] = o.Warning
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *LogSummary) UnmarshalJSON(data []byte) (err error) {
+	varLogSummary := _LogSummary{}
+
+	err = json.Unmarshal(data, &varLogSummary)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LogSummary(varLogSummary)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "all")
+		delete(additionalProperties, "critical")
+		delete(additionalProperties, "debug")
+		delete(additionalProperties, "error")
+		delete(additionalProperties, "info")
+		delete(additionalProperties, "warning")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableLogSummary struct {

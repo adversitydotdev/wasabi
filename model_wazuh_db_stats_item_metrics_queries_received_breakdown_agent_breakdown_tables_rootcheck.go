@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck struct {
-	Rootcheck *int32 `json:"rootcheck,omitempty"`
+	Rootcheck            *int32 `json:"rootcheck,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootc
 	if !IsNil(o.Rootcheck) {
 		toSerialize["rootcheck"] = o.Rootcheck
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "rootcheck")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck struct {

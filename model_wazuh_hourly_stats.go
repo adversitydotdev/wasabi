@@ -20,9 +20,12 @@ var _ MappedNullable = &WazuhHourlyStats{}
 // WazuhHourlyStats struct for WazuhHourlyStats
 type WazuhHourlyStats struct {
 	// Array containing the number of alerts for every hour
-	Averages     []int32 `json:"averages,omitempty"`
-	Interactions *int32  `json:"interactions,omitempty"`
+	Averages             []int32 `json:"averages,omitempty"`
+	Interactions         *int32  `json:"interactions,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhHourlyStats WazuhHourlyStats
 
 // NewWazuhHourlyStats instantiates a new WazuhHourlyStats object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o WazuhHourlyStats) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Interactions) {
 		toSerialize["interactions"] = o.Interactions
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhHourlyStats) UnmarshalJSON(data []byte) (err error) {
+	varWazuhHourlyStats := _WazuhHourlyStats{}
+
+	err = json.Unmarshal(data, &varWazuhHourlyStats)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhHourlyStats(varWazuhHourlyStats)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "averages")
+		delete(additionalProperties, "interactions")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhHourlyStats struct {

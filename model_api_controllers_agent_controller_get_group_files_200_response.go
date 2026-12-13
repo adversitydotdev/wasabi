@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerGetGroupFiles200Response{}
 // ApiControllersAgentControllerGetGroupFiles200Response struct for ApiControllersAgentControllerGetGroupFiles200Response
 type ApiControllersAgentControllerGetGroupFiles200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                     `json:"message,omitempty"`
-	Data    *AllItemsResponseGroupFiles `json:"data,omitempty"`
+	Message              *string                     `json:"message,omitempty"`
+	Data                 *AllItemsResponseGroupFiles `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerGetGroupFiles200Response ApiControllersAgentControllerGetGroupFiles200Response
 
 // NewApiControllersAgentControllerGetGroupFiles200Response instantiates a new ApiControllersAgentControllerGetGroupFiles200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerGetGroupFiles200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerGetGroupFiles200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerGetGroupFiles200Response := _ApiControllersAgentControllerGetGroupFiles200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerGetGroupFiles200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerGetGroupFiles200Response(varApiControllersAgentControllerGetGroupFiles200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerGetGroupFiles200Response struct {

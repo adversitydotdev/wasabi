@@ -24,8 +24,11 @@ type PoliciesResponsePolicy struct {
 	// Resources to apply the actions on
 	Resources []string `json:"resources,omitempty"`
 	// Effect of the policy
-	Effect *string `json:"effect,omitempty"`
+	Effect               *string `json:"effect,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PoliciesResponsePolicy PoliciesResponsePolicy
 
 // NewPoliciesResponsePolicy instantiates a new PoliciesResponsePolicy object
 // This constructor will assign default values to properties that have it defined,
@@ -159,7 +162,35 @@ func (o PoliciesResponsePolicy) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Effect) {
 		toSerialize["effect"] = o.Effect
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PoliciesResponsePolicy) UnmarshalJSON(data []byte) (err error) {
+	varPoliciesResponsePolicy := _PoliciesResponsePolicy{}
+
+	err = json.Unmarshal(data, &varPoliciesResponsePolicy)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PoliciesResponsePolicy(varPoliciesResponsePolicy)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "actions")
+		delete(additionalProperties, "resources")
+		delete(additionalProperties, "effect")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePoliciesResponsePolicy struct {

@@ -19,11 +19,14 @@ var _ MappedNullable = &NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles{}
 
 // NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles struct for NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles
 type NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles struct {
-	Extra      *int32 `json:"extra,omitempty"`
-	ExtraValid *int32 `json:"extra_valid,omitempty"`
-	Missing    *int32 `json:"missing,omitempty"`
-	Shared     *int32 `json:"shared,omitempty"`
+	Extra                *int32 `json:"extra,omitempty"`
+	ExtraValid           *int32 `json:"extra_valid,omitempty"`
+	Missing              *int32 `json:"missing,omitempty"`
+	Shared               *int32 `json:"shared,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles
 
 // NewNodeHealthcheckNameStatusLastSyncIntegrityTotalFiles instantiates a new NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles) ToMap() (map[strin
 	if !IsNil(o.Shared) {
 		toSerialize["shared"] = o.Shared
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameStatusLastSyncIntegrityTotalFiles := _NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameStatusLastSyncIntegrityTotalFiles)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles(varNodeHealthcheckNameStatusLastSyncIntegrityTotalFiles)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "extra")
+		delete(additionalProperties, "extra_valid")
+		delete(additionalProperties, "missing")
+		delete(additionalProperties, "shared")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameStatusLastSyncIntegrityTotalFiles struct {

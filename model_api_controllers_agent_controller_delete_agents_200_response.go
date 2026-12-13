@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersAgentControllerDeleteAgents200Response{}
 // ApiControllersAgentControllerDeleteAgents200Response struct for ApiControllersAgentControllerDeleteAgents200Response
 type ApiControllersAgentControllerDeleteAgents200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseAgentIDs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersAgentControllerDeleteAgents200Response ApiControllersAgentControllerDeleteAgents200Response
 
 // NewApiControllersAgentControllerDeleteAgents200Response instantiates a new ApiControllersAgentControllerDeleteAgents200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersAgentControllerDeleteAgents200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersAgentControllerDeleteAgents200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersAgentControllerDeleteAgents200Response := _ApiControllersAgentControllerDeleteAgents200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersAgentControllerDeleteAgents200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersAgentControllerDeleteAgents200Response(varApiControllersAgentControllerDeleteAgents200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersAgentControllerDeleteAgents200Response struct {

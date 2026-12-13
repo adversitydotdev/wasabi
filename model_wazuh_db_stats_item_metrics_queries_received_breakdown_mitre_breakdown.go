@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBrea
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown struct {
-	Db *WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdownDb `json:"db,omitempty"`
+	Db                   *WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdownDb `json:"db,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown) ToMap() (
 	if !IsNil(o.Db) {
 		toSerialize["db"] = o.Db
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "db")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown struct {

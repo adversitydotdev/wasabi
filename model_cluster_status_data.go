@@ -22,8 +22,11 @@ type ClusterStatusData struct {
 	// Whether the cluster is enabled in the Wazuh configuration
 	Enabled *string `json:"enabled,omitempty"`
 	// Whether the cluster daemon is running
-	Running *string `json:"running,omitempty"`
+	Running              *string `json:"running,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterStatusData ClusterStatusData
 
 // NewClusterStatusData instantiates a new ClusterStatusData object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o ClusterStatusData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Running) {
 		toSerialize["running"] = o.Running
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterStatusData) UnmarshalJSON(data []byte) (err error) {
+	varClusterStatusData := _ClusterStatusData{}
+
+	err = json.Unmarshal(data, &varClusterStatusData)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterStatusData(varClusterStatusData)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "running")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterStatusData struct {

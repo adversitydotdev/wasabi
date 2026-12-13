@@ -26,8 +26,11 @@ type WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown struc
 	// Shutdown messages from agents
 	Shutdown *int32 `json:"shutdown,omitempty"`
 	// Startup messages from agents
-	Startup *int32 `json:"startup,omitempty"`
+	Startup              *int32 `json:"startup,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown
 
 // NewWazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown instantiates a new WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown) T
 	if !IsNil(o.Startup) {
 		toSerialize["startup"] = o.Startup
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown := _WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown(varWazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "keepalive")
+		delete(additionalProperties, "request")
+		delete(additionalProperties, "shutdown")
+		delete(additionalProperties, "startup")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown struct {

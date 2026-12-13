@@ -22,8 +22,11 @@ type ValidationStatus struct {
 	// Node name
 	Name *string `json:"name,omitempty"`
 	// Status value
-	Status *string `json:"status,omitempty"`
+	Status               *string `json:"status,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ValidationStatus ValidationStatus
 
 // NewValidationStatus instantiates a new ValidationStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o ValidationStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ValidationStatus) UnmarshalJSON(data []byte) (err error) {
+	varValidationStatus := _ValidationStatus{}
+
+	err = json.Unmarshal(data, &varValidationStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ValidationStatus(varValidationStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "status")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableValidationStatus struct {

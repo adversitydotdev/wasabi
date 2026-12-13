@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersSecurityControllerEditRunAs200Response{}
 // ApiControllersSecurityControllerEditRunAs200Response struct for ApiControllersSecurityControllerEditRunAs200Response
 type ApiControllersSecurityControllerEditRunAs200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                `json:"message,omitempty"`
-	Data    *AllItemsResponseUsers `json:"data,omitempty"`
+	Message              *string                `json:"message,omitempty"`
+	Data                 *AllItemsResponseUsers `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersSecurityControllerEditRunAs200Response ApiControllersSecurityControllerEditRunAs200Response
 
 // NewApiControllersSecurityControllerEditRunAs200Response instantiates a new ApiControllersSecurityControllerEditRunAs200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersSecurityControllerEditRunAs200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersSecurityControllerEditRunAs200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersSecurityControllerEditRunAs200Response := _ApiControllersSecurityControllerEditRunAs200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersSecurityControllerEditRunAs200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersSecurityControllerEditRunAs200Response(varApiControllersSecurityControllerEditRunAs200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersSecurityControllerEditRunAs200Response struct {

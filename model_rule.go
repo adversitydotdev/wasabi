@@ -46,8 +46,11 @@ type Rule struct {
 	// TSC checks the rule is checking
 	Tsc []string `json:"tsc,omitempty"`
 	// PCI DSS checks the rule is checking
-	Pci []string `json:"pci,omitempty"`
+	Pci                  []string `json:"pci,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _Rule Rule
 
 // NewRule instantiates a new Rule object
 // This constructor will assign default values to properties that have it defined,
@@ -566,7 +569,46 @@ func (o Rule) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Pci) {
 		toSerialize["pci"] = o.Pci
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *Rule) UnmarshalJSON(data []byte) (err error) {
+	varRule := _Rule{}
+
+	err = json.Unmarshal(data, &varRule)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Rule(varRule)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "filename")
+		delete(additionalProperties, "relative_dirname")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "description")
+		delete(additionalProperties, "details")
+		delete(additionalProperties, "gdpr")
+		delete(additionalProperties, "gpg13")
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "hipaa")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "level")
+		delete(additionalProperties, "nist-800-53")
+		delete(additionalProperties, "tsc")
+		delete(additionalProperties, "pci")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableRule struct {

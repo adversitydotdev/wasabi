@@ -50,8 +50,11 @@ type AgentDistinct struct {
 	// Agent groups configuration sync status
 	GroupConfigStatus *string `json:"group_config_status,omitempty"`
 	// Number of agents with the specified unique fields
-	Count *int32 `json:"count,omitempty"`
+	Count                *int32 `json:"count,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentDistinct AgentDistinct
 
 // NewAgentDistinct instantiates a new AgentDistinct object
 // This constructor will assign default values to properties that have it defined,
@@ -679,7 +682,49 @@ func (o AgentDistinct) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Count) {
 		toSerialize["count"] = o.Count
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentDistinct) UnmarshalJSON(data []byte) (err error) {
+	varAgentDistinct := _AgentDistinct{}
+
+	err = json.Unmarshal(data, &varAgentDistinct)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentDistinct(varAgentDistinct)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "configSum")
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "mergedSum")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "registerIP")
+		delete(additionalProperties, "manager")
+		delete(additionalProperties, "node_name")
+		delete(additionalProperties, "dateAdd")
+		delete(additionalProperties, "lastKeepAlive")
+		delete(additionalProperties, "os")
+		delete(additionalProperties, "status_code")
+		delete(additionalProperties, "group_config_status")
+		delete(additionalProperties, "count")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentDistinct struct {

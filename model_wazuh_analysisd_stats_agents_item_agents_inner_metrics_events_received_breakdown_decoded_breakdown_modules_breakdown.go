@@ -53,8 +53,11 @@ type WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecod
 	// Events coming from the upgrade agent module (this agent)
 	Upgrade *int32 `json:"upgrade,omitempty"`
 	// Events coming from the vulnerability detector module (this agent)
-	Vulnerability *int32 `json:"vulnerability,omitempty"`
+	Vulnerability        *int32 `json:"vulnerability,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown
 
 // NewWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown instantiates a new WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -713,7 +716,50 @@ func (o WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDe
 	if !IsNil(o.Vulnerability) {
 		toSerialize["vulnerability"] = o.Vulnerability
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown := _WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown(varWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "aws")
+		delete(additionalProperties, "azure")
+		delete(additionalProperties, "ciscat")
+		delete(additionalProperties, "command")
+		delete(additionalProperties, "docker")
+		delete(additionalProperties, "gcp")
+		delete(additionalProperties, "github")
+		delete(additionalProperties, "logcollector_breakdown")
+		delete(additionalProperties, "office365")
+		delete(additionalProperties, "ms-graph")
+		delete(additionalProperties, "oscap")
+		delete(additionalProperties, "osquery")
+		delete(additionalProperties, "rootcheck")
+		delete(additionalProperties, "sca")
+		delete(additionalProperties, "syscheck")
+		delete(additionalProperties, "syscollector")
+		delete(additionalProperties, "upgrade")
+		delete(additionalProperties, "vulnerability")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown struct {

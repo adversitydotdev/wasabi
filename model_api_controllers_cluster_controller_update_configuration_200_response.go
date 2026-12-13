@@ -20,8 +20,11 @@ var _ MappedNullable = &ApiControllersClusterControllerUpdateConfiguration200Res
 // ApiControllersClusterControllerUpdateConfiguration200Response struct for ApiControllersClusterControllerUpdateConfiguration200Response
 type ApiControllersClusterControllerUpdateConfiguration200Response struct {
 	// Confirmation message
-	Message *string `json:"message,omitempty"`
+	Message              *string `json:"message,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerUpdateConfiguration200Response ApiControllersClusterControllerUpdateConfiguration200Response
 
 // NewApiControllersClusterControllerUpdateConfiguration200Response instantiates a new ApiControllersClusterControllerUpdateConfiguration200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -85,7 +88,33 @@ func (o ApiControllersClusterControllerUpdateConfiguration200Response) ToMap() (
 	if !IsNil(o.Message) {
 		toSerialize["message"] = o.Message
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerUpdateConfiguration200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerUpdateConfiguration200Response := _ApiControllersClusterControllerUpdateConfiguration200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerUpdateConfiguration200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerUpdateConfiguration200Response(varApiControllersClusterControllerUpdateConfiguration200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerUpdateConfiguration200Response struct {

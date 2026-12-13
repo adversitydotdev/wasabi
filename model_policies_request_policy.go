@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -26,7 +25,8 @@ type PoliciesRequestPolicy struct {
 	// Resources to apply the actions on
 	Resources []string `json:"resources"`
 	// Effect of the policy
-	Effect string `json:"effect"`
+	Effect               string `json:"effect"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _PoliciesRequestPolicy PoliciesRequestPolicy
@@ -136,6 +136,11 @@ func (o PoliciesRequestPolicy) ToMap() (map[string]interface{}, error) {
 	toSerialize["actions"] = o.Actions
 	toSerialize["resources"] = o.Resources
 	toSerialize["effect"] = o.Effect
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -165,15 +170,22 @@ func (o *PoliciesRequestPolicy) UnmarshalJSON(data []byte) (err error) {
 
 	varPoliciesRequestPolicy := _PoliciesRequestPolicy{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPoliciesRequestPolicy)
+	err = json.Unmarshal(data, &varPoliciesRequestPolicy)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PoliciesRequestPolicy(varPoliciesRequestPolicy)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "actions")
+		delete(additionalProperties, "resources")
+		delete(additionalProperties, "effect")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

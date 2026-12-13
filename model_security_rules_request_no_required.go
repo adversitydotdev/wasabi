@@ -22,8 +22,11 @@ type SecurityRulesRequestNoRequired struct {
 	// Rule name
 	Name *string `json:"name,omitempty"`
 	// Rule body
-	Rule map[string]interface{} `json:"rule,omitempty"`
+	Rule                 map[string]interface{} `json:"rule,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _SecurityRulesRequestNoRequired SecurityRulesRequestNoRequired
 
 // NewSecurityRulesRequestNoRequired instantiates a new SecurityRulesRequestNoRequired object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o SecurityRulesRequestNoRequired) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Rule) {
 		toSerialize["rule"] = o.Rule
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *SecurityRulesRequestNoRequired) UnmarshalJSON(data []byte) (err error) {
+	varSecurityRulesRequestNoRequired := _SecurityRulesRequestNoRequired{}
+
+	err = json.Unmarshal(data, &varSecurityRulesRequestNoRequired)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SecurityRulesRequestNoRequired(varSecurityRulesRequestNoRequired)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "rule")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableSecurityRulesRequestNoRequired struct {

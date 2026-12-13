@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetLogSummaryNode200Respo
 // ApiControllersClusterControllerGetLogSummaryNode200Response struct for ApiControllersClusterControllerGetLogSummaryNode200Response
 type ApiControllersClusterControllerGetLogSummaryNode200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string           `json:"message,omitempty"`
-	Data    *WazuhLogsSummary `json:"data,omitempty"`
+	Message              *string           `json:"message,omitempty"`
+	Data                 *WazuhLogsSummary `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetLogSummaryNode200Response ApiControllersClusterControllerGetLogSummaryNode200Response
 
 // NewApiControllersClusterControllerGetLogSummaryNode200Response instantiates a new ApiControllersClusterControllerGetLogSummaryNode200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetLogSummaryNode200Response) ToMap() (ma
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetLogSummaryNode200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetLogSummaryNode200Response := _ApiControllersClusterControllerGetLogSummaryNode200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetLogSummaryNode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetLogSummaryNode200Response(varApiControllersClusterControllerGetLogSummaryNode200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetLogSummaryNode200Response struct {

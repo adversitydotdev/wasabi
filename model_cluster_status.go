@@ -19,8 +19,11 @@ var _ MappedNullable = &ClusterStatus{}
 
 // ClusterStatus struct for ClusterStatus
 type ClusterStatus struct {
-	Data *ClusterStatusData `json:"data,omitempty"`
+	Data                 *ClusterStatusData `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ClusterStatus ClusterStatus
 
 // NewClusterStatus instantiates a new ClusterStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o ClusterStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ClusterStatus) UnmarshalJSON(data []byte) (err error) {
+	varClusterStatus := _ClusterStatus{}
+
+	err = json.Unmarshal(data, &varClusterStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ClusterStatus(varClusterStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableClusterStatus struct {

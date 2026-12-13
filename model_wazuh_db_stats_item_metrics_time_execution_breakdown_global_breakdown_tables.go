@@ -19,11 +19,14 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreak
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables Time taken by all queries per operation in tables (milliseconds)
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables struct {
-	Agent   *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent   `json:"agent,omitempty"`
-	Belongs *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs `json:"belongs,omitempty"`
-	Group   *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup   `json:"group,omitempty"`
-	Labels  *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels  `json:"labels,omitempty"`
+	Agent                *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent   `json:"agent,omitempty"`
+	Belongs              *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs `json:"belongs,omitempty"`
+	Group                *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup   `json:"group,omitempty"`
+	Labels               *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels  `json:"labels,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables object
 // This constructor will assign default values to properties that have it defined,
@@ -192,7 +195,36 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables) ToMa
 	if !IsNil(o.Labels) {
 		toSerialize["labels"] = o.Labels
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables := _WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables(varWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "agent")
+		delete(additionalProperties, "belongs")
+		delete(additionalProperties, "group")
+		delete(additionalProperties, "labels")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables struct {

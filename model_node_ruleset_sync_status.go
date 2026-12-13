@@ -22,8 +22,11 @@ type NodeRulesetSyncStatus struct {
 	// Node name
 	Name *string `json:"name,omitempty"`
 	// Whether the ruleset is synchronized or not
-	Synced *bool `json:"synced,omitempty"`
+	Synced               *bool `json:"synced,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeRulesetSyncStatus NodeRulesetSyncStatus
 
 // NewNodeRulesetSyncStatus instantiates a new NodeRulesetSyncStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -122,7 +125,34 @@ func (o NodeRulesetSyncStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Synced) {
 		toSerialize["synced"] = o.Synced
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeRulesetSyncStatus) UnmarshalJSON(data []byte) (err error) {
+	varNodeRulesetSyncStatus := _NodeRulesetSyncStatus{}
+
+	err = json.Unmarshal(data, &varNodeRulesetSyncStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeRulesetSyncStatus(varNodeRulesetSyncStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "synced")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeRulesetSyncStatus struct {

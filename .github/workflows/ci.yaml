@@ -1,0 +1,135 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  # wazuh-sync dispatches this on its PR branch: PRs opened with GITHUB_TOKEN
+  # don't trigger pull_request workflows. Runs still report on the PR's commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APIDIFF_VERSION: v0.0.0-20261211212107-2c960c75c82f
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then echo "Files need gofmt:"; echo "$unformatted"; exit 1; fi
+
+      - name: go mod tidy
+        run: go mod tidy && git diff --exit-code go.mod go.sum
+
+      - run: go build ./...
+      - run: go vet ./...
+      - run: go vet -tags integration ./integration/
+      - run: go test ./...
+
+  generated:
+    # The committed client must be exactly what the pipeline produces from the
+    # upstream spec for ./VERSION (no hand edits to generated files).
+    name: generated code is reproducible
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: scripts/generate.sh
+      - name: diff
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short; git diff | head -200
+            echo "::error::Generated code differs from scripts/generate.sh output. Fix scripts/patch-spec.sh or templates/, not generated files."
+            exit 1
+          fi
+
+  integration:
+    name: integration (real wazuh-manager)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: go-task/setup-task@v1
+      - run: task integration
+      - name: manager logs
+        if: failure()
+        run: docker logs wasabi-wazuh 2>&1 | tail -200 || true
+
+  apidiff:
+    name: apidiff (breaking change detection)
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go install golang.org/x/exp/cmd/apidiff@${APIDIFF_VERSION}
+
+      - name: find PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            echo "number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+            echo "base=origin/${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+          else
+            n=$(gh pr list --head "${GITHUB_REF_NAME}" --state open --json number --jq '.[0].number')
+            echo "number=${n}" >> "$GITHUB_OUTPUT"
+            echo "base=origin/master" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: apidiff
+        id: diff
+        run: |
+          set +e
+          scripts/apidiff.sh "$(git merge-base HEAD ${{ steps.pr.outputs.base }})" .build/apidiff.md
+          rc=$?
+          set -e
+          case $rc in
+            0) echo "breaking=false" >> "$GITHUB_OUTPUT" ;;
+            3) echo "breaking=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit $rc ;;
+          esac
+          cat .build/apidiff.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: label and comment
+        if: github.event.pull_request.head.repo.fork != true && steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.number }}
+        run: |
+          gh label create breaking --color B60205 --description "Incompatible Go API change" --force
+          if [ "${{ steps.diff.outputs.breaking }}" = true ]; then
+            gh pr edit "$PR" --add-label breaking
+          else
+            gh pr edit "$PR" --remove-label breaking || true
+          fi
+          { echo '<!-- wasabi-apidiff -->'; cat .build/apidiff.md; } > .build/comment.md
+          gh pr comment "$PR" --edit-last --body-file .build/comment.md 2>/dev/null \
+            || gh pr comment "$PR" --body-file .build/comment.md

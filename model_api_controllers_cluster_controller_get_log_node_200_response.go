@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetLogNode200Response{}
 // ApiControllersClusterControllerGetLogNode200Response struct for ApiControllersClusterControllerGetLogNode200Response
 type ApiControllersClusterControllerGetLogNode200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                    `json:"message,omitempty"`
-	Data    *AllItemsResponseWazuhLogs `json:"data,omitempty"`
+	Message              *string                    `json:"message,omitempty"`
+	Data                 *AllItemsResponseWazuhLogs `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetLogNode200Response ApiControllersClusterControllerGetLogNode200Response
 
 // NewApiControllersClusterControllerGetLogNode200Response instantiates a new ApiControllersClusterControllerGetLogNode200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetLogNode200Response) ToMap() (map[strin
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetLogNode200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetLogNode200Response := _ApiControllersClusterControllerGetLogNode200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetLogNode200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetLogNode200Response(varApiControllersClusterControllerGetLogNode200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetLogNode200Response struct {

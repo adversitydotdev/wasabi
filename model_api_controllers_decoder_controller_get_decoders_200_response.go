@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersDecoderControllerGetDecoders200Response{}
 // ApiControllersDecoderControllerGetDecoders200Response struct for ApiControllersDecoderControllerGetDecoders200Response
 type ApiControllersDecoderControllerGetDecoders200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                   `json:"message,omitempty"`
-	Data    *AllItemsResponseDecoders `json:"data,omitempty"`
+	Message              *string                   `json:"message,omitempty"`
+	Data                 *AllItemsResponseDecoders `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersDecoderControllerGetDecoders200Response ApiControllersDecoderControllerGetDecoders200Response
 
 // NewApiControllersDecoderControllerGetDecoders200Response instantiates a new ApiControllersDecoderControllerGetDecoders200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersDecoderControllerGetDecoders200Response) ToMap() (map[stri
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersDecoderControllerGetDecoders200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersDecoderControllerGetDecoders200Response := _ApiControllersDecoderControllerGetDecoders200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersDecoderControllerGetDecoders200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersDecoderControllerGetDecoders200Response(varApiControllersDecoderControllerGetDecoders200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersDecoderControllerGetDecoders200Response struct {

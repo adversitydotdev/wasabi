@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetNodesRulesetSyncStatus
 // ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response struct for ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
 type ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                                           `json:"message,omitempty"`
-	Data    *AllItemsResponseNodeRulesetSynchronizationStatus `json:"data,omitempty"`
+	Message              *string                                           `json:"message,omitempty"`
+	Data                 *AllItemsResponseNodeRulesetSynchronizationStatus `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
 
 // NewApiControllersClusterControllerGetNodesRulesetSyncStatus200Response instantiates a new ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response) ToM
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetNodesRulesetSyncStatus200Response := _ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetNodesRulesetSyncStatus200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response(varApiControllersClusterControllerGetNodesRulesetSyncStatus200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetNodesRulesetSyncStatus200Response struct {

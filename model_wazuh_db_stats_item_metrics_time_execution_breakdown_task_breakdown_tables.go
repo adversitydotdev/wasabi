@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdo
 
 // WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables Time taken by all queries per operation in tables (milliseconds)
 type WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables struct {
-	Tasks *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks `json:"tasks,omitempty"`
+	Tasks                *WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks `json:"tasks,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables
 
 // NewWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables instantiates a new WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables) ToMap(
 	if !IsNil(o.Tasks) {
 		toSerialize["tasks"] = o.Tasks
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables := _WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables(varWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tasks")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables struct {

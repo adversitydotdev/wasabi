@@ -11,7 +11,6 @@ API version: 4.12.0
 package api
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 )
@@ -21,9 +20,10 @@ var _ MappedNullable = &RequestError{}
 
 // RequestError struct for RequestError
 type RequestError struct {
-	Title  string `json:"title"`
-	Detail string `json:"detail"`
-	Error  *int32 `json:"error,omitempty"`
+	Title                string `json:"title"`
+	Detail               string `json:"detail"`
+	Error                *int32 `json:"error,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _RequestError RequestError
@@ -142,6 +142,11 @@ func (o RequestError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Error) {
 		toSerialize["error"] = o.Error
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
 }
 
@@ -170,15 +175,22 @@ func (o *RequestError) UnmarshalJSON(data []byte) (err error) {
 
 	varRequestError := _RequestError{}
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varRequestError)
+	err = json.Unmarshal(data, &varRequestError)
 
 	if err != nil {
 		return err
 	}
 
 	*o = RequestError(varRequestError)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "title")
+		delete(additionalProperties, "detail")
+		delete(additionalProperties, "error")
+		o.AdditionalProperties = additionalProperties
+	}
 
 	return err
 }

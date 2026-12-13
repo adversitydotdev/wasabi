@@ -26,8 +26,11 @@ type NodeHealthcheckNameInfoInfo struct {
 	// IP the node is using to communicate with other nodes in the cluster
 	Ip *string `json:"ip,omitempty"`
 	// Number of agents currently reporting to that node
-	TotalActiveAgents *int32 `json:"totalActiveAgents,omitempty"`
+	TotalActiveAgents    *int32 `json:"totalActiveAgents,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _NodeHealthcheckNameInfoInfo NodeHealthcheckNameInfoInfo
 
 // NewNodeHealthcheckNameInfoInfo instantiates a new NodeHealthcheckNameInfoInfo object
 // This constructor will assign default values to properties that have it defined,
@@ -196,7 +199,36 @@ func (o NodeHealthcheckNameInfoInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TotalActiveAgents) {
 		toSerialize["totalActiveAgents"] = o.TotalActiveAgents
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameInfoInfo) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameInfoInfo := _NodeHealthcheckNameInfoInfo{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameInfoInfo)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameInfoInfo(varNodeHealthcheckNameInfoInfo)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "ip")
+		delete(additionalProperties, "totalActiveAgents")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameInfoInfo struct {

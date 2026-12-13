@@ -23,8 +23,11 @@ type ScanIdTime struct {
 	// Scan ID
 	Id *int64 `json:"id,omitempty"`
 	// Date when the scan was performed
-	Time *time.Time `json:"time,omitempty"`
+	Time                 *time.Time `json:"time,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ScanIdTime ScanIdTime
 
 // NewScanIdTime instantiates a new ScanIdTime object
 // This constructor will assign default values to properties that have it defined,
@@ -123,7 +126,34 @@ func (o ScanIdTime) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ScanIdTime) UnmarshalJSON(data []byte) (err error) {
+	varScanIdTime := _ScanIdTime{}
+
+	err = json.Unmarshal(data, &varScanIdTime)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ScanIdTime(varScanIdTime)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "time")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableScanIdTime struct {

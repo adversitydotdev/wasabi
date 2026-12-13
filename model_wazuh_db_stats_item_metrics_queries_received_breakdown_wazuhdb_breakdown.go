@@ -19,8 +19,11 @@ var _ MappedNullable = &WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBr
 
 // WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown struct for WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown
 type WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown struct {
-	Db *WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdownDb `json:"db,omitempty"`
+	Db                   *WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdownDb `json:"db,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown
 
 // NewWazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown instantiates a new WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown object
 // This constructor will assign default values to properties that have it defined,
@@ -84,7 +87,33 @@ func (o WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown) ToMap()
 	if !IsNil(o.Db) {
 		toSerialize["db"] = o.Db
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown) UnmarshalJSON(data []byte) (err error) {
+	varWazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown := _WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown{}
+
+	err = json.Unmarshal(data, &varWazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown)
+
+	if err != nil {
+		return err
+	}
+
+	*o = WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown(varWazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "db")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableWazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown struct {

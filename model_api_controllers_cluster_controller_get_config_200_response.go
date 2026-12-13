@@ -20,9 +20,12 @@ var _ MappedNullable = &ApiControllersClusterControllerGetConfig200Response{}
 // ApiControllersClusterControllerGetConfig200Response struct for ApiControllersClusterControllerGetConfig200Response
 type ApiControllersClusterControllerGetConfig200Response struct {
 	// Human readable description to explain the result of the request
-	Message *string                 `json:"message,omitempty"`
-	Data    *ClusterLocalConfigData `json:"data,omitempty"`
+	Message              *string                 `json:"message,omitempty"`
+	Data                 *ClusterLocalConfigData `json:"data,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _ApiControllersClusterControllerGetConfig200Response ApiControllersClusterControllerGetConfig200Response
 
 // NewApiControllersClusterControllerGetConfig200Response instantiates a new ApiControllersClusterControllerGetConfig200Response object
 // This constructor will assign default values to properties that have it defined,
@@ -121,7 +124,34 @@ func (o ApiControllersClusterControllerGetConfig200Response) ToMap() (map[string
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *ApiControllersClusterControllerGetConfig200Response) UnmarshalJSON(data []byte) (err error) {
+	varApiControllersClusterControllerGetConfig200Response := _ApiControllersClusterControllerGetConfig200Response{}
+
+	err = json.Unmarshal(data, &varApiControllersClusterControllerGetConfig200Response)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ApiControllersClusterControllerGetConfig200Response(varApiControllersClusterControllerGetConfig200Response)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "message")
+		delete(additionalProperties, "data")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableApiControllersClusterControllerGetConfig200Response struct {

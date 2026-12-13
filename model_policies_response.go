@@ -22,9 +22,12 @@ type PoliciesResponse struct {
 	// Policy id
 	Id *int32 `json:"id,omitempty"`
 	// Policy name
-	Name   *string                 `json:"name,omitempty"`
-	Policy *PoliciesResponsePolicy `json:"policy,omitempty"`
+	Name                 *string                 `json:"name,omitempty"`
+	Policy               *PoliciesResponsePolicy `json:"policy,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _PoliciesResponse PoliciesResponse
 
 // NewPoliciesResponse instantiates a new PoliciesResponse object
 // This constructor will assign default values to properties that have it defined,
@@ -158,7 +161,35 @@ func (o PoliciesResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Policy) {
 		toSerialize["policy"] = o.Policy
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *PoliciesResponse) UnmarshalJSON(data []byte) (err error) {
+	varPoliciesResponse := _PoliciesResponse{}
+
+	err = json.Unmarshal(data, &varPoliciesResponse)
+
+	if err != nil {
+		return err
+	}
+
+	*o = PoliciesResponse(varPoliciesResponse)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "policy")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullablePoliciesResponse struct {

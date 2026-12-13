@@ -26,7 +26,10 @@ type NodeHealthcheckNameStatus struct {
 	LastSyncIntegrity      *NodeHealthcheckNameStatusLastSyncIntegrity  `json:"last_sync_integrity,omitempty"`
 	SyncAgentInfoFree      *bool                                        `json:"sync_agent_info_free,omitempty"`
 	SyncIntegrityFree      *bool                                        `json:"sync_integrity_free,omitempty"`
+	AdditionalProperties   map[string]interface{}
 }
+
+type _NodeHealthcheckNameStatus NodeHealthcheckNameStatus
 
 // NewNodeHealthcheckNameStatus instantiates a new NodeHealthcheckNameStatus object
 // This constructor will assign default values to properties that have it defined,
@@ -300,7 +303,39 @@ func (o NodeHealthcheckNameStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SyncIntegrityFree) {
 		toSerialize["sync_integrity_free"] = o.SyncIntegrityFree
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *NodeHealthcheckNameStatus) UnmarshalJSON(data []byte) (err error) {
+	varNodeHealthcheckNameStatus := _NodeHealthcheckNameStatus{}
+
+	err = json.Unmarshal(data, &varNodeHealthcheckNameStatus)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NodeHealthcheckNameStatus(varNodeHealthcheckNameStatus)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "last_keep_alive")
+		delete(additionalProperties, "last_sync_agentinfo")
+		delete(additionalProperties, "last_sync_agentgroup")
+		delete(additionalProperties, "last_sync_full_agentgroup")
+		delete(additionalProperties, "last_sync_integrity")
+		delete(additionalProperties, "sync_agent_info_free")
+		delete(additionalProperties, "sync_integrity_free")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableNodeHealthcheckNameStatus struct {

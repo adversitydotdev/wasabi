@@ -19,15 +19,18 @@ var _ MappedNullable = &AgentOs{}
 
 // AgentOs Agent OS information
 type AgentOs struct {
-	Major    *string `json:"major,omitempty"`
-	Name     *string `json:"name,omitempty"`
-	Uname    *string `json:"uname,omitempty"`
-	Platform *string `json:"platform,omitempty"`
-	Version  *string `json:"version,omitempty"`
-	Codename *string `json:"codename,omitempty"`
-	Arch     *string `json:"arch,omitempty"`
-	Minor    *string `json:"minor,omitempty"`
+	Major                *string `json:"major,omitempty"`
+	Name                 *string `json:"name,omitempty"`
+	Uname                *string `json:"uname,omitempty"`
+	Platform             *string `json:"platform,omitempty"`
+	Version              *string `json:"version,omitempty"`
+	Codename             *string `json:"codename,omitempty"`
+	Arch                 *string `json:"arch,omitempty"`
+	Minor                *string `json:"minor,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
+
+type _AgentOs AgentOs
 
 // NewAgentOs instantiates a new AgentOs object
 // This constructor will assign default values to properties that have it defined,
@@ -336,7 +339,40 @@ func (o AgentOs) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Minor) {
 		toSerialize["minor"] = o.Minor
 	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+
 	return toSerialize, nil
+}
+
+func (o *AgentOs) UnmarshalJSON(data []byte) (err error) {
+	varAgentOs := _AgentOs{}
+
+	err = json.Unmarshal(data, &varAgentOs)
+
+	if err != nil {
+		return err
+	}
+
+	*o = AgentOs(varAgentOs)
+
+	additionalProperties := make(map[string]interface{})
+
+	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "major")
+		delete(additionalProperties, "name")
+		delete(additionalProperties, "uname")
+		delete(additionalProperties, "platform")
+		delete(additionalProperties, "version")
+		delete(additionalProperties, "codename")
+		delete(additionalProperties, "arch")
+		delete(additionalProperties, "minor")
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return err
 }
 
 type NullableAgentOs struct {

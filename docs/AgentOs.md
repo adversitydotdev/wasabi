@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Major** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Uname** | Pointer to **string** |  | [optional] 
-**Platform** | Pointer to **string** |  | [optional] 
-**Version** | Pointer to **string** |  | [optional] 
-**Codename** | Pointer to **string** |  | [optional] 
-**Arch** | Pointer to **string** |  | [optional] 
-**Minor** | Pointer to **string** |  | [optional] 
+**Major** | Pointer to **string** |  | [optional]
+**Name** | Pointer to **string** |  | [optional]
+**Uname** | Pointer to **string** |  | [optional]
+**Platform** | Pointer to **string** |  | [optional]
+**Version** | Pointer to **string** |  | [optional]
+**Codename** | Pointer to **string** |  | [optional]
+**Arch** | Pointer to **string** |  | [optional]
+**Minor** | Pointer to **string** |  | [optional]
 
 ## Methods
 

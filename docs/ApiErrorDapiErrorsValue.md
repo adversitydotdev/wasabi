@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Error** | Pointer to **string** |  | [optional] 
-**Logfile** | Pointer to **string** |  | [optional] 
+**Error** | Pointer to **string** |  | [optional]
+**Logfile** | Pointer to **string** |  | [optional]
 
 ## Methods
 

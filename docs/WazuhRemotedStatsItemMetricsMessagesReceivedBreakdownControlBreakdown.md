@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Keepalive** | Pointer to **int32** | Keepalive messages from agents | [optional] 
-**Request** | Pointer to **int32** | Request messages (for example, WPK responses) from agents | [optional] 
-**Shutdown** | Pointer to **int32** | Shutdown messages from agents | [optional] 
-**Startup** | Pointer to **int32** | Startup messages from agents | [optional] 
+**Keepalive** | Pointer to **int32** | Keepalive messages from agents | [optional]
+**Request** | Pointer to **int32** | Request messages (for example, WPK responses) from agents | [optional]
+**Shutdown** | Pointer to **int32** | Shutdown messages from agents | [optional]
+**Startup** | Pointer to **int32** | Startup messages from agents | [optional]
 
 ## Methods
 

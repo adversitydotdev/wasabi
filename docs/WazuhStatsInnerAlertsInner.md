@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sigid** | Pointer to **int32** | Rule ID that matched the event | [optional] 
-**Level** | Pointer to **int32** | Alert level | [optional] 
-**Times** | Pointer to **int32** | Number of times the alert was raised during the specified hour | [optional] 
+**Sigid** | Pointer to **int32** | Rule ID that matched the event | [optional]
+**Level** | Pointer to **int32** | Alert level | [optional]
+**Times** | Pointer to **int32** | Number of times the alert was raised during the specified hour | [optional]
 
 ## Methods
 

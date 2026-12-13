@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Hardware** | Pointer to **int32** |  | [optional] 
-**Hotfix** | Pointer to **int32** |  | [optional] 
-**Netaddr** | Pointer to **int32** |  | [optional] 
-**Netinfo** | Pointer to **int32** |  | [optional] 
-**Netproto** | Pointer to **int32** |  | [optional] 
-**Osinfo** | Pointer to **int32** |  | [optional] 
-**Package** | Pointer to **int32** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Process** | Pointer to **int32** |  | [optional] 
+**Hardware** | Pointer to **int32** |  | [optional]
+**Hotfix** | Pointer to **int32** |  | [optional]
+**Netaddr** | Pointer to **int32** |  | [optional]
+**Netinfo** | Pointer to **int32** |  | [optional]
+**Netproto** | Pointer to **int32** |  | [optional]
+**Osinfo** | Pointer to **int32** |  | [optional]
+**Package** | Pointer to **int32** |  | [optional]
+**Port** | Pointer to **int32** |  | [optional]
+**Process** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

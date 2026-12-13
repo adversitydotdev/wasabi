@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedItems** | Pointer to [**[]GroupConfiguration**](GroupConfiguration.md) |  | [optional] 
-**TotalAffectedItems** | Pointer to **int32** |  | [optional] 
+**AffectedItems** | Pointer to [**[]GroupConfiguration**](GroupConfiguration.md) |  | [optional]
+**TotalAffectedItems** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

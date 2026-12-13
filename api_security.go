@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,18 +16,17 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // SecurityAPIService SecurityAPI service
 type SecurityAPIService service
 
 type ApiApiControllersSecurityControllerAddPolicyRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	pretty          *bool
 	waitForComplete *bool
 	policiesRequest *PoliciesRequest
 }
@@ -58,24 +57,25 @@ ApiControllersSecurityControllerAddPolicy Add policy
 
 Add a new policy, all fields need to be specified
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerAddPolicyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerAddPolicyRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicy(ctx context.Context) ApiApiControllersSecurityControllerAddPolicyRequest {
 	return ApiApiControllersSecurityControllerAddPolicyRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetPolicies200Response
+//
+//	@return ApiControllersSecurityControllerGetPolicies200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r ApiApiControllersSecurityControllerAddPolicyRequest) (*ApiControllersSecurityControllerGetPolicies200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetPolicies200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetPolicies200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerAddPolicy")
@@ -149,8 +149,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -160,8 +160,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -171,8 +171,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -182,8 +182,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -193,8 +193,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -204,8 +204,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -215,8 +215,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -234,11 +234,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddPolicyExecute(r 
 }
 
 type ApiApiControllersSecurityControllerAddRoleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	pretty          *bool
 	waitForComplete *bool
-	rolesRequest *RolesRequest
+	rolesRequest    *RolesRequest
 }
 
 // Show results in human-readable format
@@ -267,24 +267,25 @@ ApiControllersSecurityControllerAddRole Add role
 
 Add a new role, all fields need to be specified
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerAddRoleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerAddRoleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddRole(ctx context.Context) ApiApiControllersSecurityControllerAddRoleRequest {
 	return ApiApiControllersSecurityControllerAddRoleRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r ApiApiControllersSecurityControllerAddRoleRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerAddRole")
@@ -358,8 +359,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -369,8 +370,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -380,8 +381,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -391,8 +392,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -402,8 +403,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -413,8 +414,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -424,8 +425,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -443,10 +444,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRoleExecute(r Ap
 }
 
 type ApiApiControllersSecurityControllerAddRuleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
-	waitForComplete *bool
+	ctx                  context.Context
+	ApiService           *SecurityAPIService
+	pretty               *bool
+	waitForComplete      *bool
 	securityRulesRequest *SecurityRulesRequest
 }
 
@@ -476,24 +477,25 @@ ApiControllersSecurityControllerAddRule Add security rule
 
 Add a new security rule
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerAddRuleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerAddRuleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddRule(ctx context.Context) ApiApiControllersSecurityControllerAddRuleRequest {
 	return ApiApiControllersSecurityControllerAddRuleRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r ApiApiControllersSecurityControllerAddRuleRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerAddRule")
@@ -567,8 +569,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -578,8 +580,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -589,8 +591,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -600,8 +602,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -611,8 +613,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -622,8 +624,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -633,8 +635,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -652,10 +654,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerAddRuleExecute(r Ap
 }
 
 type ApiApiControllersSecurityControllerCreateUserRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
-	waitForComplete *bool
+	ctx                                               context.Context
+	ApiService                                        *SecurityAPIService
+	pretty                                            *bool
+	waitForComplete                                   *bool
 	apiControllersSecurityControllerCreateUserRequest *ApiControllersSecurityControllerCreateUserRequest
 }
 
@@ -685,24 +687,25 @@ ApiControllersSecurityControllerCreateUser Add user
 
 Add a new API user to the system
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerCreateUserRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerCreateUserRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUser(ctx context.Context) ApiApiControllersSecurityControllerCreateUserRequest {
 	return ApiApiControllersSecurityControllerCreateUserRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerCreateUser200Response
+//
+//	@return ApiControllersSecurityControllerCreateUser200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r ApiApiControllersSecurityControllerCreateUserRequest) (*ApiControllersSecurityControllerCreateUser200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerCreateUser200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerCreateUser200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerCreateUser")
@@ -776,8 +779,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -787,8 +790,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -798,8 +801,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -809,8 +812,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -820,8 +823,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -831,8 +834,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -850,9 +853,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerCreateUserExecute(r
 }
 
 type ApiApiControllersSecurityControllerDeleteSecurityConfigRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -877,24 +880,25 @@ ApiControllersSecurityControllerDeleteSecurityConfig Restore default security co
 
 Replaces the security configuration with the original one
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerDeleteSecurityConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerDeleteSecurityConfigRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfig(ctx context.Context) ApiApiControllersSecurityControllerDeleteSecurityConfigRequest {
 	return ApiApiControllersSecurityControllerDeleteSecurityConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
+//
+//	@return map[string]interface{}
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfigExecute(r ApiApiControllersSecurityControllerDeleteSecurityConfigRequest) (map[string]interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerDeleteSecurityConfig")
@@ -966,8 +970,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -977,8 +981,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -988,8 +992,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -999,8 +1003,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1018,10 +1022,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteSecurityConfi
 }
 
 type ApiApiControllersSecurityControllerDeleteUsersRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	userIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1052,24 +1056,25 @@ ApiControllersSecurityControllerDeleteUsers Delete users
 
 Delete a list of users by specifying their IDs
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerDeleteUsersRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerDeleteUsersRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsers(ctx context.Context) ApiApiControllersSecurityControllerDeleteUsersRequest {
 	return ApiApiControllersSecurityControllerDeleteUsersRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerDeleteUsers200Response
+//
+//	@return ApiControllersSecurityControllerDeleteUsers200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(r ApiApiControllersSecurityControllerDeleteUsersRequest) (*ApiControllersSecurityControllerDeleteUsers200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerDeleteUsers200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerDeleteUsers200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerDeleteUsers")
@@ -1155,8 +1160,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1166,8 +1171,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1177,8 +1182,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -1188,8 +1193,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1199,8 +1204,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1218,9 +1223,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeleteUsersExecute(
 }
 
 type ApiApiControllersSecurityControllerDeprecatedLoginUserRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	raw *bool
+	raw        *bool
 }
 
 // Format response in plain text
@@ -1238,27 +1243,29 @@ ApiControllersSecurityControllerDeprecatedLoginUser Login
 
 This method should be called to get an API token. This token will expire after auth_token_exp_timeout seconds (default: 900). This value can be changed using PUT /security/config
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerDeprecatedLoginUserRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerDeprecatedLoginUserRequest
 
 Deprecated
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser(ctx context.Context) ApiApiControllersSecurityControllerDeprecatedLoginUserRequest {
 	return ApiApiControllersSecurityControllerDeprecatedLoginUserRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerDeprecatedLoginUser200Response
+//
+//	@return ApiControllersSecurityControllerDeprecatedLoginUser200Response
+//
 // Deprecated
 func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUserExecute(r ApiApiControllersSecurityControllerDeprecatedLoginUserRequest) (*ApiControllersSecurityControllerDeprecatedLoginUser200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerDeprecatedLoginUser200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerDeprecatedLoginUser200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerDeprecatedLoginUser")
@@ -1321,8 +1328,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1332,8 +1339,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1343,8 +1350,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1354,8 +1361,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1373,11 +1380,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerDeprecatedLoginUser
 }
 
 type ApiApiControllersSecurityControllerEditRunAsRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userId string
-	allowRunAs *bool
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	userId          string
+	allowRunAs      *bool
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1408,26 +1415,27 @@ ApiControllersSecurityControllerEditRunAs Enable/Disable run_as
 
 Modify a user's allow_run_as flag by specifying their ID
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param userId User ID
- @return ApiApiControllersSecurityControllerEditRunAsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param userId User ID
+	@return ApiApiControllersSecurityControllerEditRunAsRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAs(ctx context.Context, userId string) ApiApiControllersSecurityControllerEditRunAsRequest {
 	return ApiApiControllersSecurityControllerEditRunAsRequest{
 		ApiService: a,
-		ctx: ctx,
-		userId: userId,
+		ctx:        ctx,
+		userId:     userId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerEditRunAs200Response
+//
+//	@return ApiControllersSecurityControllerEditRunAs200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r ApiApiControllersSecurityControllerEditRunAsRequest) (*ApiControllersSecurityControllerEditRunAs200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerEditRunAs200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerEditRunAs200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerEditRunAs")
@@ -1506,8 +1514,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1517,8 +1525,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1528,8 +1536,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -1539,8 +1547,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1550,8 +1558,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1569,18 +1577,18 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerEditRunAsExecute(r 
 }
 
 type ApiApiControllersSecurityControllerGetPoliciesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	policyIds *[]string
-	limit *int32
-	offset *int32
-	pretty *bool
-	search *string
-	select_ *[]string
-	sort *string
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	policyIds       *[]string
+	limit           *int32
+	offset          *int32
+	pretty          *bool
+	search          *string
+	select_         *[]string
+	sort            *string
 	waitForComplete *bool
-	q *string
-	distinct *bool
+	q               *string
+	distinct        *bool
 }
 
 // List of policy IDs
@@ -1589,7 +1597,7 @@ func (r ApiApiControllersSecurityControllerGetPoliciesRequest) PolicyIds(policyI
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersSecurityControllerGetPoliciesRequest) Limit(limit int32) ApiApiControllersSecurityControllerGetPoliciesRequest {
 	r.limit = &limit
 	return r
@@ -1652,24 +1660,25 @@ ApiControllersSecurityControllerGetPolicies List policies
 
 Get all policies in the system, including the administrator policy
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetPoliciesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetPoliciesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetPolicies(ctx context.Context) ApiApiControllersSecurityControllerGetPoliciesRequest {
 	return ApiApiControllersSecurityControllerGetPoliciesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetPolicies200Response
+//
+//	@return ApiControllersSecurityControllerGetPolicies200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(r ApiApiControllersSecurityControllerGetPoliciesRequest) (*ApiControllersSecurityControllerGetPolicies200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetPolicies200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetPolicies200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetPolicies")
@@ -1790,8 +1799,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1801,8 +1810,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1812,8 +1821,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1823,8 +1832,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1834,8 +1843,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1853,10 +1862,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetPoliciesExecute(
 }
 
 type ApiApiControllersSecurityControllerGetRbacActionsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	endpoint *string
-	pretty *bool
+	endpoint   *string
+	pretty     *bool
 }
 
 // Look for the RBAC actions which are related to the specified endpoint
@@ -1880,24 +1889,25 @@ ApiControllersSecurityControllerGetRbacActions List RBAC actions
 
 Get all RBAC actions, including the potential related resources and endpoints.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetRbacActionsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetRbacActionsRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActions(ctx context.Context) ApiApiControllersSecurityControllerGetRbacActionsRequest {
 	return ApiApiControllersSecurityControllerGetRbacActionsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRbacActions200Response
+//
+//	@return ApiControllersSecurityControllerGetRbacActions200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecute(r ApiApiControllersSecurityControllerGetRbacActionsRequest) (*ApiControllersSecurityControllerGetRbacActions200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRbacActions200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRbacActions200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetRbacActions")
@@ -1966,8 +1976,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1977,8 +1987,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1988,8 +1998,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1999,8 +2009,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2010,8 +2020,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2029,10 +2039,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacActionsExecu
 }
 
 type ApiApiControllersSecurityControllerGetRbacResourcesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	resource *string
-	pretty *bool
+	resource   *string
+	pretty     *bool
 }
 
 // List of current RBAC&#39;s resources.
@@ -2056,24 +2066,25 @@ ApiControllersSecurityControllerGetRbacResources List RBAC resources
 
 This method should be called to get all current defined RBAC resources.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetRbacResourcesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetRbacResourcesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResources(ctx context.Context) ApiApiControllersSecurityControllerGetRbacResourcesRequest {
 	return ApiApiControllersSecurityControllerGetRbacResourcesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRbacActions200Response
+//
+//	@return ApiControllersSecurityControllerGetRbacActions200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExecute(r ApiApiControllersSecurityControllerGetRbacResourcesRequest) (*ApiControllersSecurityControllerGetRbacActions200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRbacActions200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRbacActions200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetRbacResources")
@@ -2142,8 +2153,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2153,8 +2164,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2164,8 +2175,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2175,8 +2186,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2186,8 +2197,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2205,18 +2216,18 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRbacResourcesExe
 }
 
 type ApiApiControllersSecurityControllerGetRolesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleIds *[]string
-	limit *int32
-	offset *int32
-	pretty *bool
-	search *string
-	select_ *[]string
-	sort *string
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleIds         *[]string
+	limit           *int32
+	offset          *int32
+	pretty          *bool
+	search          *string
+	select_         *[]string
+	sort            *string
 	waitForComplete *bool
-	q *string
-	distinct *bool
+	q               *string
+	distinct        *bool
 }
 
 // List of role IDs (separated by comma)
@@ -2225,7 +2236,7 @@ func (r ApiApiControllersSecurityControllerGetRolesRequest) RoleIds(roleIds []st
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersSecurityControllerGetRolesRequest) Limit(limit int32) ApiApiControllersSecurityControllerGetRolesRequest {
 	r.limit = &limit
 	return r
@@ -2288,24 +2299,25 @@ ApiControllersSecurityControllerGetRoles List roles
 
 For a specific list, indicate the ids separated by commas. Example: ?role_ids=1,2,3
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetRolesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetRolesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRoles(ctx context.Context) ApiApiControllersSecurityControllerGetRolesRequest {
 	return ApiApiControllersSecurityControllerGetRolesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r ApiApiControllersSecurityControllerGetRolesRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetRoles")
@@ -2426,8 +2438,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2437,8 +2449,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2448,8 +2460,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2459,8 +2471,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2470,8 +2482,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2489,18 +2501,18 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRolesExecute(r A
 }
 
 type ApiApiControllersSecurityControllerGetRulesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	ruleIds *[]string
-	limit *int32
-	offset *int32
-	pretty *bool
-	search *string
-	select_ *[]string
-	sort *string
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	ruleIds         *[]string
+	limit           *int32
+	offset          *int32
+	pretty          *bool
+	search          *string
+	select_         *[]string
+	sort            *string
 	waitForComplete *bool
-	q *string
-	distinct *bool
+	q               *string
+	distinct        *bool
 }
 
 // List of rule IDs (separated by comma)
@@ -2509,7 +2521,7 @@ func (r ApiApiControllersSecurityControllerGetRulesRequest) RuleIds(ruleIds []st
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersSecurityControllerGetRulesRequest) Limit(limit int32) ApiApiControllersSecurityControllerGetRulesRequest {
 	r.limit = &limit
 	return r
@@ -2572,24 +2584,25 @@ ApiControllersSecurityControllerGetRules List security rules
 
 Get a list of security rules from the system or all of them. These rules must be mapped with roles to obtain certain access privileges. For a specific list, indicate the ids separated by commas. Example: ?rule_ids=1,2,3
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetRulesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetRulesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRules(ctx context.Context) ApiApiControllersSecurityControllerGetRulesRequest {
 	return ApiApiControllersSecurityControllerGetRulesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r ApiApiControllersSecurityControllerGetRulesRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetRules")
@@ -2710,8 +2723,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2721,8 +2734,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2732,8 +2745,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2743,8 +2756,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2754,8 +2767,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2773,9 +2786,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetRulesExecute(r A
 }
 
 type ApiApiControllersSecurityControllerGetSecurityConfigRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2800,24 +2813,25 @@ ApiControllersSecurityControllerGetSecurityConfig Get security config
 
 Return the security configuration in JSON format
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetSecurityConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetSecurityConfigRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfig(ctx context.Context) ApiApiControllersSecurityControllerGetSecurityConfigRequest {
 	return ApiApiControllersSecurityControllerGetSecurityConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigExecute(r ApiApiControllersSecurityControllerGetSecurityConfigRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetSecurityConfig")
@@ -2889,8 +2903,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2900,8 +2914,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2911,8 +2925,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2922,8 +2936,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2933,8 +2947,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2952,9 +2966,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetSecurityConfigEx
 }
 
 type ApiApiControllersSecurityControllerGetUserMeRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2979,24 +2993,25 @@ ApiControllersSecurityControllerGetUserMe Get current user info
 
 Get the information of the current user
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetUserMeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetUserMeRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMe(ctx context.Context) ApiApiControllersSecurityControllerGetUserMeRequest {
 	return ApiApiControllersSecurityControllerGetUserMeRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetUserMe200Response
+//
+//	@return ApiControllersSecurityControllerGetUserMe200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r ApiApiControllersSecurityControllerGetUserMeRequest) (*ApiControllersSecurityControllerGetUserMe200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetUserMe200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetUserMe200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetUserMe")
@@ -3068,8 +3083,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3079,8 +3094,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3090,8 +3105,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3101,8 +3116,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3112,8 +3127,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3131,9 +3146,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMeExecute(r 
 }
 
 type ApiApiControllersSecurityControllerGetUserMePoliciesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	pretty *bool
+	pretty     *bool
 }
 
 // Show results in human-readable format
@@ -3151,24 +3166,25 @@ ApiControllersSecurityControllerGetUserMePolicies Get current user processed pol
 
 Get the processed policies information for the current user
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetUserMePoliciesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetUserMePoliciesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePolicies(ctx context.Context) ApiApiControllersSecurityControllerGetUserMePoliciesRequest {
 	return ApiApiControllersSecurityControllerGetUserMePoliciesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesExecute(r ApiApiControllersSecurityControllerGetUserMePoliciesRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetUserMePolicies")
@@ -3234,8 +3250,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3245,8 +3261,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3256,8 +3272,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3267,8 +3283,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3286,18 +3302,18 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUserMePoliciesEx
 }
 
 type ApiApiControllersSecurityControllerGetUsersRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userIds *[]string
-	limit *int32
-	offset *int32
-	pretty *bool
-	search *string
-	select_ *[]string
-	sort *string
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	userIds         *[]string
+	limit           *int32
+	offset          *int32
+	pretty          *bool
+	search          *string
+	select_         *[]string
+	sort            *string
 	waitForComplete *bool
-	q *string
-	distinct *bool
+	q               *string
+	distinct        *bool
 }
 
 // List of user IDs (separated by comma)
@@ -3306,7 +3322,7 @@ func (r ApiApiControllersSecurityControllerGetUsersRequest) UserIds(userIds []st
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersSecurityControllerGetUsersRequest) Limit(limit int32) ApiApiControllersSecurityControllerGetUsersRequest {
 	r.limit = &limit
 	return r
@@ -3369,24 +3385,25 @@ ApiControllersSecurityControllerGetUsers List users
 
 Get the information of a specified user
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerGetUsersRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerGetUsersRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsers(ctx context.Context) ApiApiControllersSecurityControllerGetUsersRequest {
 	return ApiApiControllersSecurityControllerGetUsersRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetUsers200Response
+//
+//	@return ApiControllersSecurityControllerGetUsers200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r ApiApiControllersSecurityControllerGetUsersRequest) (*ApiControllersSecurityControllerGetUsers200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetUsers200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetUsers200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerGetUsers")
@@ -3507,8 +3524,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3518,8 +3535,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3529,8 +3546,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3540,8 +3557,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3551,8 +3568,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3570,9 +3587,9 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerGetUsersExecute(r A
 }
 
 type ApiApiControllersSecurityControllerLoginUserRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	raw *bool
+	raw        *bool
 }
 
 // Format response in plain text
@@ -3590,24 +3607,25 @@ ApiControllersSecurityControllerLoginUser Login
 
 This method should be called to get an API token. This token will expire after auth_token_exp_timeout seconds (default: 900). This value can be changed using PUT /security/config
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerLoginUserRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerLoginUserRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUser(ctx context.Context) ApiApiControllersSecurityControllerLoginUserRequest {
 	return ApiApiControllersSecurityControllerLoginUserRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerDeprecatedLoginUser200Response
+//
+//	@return ApiControllersSecurityControllerDeprecatedLoginUser200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r ApiApiControllersSecurityControllerLoginUserRequest) (*ApiControllersSecurityControllerDeprecatedLoginUser200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerDeprecatedLoginUser200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerDeprecatedLoginUser200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerLoginUser")
@@ -3670,8 +3688,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3681,8 +3699,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3692,8 +3710,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3703,8 +3721,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3722,7 +3740,7 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLoginUserExecute(r 
 }
 
 type ApiApiControllersSecurityControllerLogoutUserRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
 }
 
@@ -3735,24 +3753,25 @@ ApiControllersSecurityControllerLogoutUser Logout current user
 
 This method should be called to invalidate all the current user's tokens
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerLogoutUserRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerLogoutUserRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUser(ctx context.Context) ApiApiControllersSecurityControllerLogoutUserRequest {
 	return ApiApiControllersSecurityControllerLogoutUserRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r ApiApiControllersSecurityControllerLogoutUserRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerLogoutUser")
@@ -3812,8 +3831,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3823,8 +3842,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3834,8 +3853,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3845,8 +3864,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3856,8 +3875,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3875,10 +3894,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerLogoutUserExecute(r
 }
 
 type ApiApiControllersSecurityControllerPutSecurityConfigRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	pretty *bool
-	waitForComplete *bool
+	ctx                   context.Context
+	ApiService            *SecurityAPIService
+	pretty                *bool
+	waitForComplete       *bool
 	securityConfiguration *SecurityConfiguration
 }
 
@@ -3908,24 +3927,25 @@ ApiControllersSecurityControllerPutSecurityConfig Update security config
 
 Update the security configuration with the data contained in the API request
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerPutSecurityConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerPutSecurityConfigRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfig(ctx context.Context) ApiApiControllersSecurityControllerPutSecurityConfigRequest {
 	return ApiApiControllersSecurityControllerPutSecurityConfigRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
+//
+//	@return map[string]interface{}
 func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigExecute(r ApiApiControllersSecurityControllerPutSecurityConfigRequest) (map[string]interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerPutSecurityConfig")
@@ -3999,8 +4019,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4010,8 +4030,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4021,8 +4041,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -4032,8 +4052,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -4043,8 +4063,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4054,8 +4074,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4073,10 +4093,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerPutSecurityConfigEx
 }
 
 type ApiApiControllersSecurityControllerRemovePoliciesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	policyIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	policyIds       *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4107,24 +4127,25 @@ ApiControllersSecurityControllerRemovePolicies Delete policies
 
 Delete a list of policies or all policies in the system, roles linked to policies are not going to be removed
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerRemovePoliciesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerRemovePoliciesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePolicies(ctx context.Context) ApiApiControllersSecurityControllerRemovePoliciesRequest {
 	return ApiApiControllersSecurityControllerRemovePoliciesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetPolicies200Response
+//
+//	@return ApiControllersSecurityControllerGetPolicies200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecute(r ApiApiControllersSecurityControllerRemovePoliciesRequest) (*ApiControllersSecurityControllerGetPolicies200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetPolicies200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetPolicies200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemovePolicies")
@@ -4210,8 +4231,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4221,8 +4242,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4232,8 +4253,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4243,8 +4264,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4254,8 +4275,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4273,11 +4294,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemovePoliciesExecu
 }
 
 type ApiApiControllersSecurityControllerRemoveRolePolicyRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleId string
-	policyIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleId          string
+	policyIds       *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4308,26 +4329,27 @@ ApiControllersSecurityControllerRemoveRolePolicy Remove policies from role
 
 Delete a specified relation role-policy
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param roleId Specify a role ID
- @return ApiApiControllersSecurityControllerRemoveRolePolicyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param roleId Specify a role ID
+	@return ApiApiControllersSecurityControllerRemoveRolePolicyRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicy(ctx context.Context, roleId string) ApiApiControllersSecurityControllerRemoveRolePolicyRequest {
 	return ApiApiControllersSecurityControllerRemoveRolePolicyRequest{
 		ApiService: a,
-		ctx: ctx,
-		roleId: roleId,
+		ctx:        ctx,
+		roleId:     roleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExecute(r ApiApiControllersSecurityControllerRemoveRolePolicyRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemoveRolePolicy")
@@ -4414,8 +4436,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4425,8 +4447,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4436,8 +4458,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4447,8 +4469,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4458,8 +4480,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4477,11 +4499,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolePolicyExe
 }
 
 type ApiApiControllersSecurityControllerRemoveRoleRuleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleId string
-	ruleIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleId          string
+	ruleIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4512,26 +4534,27 @@ ApiControllersSecurityControllerRemoveRoleRule Remove security rules from role
 
 Delete a specific role-rule relation
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param roleId Specify a role ID
- @return ApiApiControllersSecurityControllerRemoveRoleRuleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param roleId Specify a role ID
+	@return ApiApiControllersSecurityControllerRemoveRoleRuleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRule(ctx context.Context, roleId string) ApiApiControllersSecurityControllerRemoveRoleRuleRequest {
 	return ApiApiControllersSecurityControllerRemoveRoleRuleRequest{
 		ApiService: a,
-		ctx: ctx,
-		roleId: roleId,
+		ctx:        ctx,
+		roleId:     roleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecute(r ApiApiControllersSecurityControllerRemoveRoleRuleRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemoveRoleRule")
@@ -4618,8 +4641,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4629,8 +4652,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4640,8 +4663,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4651,8 +4674,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4662,8 +4685,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4681,10 +4704,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoleRuleExecu
 }
 
 type ApiApiControllersSecurityControllerRemoveRolesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4715,24 +4738,25 @@ ApiControllersSecurityControllerRemoveRoles Delete roles
 
 Policies linked to roles are not going to be removed
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerRemoveRolesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerRemoveRolesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRoles(ctx context.Context) ApiApiControllersSecurityControllerRemoveRolesRequest {
 	return ApiApiControllersSecurityControllerRemoveRolesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(r ApiApiControllersSecurityControllerRemoveRolesRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemoveRoles")
@@ -4818,8 +4842,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4829,8 +4853,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4840,8 +4864,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4851,8 +4875,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4862,8 +4886,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4881,10 +4905,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRolesExecute(
 }
 
 type ApiApiControllersSecurityControllerRemoveRulesRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	ruleIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	ruleIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4915,24 +4939,25 @@ ApiControllersSecurityControllerRemoveRules Delete security rules
 
 Delete a list of security rules or all security rules in the system, roles linked to rules are not going to be deleted
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerRemoveRulesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerRemoveRulesRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRules(ctx context.Context) ApiApiControllersSecurityControllerRemoveRulesRequest {
 	return ApiApiControllersSecurityControllerRemoveRulesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(r ApiApiControllersSecurityControllerRemoveRulesRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemoveRules")
@@ -5018,8 +5043,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5029,8 +5054,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5040,8 +5065,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5051,8 +5076,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5062,8 +5087,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5081,11 +5106,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveRulesExecute(
 }
 
 type ApiApiControllersSecurityControllerRemoveUserRoleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userId string
-	roleIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	userId          string
+	roleIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -5116,26 +5141,27 @@ ApiControllersSecurityControllerRemoveUserRole Remove roles from user
 
 Delete a specified relation user-roles
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param userId User ID
- @return ApiApiControllersSecurityControllerRemoveUserRoleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param userId User ID
+	@return ApiApiControllersSecurityControllerRemoveUserRoleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRole(ctx context.Context, userId string) ApiApiControllersSecurityControllerRemoveUserRoleRequest {
 	return ApiApiControllersSecurityControllerRemoveUserRoleRequest{
 		ApiService: a,
-		ctx: ctx,
-		userId: userId,
+		ctx:        ctx,
+		userId:     userId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerSetUserRole200Response
+//
+//	@return ApiControllersSecurityControllerSetUserRole200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecute(r ApiApiControllersSecurityControllerRemoveUserRoleRequest) (*ApiControllersSecurityControllerSetUserRole200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerSetUserRole200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerSetUserRole200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRemoveUserRole")
@@ -5222,8 +5248,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5233,8 +5259,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5244,8 +5270,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5255,8 +5281,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5266,8 +5292,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5285,7 +5311,7 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRemoveUserRoleExecu
 }
 
 type ApiApiControllersSecurityControllerRevokeAllTokensRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
 }
 
@@ -5298,24 +5324,25 @@ ApiControllersSecurityControllerRevokeAllTokens Revoke JWT tokens
 
 This method should be called to revoke all active JWT tokens
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerRevokeAllTokensRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerRevokeAllTokensRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokens(ctx context.Context) ApiApiControllersSecurityControllerRevokeAllTokensRequest {
 	return ApiApiControllersSecurityControllerRevokeAllTokensRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
+//
+//	@return map[string]interface{}
 func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExecute(r ApiApiControllersSecurityControllerRevokeAllTokensRequest) (map[string]interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRevokeAllTokens")
@@ -5375,8 +5402,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5386,8 +5413,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5397,8 +5424,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5408,8 +5435,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5419,8 +5446,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5438,10 +5465,10 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRevokeAllTokensExec
 }
 
 type ApiApiControllersSecurityControllerRunAsLoginRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *SecurityAPIService
-	raw *bool
-	body *map[string]interface{}
+	raw        *bool
+	body       *map[string]interface{}
 }
 
 // Format response in plain text
@@ -5464,24 +5491,25 @@ ApiControllersSecurityControllerRunAsLogin Login auth_context
 
 This method should be called to get an API token using an authorization context body. This token will expire after auth_token_exp_timeout seconds (default: 900). This value can be changed using PUT /security/config
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersSecurityControllerRunAsLoginRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersSecurityControllerRunAsLoginRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLogin(ctx context.Context) ApiApiControllersSecurityControllerRunAsLoginRequest {
 	return ApiApiControllersSecurityControllerRunAsLoginRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerRunAsLogin200Response
+//
+//	@return ApiControllersSecurityControllerRunAsLogin200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r ApiApiControllersSecurityControllerRunAsLoginRequest) (*ApiControllersSecurityControllerRunAsLogin200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerRunAsLogin200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerRunAsLogin200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerRunAsLogin")
@@ -5546,8 +5574,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5557,8 +5585,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5568,8 +5596,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5579,8 +5607,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -5590,8 +5618,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5601,8 +5629,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5620,12 +5648,12 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerRunAsLoginExecute(r
 }
 
 type ApiApiControllersSecurityControllerSetRolePolicyRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleId string
-	policyIds *[]string
-	position *int32
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleId          string
+	policyIds       *[]string
+	position        *int32
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -5662,26 +5690,27 @@ ApiControllersSecurityControllerSetRolePolicy Add policies to role
 
 Create a specified relation role-policy, one role may have multiples policies
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param roleId Specify a role ID
- @return ApiApiControllersSecurityControllerSetRolePolicyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param roleId Specify a role ID
+	@return ApiApiControllersSecurityControllerSetRolePolicyRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicy(ctx context.Context, roleId string) ApiApiControllersSecurityControllerSetRolePolicyRequest {
 	return ApiApiControllersSecurityControllerSetRolePolicyRequest{
 		ApiService: a,
-		ctx: ctx,
-		roleId: roleId,
+		ctx:        ctx,
+		roleId:     roleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecute(r ApiApiControllersSecurityControllerSetRolePolicyRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerSetRolePolicy")
@@ -5771,8 +5800,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5782,8 +5811,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5793,8 +5822,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5804,8 +5833,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5815,8 +5844,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5834,11 +5863,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRolePolicyExecut
 }
 
 type ApiApiControllersSecurityControllerSetRoleRuleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleId string
-	ruleIds *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	roleId          string
+	ruleIds         *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -5869,26 +5898,27 @@ ApiControllersSecurityControllerSetRoleRule Add security rules to role
 
 Create a specific role-rule relation. One role may have multiple security rules
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param roleId Specify a role ID
- @return ApiApiControllersSecurityControllerSetRoleRuleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param roleId Specify a role ID
+	@return ApiApiControllersSecurityControllerSetRoleRuleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRule(ctx context.Context, roleId string) ApiApiControllersSecurityControllerSetRoleRuleRequest {
 	return ApiApiControllersSecurityControllerSetRoleRuleRequest{
 		ApiService: a,
-		ctx: ctx,
-		roleId: roleId,
+		ctx:        ctx,
+		roleId:     roleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(r ApiApiControllersSecurityControllerSetRoleRuleRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerSetRoleRule")
@@ -5975,8 +6005,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5986,8 +6016,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5997,8 +6027,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6008,8 +6038,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6019,8 +6049,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6038,12 +6068,12 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetRoleRuleExecute(
 }
 
 type ApiApiControllersSecurityControllerSetUserRoleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userId string
-	roleIds *[]string
-	position *int32
-	pretty *bool
+	ctx             context.Context
+	ApiService      *SecurityAPIService
+	userId          string
+	roleIds         *[]string
+	position        *int32
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -6080,26 +6110,27 @@ ApiControllersSecurityControllerSetUserRole Add roles to user
 
 Create a specified relation role-policy, one user may have multiples roles
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param userId User ID
- @return ApiApiControllersSecurityControllerSetUserRoleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param userId User ID
+	@return ApiApiControllersSecurityControllerSetUserRoleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRole(ctx context.Context, userId string) ApiApiControllersSecurityControllerSetUserRoleRequest {
 	return ApiApiControllersSecurityControllerSetUserRoleRequest{
 		ApiService: a,
-		ctx: ctx,
-		userId: userId,
+		ctx:        ctx,
+		userId:     userId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerSetUserRole200Response
+//
+//	@return ApiControllersSecurityControllerSetUserRole200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(r ApiApiControllersSecurityControllerSetUserRoleRequest) (*ApiControllersSecurityControllerSetUserRole200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerSetUserRole200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerSetUserRole200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerSetUserRole")
@@ -6189,8 +6220,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6200,8 +6231,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6211,8 +6242,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6222,8 +6253,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6233,8 +6264,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6252,11 +6283,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerSetUserRoleExecute(
 }
 
 type ApiApiControllersSecurityControllerUpdatePolicyRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	policyId string
-	pretty *bool
-	waitForComplete *bool
+	ctx                       context.Context
+	ApiService                *SecurityAPIService
+	policyId                  string
+	pretty                    *bool
+	waitForComplete           *bool
 	policiesRequestNoRequired *PoliciesRequestNoRequired
 }
 
@@ -6286,26 +6317,27 @@ ApiControllersSecurityControllerUpdatePolicy Update policy
 
 Modify a policy, at least one property must be indicated
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param policyId Specify a policy id
- @return ApiApiControllersSecurityControllerUpdatePolicyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param policyId Specify a policy id
+	@return ApiApiControllersSecurityControllerUpdatePolicyRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicy(ctx context.Context, policyId string) ApiApiControllersSecurityControllerUpdatePolicyRequest {
 	return ApiApiControllersSecurityControllerUpdatePolicyRequest{
 		ApiService: a,
-		ctx: ctx,
-		policyId: policyId,
+		ctx:        ctx,
+		policyId:   policyId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetPolicies200Response
+//
+//	@return ApiControllersSecurityControllerGetPolicies200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute(r ApiApiControllersSecurityControllerUpdatePolicyRequest) (*ApiControllersSecurityControllerGetPolicies200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetPolicies200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetPolicies200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerUpdatePolicy")
@@ -6380,8 +6412,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6391,8 +6423,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6402,8 +6434,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6413,8 +6445,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -6424,8 +6456,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -6435,8 +6467,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6446,8 +6478,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6465,11 +6497,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdatePolicyExecute
 }
 
 type ApiApiControllersSecurityControllerUpdateRoleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	roleId string
-	pretty *bool
-	waitForComplete *bool
+	ctx                    context.Context
+	ApiService             *SecurityAPIService
+	roleId                 string
+	pretty                 *bool
+	waitForComplete        *bool
 	rolesRequestNoRequired *RolesRequestNoRequired
 }
 
@@ -6499,26 +6531,27 @@ ApiControllersSecurityControllerUpdateRole Update role
 
 Modify a role, cannot modify associated policies in this endpoint, at least one property must be indicated
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param roleId Specify a role ID
- @return ApiApiControllersSecurityControllerUpdateRoleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param roleId Specify a role ID
+	@return ApiApiControllersSecurityControllerUpdateRoleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRole(ctx context.Context, roleId string) ApiApiControllersSecurityControllerUpdateRoleRequest {
 	return ApiApiControllersSecurityControllerUpdateRoleRequest{
 		ApiService: a,
-		ctx: ctx,
-		roleId: roleId,
+		ctx:        ctx,
+		roleId:     roleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerGetRoles200Response
+//
+//	@return ApiControllersSecurityControllerGetRoles200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r ApiApiControllersSecurityControllerUpdateRoleRequest) (*ApiControllersSecurityControllerGetRoles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerGetRoles200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerGetRoles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerUpdateRole")
@@ -6593,8 +6626,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6604,8 +6637,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6615,8 +6648,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6626,8 +6659,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -6637,8 +6670,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -6648,8 +6681,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6659,8 +6692,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6678,11 +6711,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRoleExecute(r
 }
 
 type ApiApiControllersSecurityControllerUpdateRuleRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	ruleId string
-	pretty *bool
-	waitForComplete *bool
+	ctx                            context.Context
+	ApiService                     *SecurityAPIService
+	ruleId                         string
+	pretty                         *bool
+	waitForComplete                *bool
 	securityRulesRequestNoRequired *SecurityRulesRequestNoRequired
 }
 
@@ -6712,26 +6745,27 @@ ApiControllersSecurityControllerUpdateRule Update security rule
 
 Modify a security rule by specifying its ID
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param ruleId Specify a rule ID
- @return ApiApiControllersSecurityControllerUpdateRuleRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param ruleId Specify a rule ID
+	@return ApiApiControllersSecurityControllerUpdateRuleRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRule(ctx context.Context, ruleId string) ApiApiControllersSecurityControllerUpdateRuleRequest {
 	return ApiApiControllersSecurityControllerUpdateRuleRequest{
 		ApiService: a,
-		ctx: ctx,
-		ruleId: ruleId,
+		ctx:        ctx,
+		ruleId:     ruleId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerUpdateRule200Response
+//
+//	@return ApiControllersSecurityControllerUpdateRule200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r ApiApiControllersSecurityControllerUpdateRuleRequest) (*ApiControllersSecurityControllerUpdateRule200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerUpdateRule200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerUpdateRule200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerUpdateRule")
@@ -6806,8 +6840,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6817,8 +6851,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6828,8 +6862,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -6839,8 +6873,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -6850,8 +6884,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6861,8 +6895,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6880,11 +6914,11 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateRuleExecute(r
 }
 
 type ApiApiControllersSecurityControllerUpdateUserRequest struct {
-	ctx context.Context
-	ApiService *SecurityAPIService
-	userId string
-	pretty *bool
-	waitForComplete *bool
+	ctx                                               context.Context
+	ApiService                                        *SecurityAPIService
+	userId                                            string
+	pretty                                            *bool
+	waitForComplete                                   *bool
 	apiControllersSecurityControllerUpdateUserRequest *ApiControllersSecurityControllerUpdateUserRequest
 }
 
@@ -6914,26 +6948,27 @@ ApiControllersSecurityControllerUpdateUser Update users
 
 Modify a user's password by specifying their ID
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param userId User ID
- @return ApiApiControllersSecurityControllerUpdateUserRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param userId User ID
+	@return ApiApiControllersSecurityControllerUpdateUserRequest
 */
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUser(ctx context.Context, userId string) ApiApiControllersSecurityControllerUpdateUserRequest {
 	return ApiApiControllersSecurityControllerUpdateUserRequest{
 		ApiService: a,
-		ctx: ctx,
-		userId: userId,
+		ctx:        ctx,
+		userId:     userId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersSecurityControllerUpdateUser200Response
+//
+//	@return ApiControllersSecurityControllerUpdateUser200Response
 func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r ApiApiControllersSecurityControllerUpdateUserRequest) (*ApiControllersSecurityControllerUpdateUser200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersSecurityControllerUpdateUser200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersSecurityControllerUpdateUser200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityAPIService.ApiControllersSecurityControllerUpdateUser")
@@ -7008,8 +7043,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -7019,8 +7054,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -7030,8 +7065,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -7041,8 +7076,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -7052,8 +7087,8 @@ func (a *SecurityAPIService) ApiControllersSecurityControllerUpdateUserExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sun** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Mon** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Tue** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Wed** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Thu** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Fri** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
-**Sat** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional] 
+**Sun** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Mon** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Tue** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Wed** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Thu** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Fri** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
+**Sat** | Pointer to [**WazuhHourlyStats**](WazuhHourlyStats.md) |  | [optional]
 
 ## Methods
 

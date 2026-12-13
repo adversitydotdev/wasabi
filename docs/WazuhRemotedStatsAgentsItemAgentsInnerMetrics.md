@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Messages** | Pointer to [**WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages**](WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages.md) |  | [optional] 
+**Messages** | Pointer to [**WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages**](WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages.md) |  | [optional]
 
 ## Methods
 

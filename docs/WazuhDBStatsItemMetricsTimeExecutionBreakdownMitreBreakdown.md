@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Db** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb**](WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb.md) |  | [optional] 
+**Db** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb**](WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb.md) |  | [optional]
 
 ## Methods
 

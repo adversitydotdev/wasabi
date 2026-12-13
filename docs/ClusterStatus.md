@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ClusterStatusData**](ClusterStatusData.md) |  | [optional] 
+**Data** | Pointer to [**ClusterStatusData**](ClusterStatusData.md) |  | [optional]
 
 ## Methods
 

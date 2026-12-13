@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alerts** | Pointer to **int32** | Alerts written in alerts log file (this agent) | [optional] 
-**Archives** | Pointer to **int32** | Alerts written in archives log file (this agent) | [optional] 
-**Firewall** | Pointer to **int32** | Alerts written in firewall log file (this agent) | [optional] 
+**Alerts** | Pointer to **int32** | Alerts written in alerts log file (this agent) | [optional]
+**Archives** | Pointer to **int32** | Alerts written in archives log file (this agent) | [optional]
+**Firewall** | Pointer to **int32** | Alerts written in firewall log file (this agent) | [optional]
 
 ## Methods
 

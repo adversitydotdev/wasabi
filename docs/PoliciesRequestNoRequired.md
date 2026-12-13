@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Policy name | [optional] 
-**Policy** | Pointer to [**PoliciesRequestPolicy**](PoliciesRequestPolicy.md) |  | [optional] 
+**Name** | Pointer to **string** | Policy name | [optional]
+**Policy** | Pointer to [**PoliciesRequestPolicy**](PoliciesRequestPolicy.md) |  | [optional]
 
 ## Methods
 

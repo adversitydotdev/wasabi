@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Size** | Pointer to **int32** | Archives messages queue size | [optional] 
-**Usage** | Pointer to **int32** | Current usage of the archives queue (percentage) | [optional] 
+**Size** | Pointer to **int32** | Archives messages queue size | [optional]
+**Usage** | Pointer to **int32** | Current usage of the archives queue (percentage) | [optional]
 
 ## Methods
 

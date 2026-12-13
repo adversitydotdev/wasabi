@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Token** | Pointer to **string** |  | [optional] 
+**Token** | Pointer to **string** |  | [optional]
 
 ## Methods
 

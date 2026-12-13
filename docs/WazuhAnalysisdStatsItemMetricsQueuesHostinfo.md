@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Size** | Pointer to **int32** | Hostinfo messages queue size | [optional] 
-**Usage** | Pointer to **int32** | Current usage of the hostinfo queue (percentage) | [optional] 
+**Size** | Pointer to **int32** | Hostinfo messages queue size | [optional]
+**Usage** | Pointer to **int32** | Current usage of the hostinfo queue (percentage) | [optional]
 
 ## Methods
 

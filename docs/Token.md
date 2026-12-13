@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Token** | Pointer to **string** | User&#39;s JWT token | [optional] 
+**Token** | Pointer to **string** | User&#39;s JWT token | [optional]
 
 ## Methods
 

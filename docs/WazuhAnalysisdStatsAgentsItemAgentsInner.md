@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Uptime** | Pointer to **time.Time** | When the count of the metrics started | [optional] 
-**Id** | Pointer to **int32** | Agent ID | [optional] 
-**Metrics** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics.md) |  | [optional] 
+**Uptime** | Pointer to **time.Time** | When the count of the metrics started | [optional]
+**Id** | Pointer to **int32** | Agent ID | [optional]
+**Metrics** | Pointer to [**WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics**](WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics.md) |  | [optional]
 
 ## Methods
 

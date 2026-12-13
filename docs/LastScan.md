@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**End** | Pointer to **NullableTime** | Date when the latest scan finished. If it is in progress, or no scans have been run, null will be returned | [optional] 
-**Start** | Pointer to **NullableTime** | Date when the latest scan started. If no scans have been run, null will be returned | [optional] 
+**End** | Pointer to **NullableTime** | Date when the latest scan finished. If it is in progress, or no scans have been run, null will be returned | [optional]
+**Start** | Pointer to **NullableTime** | Date when the latest scan started. If no scans have been run, null will be returned | [optional]
 
 ## Methods
 

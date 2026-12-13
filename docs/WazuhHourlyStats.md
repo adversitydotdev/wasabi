@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Averages** | Pointer to **[]int32** | Array containing the number of alerts for every hour | [optional] 
-**Interactions** | Pointer to **int32** |  | [optional] 
+**Averages** | Pointer to **[]int32** | Array containing the number of alerts for every hour | [optional]
+**Interactions** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alerts** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesAlerts**](WazuhAnalysisdStatsItemMetricsQueuesAlerts.md) |  | [optional] 
-**Archives** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesArchives**](WazuhAnalysisdStatsItemMetricsQueuesArchives.md) |  | [optional] 
-**Dbsync** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesDbsync**](WazuhAnalysisdStatsItemMetricsQueuesDbsync.md) |  | [optional] 
-**Eventchannel** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesEventchannel**](WazuhAnalysisdStatsItemMetricsQueuesEventchannel.md) |  | [optional] 
-**Firewall** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesFirewall**](WazuhAnalysisdStatsItemMetricsQueuesFirewall.md) |  | [optional] 
-**Fts** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesFts**](WazuhAnalysisdStatsItemMetricsQueuesFts.md) |  | [optional] 
-**Hostinfo** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesHostinfo**](WazuhAnalysisdStatsItemMetricsQueuesHostinfo.md) |  | [optional] 
-**Others** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesOthers**](WazuhAnalysisdStatsItemMetricsQueuesOthers.md) |  | [optional] 
-**Processed** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesProcessed**](WazuhAnalysisdStatsItemMetricsQueuesProcessed.md) |  | [optional] 
-**Rootcheck** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesRootcheck**](WazuhAnalysisdStatsItemMetricsQueuesRootcheck.md) |  | [optional] 
-**Sca** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSca**](WazuhAnalysisdStatsItemMetricsQueuesSca.md) |  | [optional] 
-**Stats** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesStats**](WazuhAnalysisdStatsItemMetricsQueuesStats.md) |  | [optional] 
-**Syscheck** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSyscheck**](WazuhAnalysisdStatsItemMetricsQueuesSyscheck.md) |  | [optional] 
-**Syscollector** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSyscollector**](WazuhAnalysisdStatsItemMetricsQueuesSyscollector.md) |  | [optional] 
-**Upgrade** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesUpgrade**](WazuhAnalysisdStatsItemMetricsQueuesUpgrade.md) |  | [optional] 
+**Alerts** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesAlerts**](WazuhAnalysisdStatsItemMetricsQueuesAlerts.md) |  | [optional]
+**Archives** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesArchives**](WazuhAnalysisdStatsItemMetricsQueuesArchives.md) |  | [optional]
+**Dbsync** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesDbsync**](WazuhAnalysisdStatsItemMetricsQueuesDbsync.md) |  | [optional]
+**Eventchannel** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesEventchannel**](WazuhAnalysisdStatsItemMetricsQueuesEventchannel.md) |  | [optional]
+**Firewall** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesFirewall**](WazuhAnalysisdStatsItemMetricsQueuesFirewall.md) |  | [optional]
+**Fts** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesFts**](WazuhAnalysisdStatsItemMetricsQueuesFts.md) |  | [optional]
+**Hostinfo** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesHostinfo**](WazuhAnalysisdStatsItemMetricsQueuesHostinfo.md) |  | [optional]
+**Others** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesOthers**](WazuhAnalysisdStatsItemMetricsQueuesOthers.md) |  | [optional]
+**Processed** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesProcessed**](WazuhAnalysisdStatsItemMetricsQueuesProcessed.md) |  | [optional]
+**Rootcheck** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesRootcheck**](WazuhAnalysisdStatsItemMetricsQueuesRootcheck.md) |  | [optional]
+**Sca** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSca**](WazuhAnalysisdStatsItemMetricsQueuesSca.md) |  | [optional]
+**Stats** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesStats**](WazuhAnalysisdStatsItemMetricsQueuesStats.md) |  | [optional]
+**Syscheck** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSyscheck**](WazuhAnalysisdStatsItemMetricsQueuesSyscheck.md) |  | [optional]
+**Syscollector** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesSyscollector**](WazuhAnalysisdStatsItemMetricsQueuesSyscollector.md) |  | [optional]
+**Upgrade** | Pointer to [**WazuhAnalysisdStatsItemMetricsQueuesUpgrade**](WazuhAnalysisdStatsItemMetricsQueuesUpgrade.md) |  | [optional]
 
 ## Methods
 

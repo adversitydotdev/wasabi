@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | Agent ID | [optional] 
-**Key** | Pointer to **string** | Key to use when communicating with the manager. The agent must have the same key on its &#x60;client.keys&#x60; file | [optional] 
-**Name** | **string** | Agent name | 
-**Ip** | Pointer to **string** | If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY | [optional] 
-**Force** | Pointer to [**AgentInsertForce**](AgentInsertForce.md) |  | [optional] 
+**Id** | Pointer to **string** | Agent ID | [optional]
+**Key** | Pointer to **string** | Key to use when communicating with the manager. The agent must have the same key on its &#x60;client.keys&#x60; file | [optional]
+**Name** | **string** | Agent name |
+**Ip** | Pointer to **string** | If this is not included, the API will get the IP automatically. Allowed values: IP, IP/NET, ANY | [optional]
+**Force** | Pointer to [**AgentInsertForce**](AgentInsertForce.md) |  | [optional]
 
 ## Methods
 

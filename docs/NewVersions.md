@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LastCheckDate** | Pointer to **string** | Datetime of the last query to the CTI service | [optional] 
-**CurrentVersion** | Pointer to **string** | Current version in the format vX.Y.Z | [optional] 
-**UpdateCheck** | Pointer to **bool** | Flag that indicates if the service is enabled | [optional] 
-**LastAvailableMajor** | Pointer to [**NewVersionsLastAvailableMajor**](NewVersionsLastAvailableMajor.md) |  | [optional] 
-**LastAvailableMinor** | Pointer to [**NewVersionsLastAvailableMinor**](NewVersionsLastAvailableMinor.md) |  | [optional] 
-**LastAvailablePatch** | Pointer to [**NewVersionsLastAvailablePatch**](NewVersionsLastAvailablePatch.md) |  | [optional] 
-**Uuid** | Pointer to **string** | Identifier of the Wazuh instance | [optional] 
+**LastCheckDate** | Pointer to **string** | Datetime of the last query to the CTI service | [optional]
+**CurrentVersion** | Pointer to **string** | Current version in the format vX.Y.Z | [optional]
+**UpdateCheck** | Pointer to **bool** | Flag that indicates if the service is enabled | [optional]
+**LastAvailableMajor** | Pointer to [**NewVersionsLastAvailableMajor**](NewVersionsLastAvailableMajor.md) |  | [optional]
+**LastAvailableMinor** | Pointer to [**NewVersionsLastAvailableMinor**](NewVersionsLastAvailableMinor.md) |  | [optional]
+**LastAvailablePatch** | Pointer to [**NewVersionsLastAvailablePatch**](NewVersionsLastAvailablePatch.md) |  | [optional]
+**Uuid** | Pointer to **string** | Identifier of the Wazuh instance | [optional]
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Queries** | Pointer to [**WazuhDBStatsItemMetricsQueries**](WazuhDBStatsItemMetricsQueries.md) |  | [optional] 
-**Time** | Pointer to [**WazuhDBStatsItemMetricsTime**](WazuhDBStatsItemMetricsTime.md) |  | [optional] 
+**Queries** | Pointer to [**WazuhDBStatsItemMetricsQueries**](WazuhDBStatsItemMetricsQueries.md) |  | [optional]
+**Time** | Pointer to [**WazuhDBStatsItemMetricsTime**](WazuhDBStatsItemMetricsTime.md) |  | [optional]
 
 ## Methods
 

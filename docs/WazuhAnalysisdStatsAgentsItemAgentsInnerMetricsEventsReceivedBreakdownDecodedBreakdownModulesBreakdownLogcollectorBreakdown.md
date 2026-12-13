@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector (this agent) | [optional] 
-**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector (this agent) | [optional] 
-**Macos** | Pointer to **int32** | MacOS events collected by logcollector (this agent) | [optional] 
-**Others** | Pointer to **int32** | Other events collected by logcollector (this agent) | [optional] 
+**Eventchannel** | Pointer to **int32** | EventChannel events collected by logcollector (this agent) | [optional]
+**Eventlog** | Pointer to **int32** | EventLog events collected by logcollector (this agent) | [optional]
+**Macos** | Pointer to **int32** | MacOS events collected by logcollector (this agent) | [optional]
+**Others** | Pointer to **int32** | Other events collected by logcollector (this agent) | [optional]
 
 ## Methods
 

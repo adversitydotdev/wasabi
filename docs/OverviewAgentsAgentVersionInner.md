@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | Pointer to **int32** |  | [optional] 
-**Version** | Pointer to **string** |  | [optional] 
+**Count** | Pointer to **int32** |  | [optional]
+**Version** | Pointer to **string** |  | [optional]
 
 ## Methods
 

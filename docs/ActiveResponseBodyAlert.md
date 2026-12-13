@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to **map[string]interface{}** | Alert data depending on the active response command executed | [optional] 
+**Data** | Pointer to **map[string]interface{}** | Alert data depending on the active response command executed | [optional]
 
 ## Methods
 

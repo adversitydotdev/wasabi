@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**BasicInfo**](BasicInfo.md) |  | [optional] 
+**Data** | Pointer to [**BasicInfo**](BasicInfo.md) |  | [optional]
 
 ## Methods
 

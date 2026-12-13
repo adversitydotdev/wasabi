@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filters** | [**GroupConfigurationFilters**](GroupConfigurationFilters.md) |  | 
-**Config** | **map[string]interface{}** | Group configuration. The fields on this object depend on the actual group configuration | 
+**Filters** | [**GroupConfigurationFilters**](GroupConfigurationFilters.md) |  |
+**Config** | **map[string]interface{}** | Group configuration. The fields on this object depend on the actual group configuration |
 
 ## Methods
 

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Error** | [**map[string]SimpleApiErrorErrorValue**](SimpleApiErrorErrorValue.md) |  | 
-**Id** | Pointer to [**[]SimpleApiErrorIdInner**](SimpleApiErrorIdInner.md) |  | [optional] 
+**Error** | [**map[string]SimpleApiErrorErrorValue**](SimpleApiErrorErrorValue.md) |  |
+**Id** | Pointer to [**[]SimpleApiErrorIdInner**](SimpleApiErrorIdInner.md) |  | [optional]
 
 ## Methods
 

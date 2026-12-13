@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Processed** | Pointer to **int32** | Total processed events (analyzed by rules) | [optional] 
-**Received** | Pointer to **int32** | Total received events from agents and local modules | [optional] 
-**ReceivedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown.md) |  | [optional] 
-**WrittenBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown**](WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown.md) |  | [optional] 
+**Processed** | Pointer to **int32** | Total processed events (analyzed by rules) | [optional]
+**Received** | Pointer to **int32** | Total received events from agents and local modules | [optional]
+**ReceivedBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown**](WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown.md) |  | [optional]
+**WrittenBreakdown** | Pointer to [**WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown**](WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown.md) |  | [optional]
 
 ## Methods
 

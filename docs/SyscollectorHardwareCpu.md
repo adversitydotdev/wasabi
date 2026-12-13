@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cores** | Pointer to **int32** | Number of cores the CPU has | [optional] 
-**Mhz** | Pointer to **float32** | Mhz the CPU has | [optional] 
-**Name** | Pointer to **string** | CPU name | [optional] 
+**Cores** | Pointer to **int32** | Number of cores the CPU has | [optional]
+**Mhz** | Pointer to **float32** | Mhz the CPU has | [optional]
+**Name** | Pointer to **string** | CPU name | [optional]
 
 ## Methods
 

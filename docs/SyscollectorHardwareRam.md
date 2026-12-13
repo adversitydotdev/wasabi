@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Free** | Pointer to **int32** | Current free RAM memory | [optional] 
-**Total** | Pointer to **int32** | Total RAM memory | [optional] 
-**Usage** | Pointer to **int32** | RAM memory currently used | [optional] 
+**Free** | Pointer to **int32** | Current free RAM memory | [optional]
+**Total** | Pointer to **int32** | Total RAM memory | [optional]
+**Usage** | Pointer to **int32** | RAM memory currently used | [optional]
 
 ## Methods
 

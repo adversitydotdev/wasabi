@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**All** | Pointer to **int32** |  | [optional] 
-**Critical** | Pointer to **int32** |  | [optional] 
-**Debug** | Pointer to **int32** |  | [optional] 
-**Error** | Pointer to **int32** |  | [optional] 
-**Info** | Pointer to **int32** |  | [optional] 
-**Warning** | Pointer to **int32** |  | [optional] 
+**All** | Pointer to **int32** |  | [optional]
+**Critical** | Pointer to **int32** |  | [optional]
+**Debug** | Pointer to **int32** |  | [optional]
+**Error** | Pointer to **int32** |  | [optional]
+**Info** | Pointer to **int32** |  | [optional]
+**Warning** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

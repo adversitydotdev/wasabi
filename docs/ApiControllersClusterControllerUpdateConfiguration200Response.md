@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Message** | Pointer to **string** | Confirmation message | [optional] 
+**Message** | Pointer to **string** | Confirmation message | [optional]
 
 ## Methods
 

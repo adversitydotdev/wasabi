@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MaxLoginAttempts** | Pointer to **int32** | Maximum number of login attempts in {block_time} seconds | [optional] 
-**BlockTime** | Pointer to **int32** | Blocking time for IPs that have exceeded {max_login_attempts}. Time counts from the first attempt | [optional] 
-**MaxRequestPerMinute** | Pointer to **int32** | Maximum number of requests allowed per minute | [optional] 
+**MaxLoginAttempts** | Pointer to **int32** | Maximum number of login attempts in {block_time} seconds | [optional]
+**BlockTime** | Pointer to **int32** | Blocking time for IPs that have exceeded {max_login_attempts}. Time counts from the first attempt | [optional]
+**MaxRequestPerMinute** | Pointer to **int32** | Maximum number of requests allowed per minute | [optional]
 
 ## Methods
 

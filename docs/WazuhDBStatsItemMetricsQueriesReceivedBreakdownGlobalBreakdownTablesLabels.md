@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GetLabels** | Pointer to **int32** |  | [optional] 
+**GetLabels** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

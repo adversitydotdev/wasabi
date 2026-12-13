@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Token** | Pointer to **string** | Token for the logtest session | [optional] 
-**LogFormat** | **string** | Allowed values: syslog, json, snort-full, squid, eventlog, eventchannel, audit, mysql_log, postgresql_log, nmapg, iis, command, full_command, djb-multilog, multi-line | 
-**Location** | **string** | Path string | 
-**Event** | **string** | Event to look for | 
+**Token** | Pointer to **string** | Token for the logtest session | [optional]
+**LogFormat** | **string** | Allowed values: syslog, json, snort-full, squid, eventlog, eventchannel, audit, mysql_log, postgresql_log, nmapg, iis, command, full_command, djb-multilog, multi-line |
+**Location** | **string** | Path string |
+**Event** | **string** | Event to look for |
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ApiControllersAgentControllerGetGroupConfig200ResponseData**](ApiControllersAgentControllerGetGroupConfig200ResponseData.md) |  | [optional] 
+**Data** | Pointer to [**ApiControllersAgentControllerGetGroupConfig200ResponseData**](ApiControllersAgentControllerGetGroupConfig200ResponseData.md) |  | [optional]
 
 ## Methods
 

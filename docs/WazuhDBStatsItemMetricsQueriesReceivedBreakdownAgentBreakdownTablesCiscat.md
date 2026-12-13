@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ciscat** | Pointer to **int32** |  | [optional] 
+**Ciscat** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

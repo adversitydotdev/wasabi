@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Decoder name | [optional] 
-**Position** | Pointer to **int32** | Position of this decoder in the decoder file. The parent decoder will have position 0, the following defined decoder will have position 1, and so on | [optional] 
-**Details** | Pointer to **map[string]interface{}** | Decoder definition fields | [optional] 
-**Filename** | Pointer to **string** | Name of the file | [optional] 
-**RelativeDirname** | Pointer to **string** | Folder path where the file is located. This path is relative to the Wazuh installation path | [optional] 
-**Status** | Pointer to **string** | Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration | [optional] 
+**Name** | Pointer to **string** | Decoder name | [optional]
+**Position** | Pointer to **int32** | Position of this decoder in the decoder file. The parent decoder will have position 0, the following defined decoder will have position 1, and so on | [optional]
+**Details** | Pointer to **map[string]interface{}** | Decoder definition fields | [optional]
+**Filename** | Pointer to **string** | Name of the file | [optional]
+**RelativeDirname** | Pointer to **string** | Folder path where the file is located. This path is relative to the Wazuh installation path | [optional]
+**Status** | Pointer to **string** | Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration | [optional]
 
 ## Methods
 

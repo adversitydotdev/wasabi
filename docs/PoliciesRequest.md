@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Policy name | 
-**Policy** | [**PoliciesRequestPolicy**](PoliciesRequestPolicy.md) |  | 
+**Name** | **string** | Policy name |
+**Policy** | [**PoliciesRequestPolicy**](PoliciesRequestPolicy.md) |  |
 
 ## Methods
 

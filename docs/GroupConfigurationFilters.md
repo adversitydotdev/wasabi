@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Os** | Pointer to **string** | OS family where the configuration is being applied | [optional] 
-**Name** | Pointer to **string** | The name of the agent where that configuration is being applied | [optional] 
-**Profile** | Pointer to **string** | Profile name. Any agent configured to use the defined profile may use the block | [optional] 
+**Os** | Pointer to **string** | OS family where the configuration is being applied | [optional]
+**Name** | Pointer to **string** | The name of the agent where that configuration is being applied | [optional]
+**Profile** | Pointer to **string** | Profile name. Any agent configured to use the defined profile may use the block | [optional]
 
 ## Methods
 

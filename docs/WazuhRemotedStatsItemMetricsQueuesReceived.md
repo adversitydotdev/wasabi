@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Size** | Pointer to **int32** | Received messages queue size | [optional] 
-**Usage** | Pointer to **int32** | Current usage of the received queue (count) | [optional] 
+**Size** | Pointer to **int32** | Received messages queue size | [optional]
+**Usage** | Pointer to **int32** | Current usage of the received queue (count) | [optional]
 
 ## Methods
 

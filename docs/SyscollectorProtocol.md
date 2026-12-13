@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dhcp** | Pointer to [**DHCPStatus**](DHCPStatus.md) |  | [optional] 
-**Gateway** | Pointer to **string** | Gateway IP | [optional] 
-**Iface** | Pointer to **string** | Network interface name | [optional] 
-**ScanId** | Pointer to **int64** | Scan ID | [optional] 
-**Type** | Pointer to **string** | Protocol of the interface data | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**Dhcp** | Pointer to [**DHCPStatus**](DHCPStatus.md) |  | [optional]
+**Gateway** | Pointer to **string** | Gateway IP | [optional]
+**Iface** | Pointer to **string** | Network interface name | [optional]
+**ScanId** | Pointer to **int64** | Scan ID | [optional]
+**Type** | Pointer to **string** | Protocol of the interface data | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Virustotal** | Pointer to **int32** | Events coming from VirusTotal integration | [optional] 
+**Virustotal** | Pointer to **int32** | Events coming from VirusTotal integration | [optional]
 
 ## Methods
 

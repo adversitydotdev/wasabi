@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DateStart** | Pointer to **string** |  | [optional] 
-**DateEnd** | Pointer to **string** |  | [optional] 
-**NSyncedChunks** | Pointer to **int32** |  | [optional] 
+**DateStart** | Pointer to **string** |  | [optional]
+**DateEnd** | Pointer to **string** |  | [optional]
+**NSyncedChunks** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

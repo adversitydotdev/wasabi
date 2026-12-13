@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | Pointer to **int32** |  | [optional] 
-**Active** | Pointer to **int32** |  | [optional] 
-**Disconnected** | Pointer to **int32** |  | [optional] 
-**NeverConnected** | Pointer to **int32** |  | [optional] 
-**Pending** | Pointer to **int32** |  | [optional] 
+**Total** | Pointer to **int32** |  | [optional]
+**Active** | Pointer to **int32** |  | [optional]
+**Disconnected** | Pointer to **int32** |  | [optional]
+**NeverConnected** | Pointer to **int32** |  | [optional]
+**Pending** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

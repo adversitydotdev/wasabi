@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to **int32** | Time taken by all agent queries (milliseconds) | [optional] 
-**AgentBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown.md) |  | [optional] 
-**Global** | Pointer to **int32** | Time taken by all global queries (milliseconds) | [optional] 
-**GlobalBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown.md) |  | [optional] 
-**Mitre** | Pointer to **int32** | Time taken by all mitre queries (milliseconds) | [optional] 
-**MitreBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown.md) |  | [optional] 
-**Task** | Pointer to **int32** | Time taken by all task queries (milliseconds) | [optional] 
-**TaskBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown.md) |  | [optional] 
-**Wazuhdb** | Pointer to **int32** | Time taken by all wazuhdb queries (milliseconds) | [optional] 
-**WazuhdbBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown.md) |  | [optional] 
+**Agent** | Pointer to **int32** | Time taken by all agent queries (milliseconds) | [optional]
+**AgentBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown.md) |  | [optional]
+**Global** | Pointer to **int32** | Time taken by all global queries (milliseconds) | [optional]
+**GlobalBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown.md) |  | [optional]
+**Mitre** | Pointer to **int32** | Time taken by all mitre queries (milliseconds) | [optional]
+**MitreBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown.md) |  | [optional]
+**Task** | Pointer to **int32** | Time taken by all task queries (milliseconds) | [optional]
+**TaskBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown.md) |  | [optional]
+**Wazuhdb** | Pointer to **int32** | Time taken by all wazuhdb queries (milliseconds) | [optional]
+**WazuhdbBreakdown** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown**](WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown.md) |  | [optional]
 
 ## Methods
 

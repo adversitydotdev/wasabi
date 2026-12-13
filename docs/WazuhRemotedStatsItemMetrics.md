@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Bytes** | Pointer to [**WazuhRemotedStatsItemMetricsBytes**](WazuhRemotedStatsItemMetricsBytes.md) |  | [optional] 
-**KeysReloadCount** | Pointer to **int32** | Number of times keys were reloaded into memory | [optional] 
-**Messages** | Pointer to [**WazuhRemotedStatsItemMetricsMessages**](WazuhRemotedStatsItemMetricsMessages.md) |  | [optional] 
-**Queues** | Pointer to [**WazuhRemotedStatsItemMetricsQueues**](WazuhRemotedStatsItemMetricsQueues.md) |  | [optional] 
-**TcpSessions** | Pointer to **int32** | Current active TCP sessions (agents) | [optional] 
+**Bytes** | Pointer to [**WazuhRemotedStatsItemMetricsBytes**](WazuhRemotedStatsItemMetricsBytes.md) |  | [optional]
+**KeysReloadCount** | Pointer to **int32** | Number of times keys were reloaded into memory | [optional]
+**Messages** | Pointer to [**WazuhRemotedStatsItemMetricsMessages**](WazuhRemotedStatsItemMetricsMessages.md) |  | [optional]
+**Queues** | Pointer to [**WazuhRemotedStatsItemMetricsQueues**](WazuhRemotedStatsItemMetricsQueues.md) |  | [optional]
+**TcpSessions** | Pointer to **int32** | Current active TCP sessions (agents) | [optional]
 
 ## Methods
 

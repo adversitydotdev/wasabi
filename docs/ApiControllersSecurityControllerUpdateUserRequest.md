@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Password** | Pointer to **string** |  | [optional] 
+**Password** | Pointer to **string** |  | [optional]
 
 ## Methods
 

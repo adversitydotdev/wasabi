@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | Pointer to **int32** | Number of agents belonging to that group | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**MergedSum** | Pointer to **string** | MD5 checksum of all group shared files merged in a single one (merged.mg) | [optional] 
-**ConfigSum** | Pointer to **string** | MD5 checksum of the group configuration file (agent.conf) | [optional] 
+**Count** | Pointer to **int32** | Number of agents belonging to that group | [optional]
+**Name** | Pointer to **string** |  | [optional]
+**MergedSum** | Pointer to **string** | MD5 checksum of all group shared files merged in a single one (merged.mg) | [optional]
+**ConfigSum** | Pointer to **string** | MD5 checksum of the group configuration file (agent.conf) | [optional]
 
 ## Methods
 

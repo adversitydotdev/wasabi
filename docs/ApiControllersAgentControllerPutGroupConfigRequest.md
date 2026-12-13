@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TmpFile** | Pointer to **string** | File to update | [optional] 
+**TmpFile** | Pointer to **string** | File to update | [optional]
 
 ## Methods
 

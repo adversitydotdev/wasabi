@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Role name | [optional] 
+**Name** | Pointer to **string** | Role name | [optional]
 
 ## Methods
 

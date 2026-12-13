@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeleteOld** | Pointer to **int32** |  | [optional] 
-**SetTimeout** | Pointer to **int32** |  | [optional] 
-**Upgrade** | Pointer to **int32** |  | [optional] 
-**UpgradeCancelTasks** | Pointer to **int32** |  | [optional] 
-**UpgradeCustom** | Pointer to **int32** |  | [optional] 
-**UpgradeGetStatus** | Pointer to **int32** |  | [optional] 
-**UpgradeResult** | Pointer to **int32** |  | [optional] 
-**UpgradeUpdateStatus** | Pointer to **int32** |  | [optional] 
+**DeleteOld** | Pointer to **int32** |  | [optional]
+**SetTimeout** | Pointer to **int32** |  | [optional]
+**Upgrade** | Pointer to **int32** |  | [optional]
+**UpgradeCancelTasks** | Pointer to **int32** |  | [optional]
+**UpgradeCustom** | Pointer to **int32** |  | [optional]
+**UpgradeGetStatus** | Pointer to **int32** |  | [optional]
+**UpgradeResult** | Pointer to **int32** |  | [optional]
+**UpgradeUpdateStatus** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

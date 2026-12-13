@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** | Cluster name | [optional] 
-**NodeName** | Pointer to **string** | Node name | [optional] 
-**NodeType** | Pointer to **string** | Node type | [optional] 
-**Key** | Pointer to **string** | Cluster key used to encrypt messages | [optional] 
-**Port** | Pointer to **int32** | Port used by the **master** node to communicate with workers | [optional] 
-**BindAddr** | Pointer to **string** | Network interface used by the **master** to listen to incoming connections | [optional] 
-**Nodes** | Pointer to **[]string** | List of cluster master nodes. This list is used by **worker** nodes to connect to the master | [optional] 
-**Hidden** | Pointer to **string** | Whether to hide the cluster information in the alerts | [optional] 
-**Disabled** | Pointer to **bool** | Whether the cluster is enabled or not | [optional] 
+**Name** | Pointer to **string** | Cluster name | [optional]
+**NodeName** | Pointer to **string** | Node name | [optional]
+**NodeType** | Pointer to **string** | Node type | [optional]
+**Key** | Pointer to **string** | Cluster key used to encrypt messages | [optional]
+**Port** | Pointer to **int32** | Port used by the **master** node to communicate with workers | [optional]
+**BindAddr** | Pointer to **string** | Network interface used by the **master** to listen to incoming connections | [optional]
+**Nodes** | Pointer to **[]string** | List of cluster master nodes. This list is used by **worker** nodes to connect to the master | [optional]
+**Hidden** | Pointer to **string** | Whether to hide the cluster information in the alerts | [optional]
+**Disabled** | Pointer to **bool** | Whether the cluster is enabled or not | [optional]
 
 ## Methods
 

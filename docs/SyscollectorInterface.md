@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mac** | Pointer to **string** | MAC Address of the network interface | [optional] 
-**Mtu** | Pointer to **int32** | Network interface&#39;s Maximum Transfer Unit | [optional] 
-**Name** | Pointer to **string** | Network interface name | [optional] 
-**Rx** | Pointer to [**NetworkInterfaceReceivedPackets**](NetworkInterfaceReceivedPackets.md) |  | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**State** | Pointer to **string** | Network interface state | [optional] 
-**Tx** | Pointer to [**NetworkInterfaceSentPackets**](NetworkInterfaceSentPackets.md) |  | [optional] 
-**Type** | Pointer to **string** | Network interface type | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**Mac** | Pointer to **string** | MAC Address of the network interface | [optional]
+**Mtu** | Pointer to **int32** | Network interface&#39;s Maximum Transfer Unit | [optional]
+**Name** | Pointer to **string** | Network interface name | [optional]
+**Rx** | Pointer to [**NetworkInterfaceReceivedPackets**](NetworkInterfaceReceivedPackets.md) |  | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**State** | Pointer to **string** | Network interface state | [optional]
+**Tx** | Pointer to [**NetworkInterfaceSentPackets**](NetworkInterfaceSentPackets.md) |  | [optional]
+**Type** | Pointer to **string** | Network interface type | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

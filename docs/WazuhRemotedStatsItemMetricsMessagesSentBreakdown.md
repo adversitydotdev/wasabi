@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ack** | Pointer to **int32** | ACK messages (response to keepalive, startup and shutdown) sent to agents | [optional] 
-**Ar** | Pointer to **int32** | Active response messages sent to agents | [optional] 
-**Discarded** | Pointer to **int32** | Messages discarded because the send queue was full | [optional] 
-**Request** | Pointer to **int32** | Request messages (for example, WPK chunks) sent to agents | [optional] 
-**Sca** | Pointer to **int32** | SCA messages sent to agents | [optional] 
-**Shared** | Pointer to **int32** | Shared configuration messages (merged.mg) sent to agents | [optional] 
+**Ack** | Pointer to **int32** | ACK messages (response to keepalive, startup and shutdown) sent to agents | [optional]
+**Ar** | Pointer to **int32** | Active response messages sent to agents | [optional]
+**Discarded** | Pointer to **int32** | Messages discarded because the send queue was full | [optional]
+**Request** | Pointer to **int32** | Request messages (for example, WPK chunks) sent to agents | [optional]
+**Sca** | Pointer to **int32** | SCA messages sent to agents | [optional]
+**Shared** | Pointer to **int32** | Shared configuration messages (merged.mg) sent to agents | [optional]
 
 ## Methods
 

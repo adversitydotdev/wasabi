@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Nodes** | [**[]OverviewAgentsNodesInner**](OverviewAgentsNodesInner.md) | Active nodes in the cluster | 
-**Groups** | [**[]AgentGroup**](AgentGroup.md) | Recount of the number of Wazuh agents group by Wazuh groups | 
-**AgentOs** | [**[]OverviewAgentsAgentOsInner**](OverviewAgentsAgentOsInner.md) | Recount of the number of Wazuh agents group by OS | 
-**AgentStatus** | [**AgentsSummaryStatus**](AgentsSummaryStatus.md) |  | 
-**AgentVersion** | [**[]OverviewAgentsAgentVersionInner**](OverviewAgentsAgentVersionInner.md) | Recount of the number of Wazuh agents group by version | 
-**LastRegisteredAgent** | [**[]Agent**](Agent.md) |  | 
+**Nodes** | [**[]OverviewAgentsNodesInner**](OverviewAgentsNodesInner.md) | Active nodes in the cluster |
+**Groups** | [**[]AgentGroup**](AgentGroup.md) | Recount of the number of Wazuh agents group by Wazuh groups |
+**AgentOs** | [**[]OverviewAgentsAgentOsInner**](OverviewAgentsAgentOsInner.md) | Recount of the number of Wazuh agents group by OS |
+**AgentStatus** | [**AgentsSummaryStatus**](AgentsSummaryStatus.md) |  |
+**AgentVersion** | [**[]OverviewAgentsAgentVersionInner**](OverviewAgentsAgentVersionInner.md) | Recount of the number of Wazuh agents group by version |
+**LastRegisteredAgent** | [**[]Agent**](Agent.md) |  |
 
 ## Methods
 

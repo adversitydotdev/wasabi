@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReceivedBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown**](WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown.md) |  | [optional] 
-**SentBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesSentBreakdown**](WazuhRemotedStatsItemMetricsMessagesSentBreakdown.md) |  | [optional] 
+**ReceivedBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown**](WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown.md) |  | [optional]
+**SentBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesSentBreakdown**](WazuhRemotedStatsItemMetricsMessagesSentBreakdown.md) |  | [optional]
 
 ## Methods
 

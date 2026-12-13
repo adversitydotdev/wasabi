@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalAffectedItems** | **int32** | Number of items that have successfully applied the requested operation | 
-**FailedItems** | [**[]SimpleApiError**](SimpleApiError.md) | List of items that have failed applying the requested operation | 
-**TotalFailedItems** | **int32** | Number of items that have failed applying the requested operation | 
+**TotalAffectedItems** | **int32** | Number of items that have successfully applied the requested operation |
+**FailedItems** | [**[]SimpleApiError**](SimpleApiError.md) | List of items that have failed applying the requested operation |
+**TotalFailedItems** | **int32** | Number of items that have failed applying the requested operation |
 
 ## Methods
 

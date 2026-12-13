@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Codename** | Pointer to **string** | OS version codename | [optional] 
-**Major** | Pointer to **string** | Major release version | [optional] 
-**Minor** | Pointer to **string** | Minor release version | [optional] 
-**Name** | Pointer to **string** | OS name | [optional] 
-**Platform** | Pointer to **string** | OS platform name | [optional] 
-**Version** | Pointer to **string** | Full version name | [optional] 
+**Codename** | Pointer to **string** | OS version codename | [optional]
+**Major** | Pointer to **string** | Major release version | [optional]
+**Minor** | Pointer to **string** | Minor release version | [optional]
+**Name** | Pointer to **string** | OS name | [optional]
+**Platform** | Pointer to **string** | OS platform name | [optional]
+**Version** | Pointer to **string** | Full version name | [optional]
 
 ## Methods
 

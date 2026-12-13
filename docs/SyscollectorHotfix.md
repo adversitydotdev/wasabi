@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**Hotfix** | Pointer to **string** | Hotfixes for windows agents | [optional] 
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**Hotfix** | Pointer to **string** | Hotfixes for windows agents | [optional]
 
 ## Methods
 

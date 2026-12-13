@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | Agent ID | [optional] 
-**Synced** | Pointer to **bool** | Sync info | [optional] 
+**Id** | Pointer to **string** | Agent ID | [optional]
+**Synced** | Pointer to **bool** | Sync info | [optional]
 
 ## Methods
 

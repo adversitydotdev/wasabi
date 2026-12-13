@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LastKeepAlive** | Pointer to **string** |  | [optional] 
-**LastSyncAgentinfo** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentinfo**](NodeHealthcheckNameStatusLastSyncAgentinfo.md) |  | [optional] 
-**LastSyncAgentgroup** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentgroup**](NodeHealthcheckNameStatusLastSyncAgentgroup.md) |  | [optional] 
-**LastSyncFullAgentgroup** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentgroup**](NodeHealthcheckNameStatusLastSyncAgentgroup.md) |  | [optional] 
-**LastSyncIntegrity** | Pointer to [**NodeHealthcheckNameStatusLastSyncIntegrity**](NodeHealthcheckNameStatusLastSyncIntegrity.md) |  | [optional] 
-**SyncAgentInfoFree** | Pointer to **bool** |  | [optional] 
-**SyncIntegrityFree** | Pointer to **bool** |  | [optional] 
+**LastKeepAlive** | Pointer to **string** |  | [optional]
+**LastSyncAgentinfo** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentinfo**](NodeHealthcheckNameStatusLastSyncAgentinfo.md) |  | [optional]
+**LastSyncAgentgroup** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentgroup**](NodeHealthcheckNameStatusLastSyncAgentgroup.md) |  | [optional]
+**LastSyncFullAgentgroup** | Pointer to [**NodeHealthcheckNameStatusLastSyncAgentgroup**](NodeHealthcheckNameStatusLastSyncAgentgroup.md) |  | [optional]
+**LastSyncIntegrity** | Pointer to [**NodeHealthcheckNameStatusLastSyncIntegrity**](NodeHealthcheckNameStatusLastSyncIntegrity.md) |  | [optional]
+**SyncAgentInfoFree** | Pointer to **bool** |  | [optional]
+**SyncIntegrityFree** | Pointer to **bool** |  | [optional]
 
 ## Methods
 

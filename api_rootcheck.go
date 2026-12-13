@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,19 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // RootcheckAPIService RootcheckAPI service
 type RootcheckAPIService service
 
 type ApiApiControllersRootcheckControllerDeleteRootcheckRequest struct {
-	ctx context.Context
-	ApiService *RootcheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RootcheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -53,26 +52,27 @@ ApiControllersRootcheckControllerDeleteRootcheck Clear results
 
 Clear an agent's rootcheck database
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersRootcheckControllerDeleteRootcheckRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersRootcheckControllerDeleteRootcheckRequest
 */
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheck(ctx context.Context, agentId string) ApiApiControllersRootcheckControllerDeleteRootcheckRequest {
 	return ApiApiControllersRootcheckControllerDeleteRootcheckRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckExecute(r ApiApiControllersRootcheckControllerDeleteRootcheckRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RootcheckAPIService.ApiControllersRootcheckControllerDeleteRootcheck")
@@ -148,8 +148,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -159,8 +159,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -170,8 +170,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -181,8 +181,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -192,8 +192,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -211,10 +211,10 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerDeleteRootcheckEx
 }
 
 type ApiApiControllersRootcheckControllerGetLastScanAgentRequest struct {
-	ctx context.Context
-	ApiService *RootcheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RootcheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -239,26 +239,27 @@ ApiControllersRootcheckControllerGetLastScanAgent Get last scan datetime
 
 Return the timestamp of the last rootcheck scan of an agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersRootcheckControllerGetLastScanAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersRootcheckControllerGetLastScanAgentRequest
 */
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgent(ctx context.Context, agentId string) ApiApiControllersRootcheckControllerGetLastScanAgentRequest {
 	return ApiApiControllersRootcheckControllerGetLastScanAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentExecute(r ApiApiControllersRootcheckControllerGetLastScanAgentRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RootcheckAPIService.ApiControllersRootcheckControllerGetLastScanAgent")
@@ -334,8 +335,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -345,8 +346,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -356,8 +357,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -367,8 +368,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -378,8 +379,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -397,21 +398,21 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetLastScanAgentE
 }
 
 type ApiApiControllersRootcheckControllerGetRootcheckAgentRequest struct {
-	ctx context.Context
-	ApiService *RootcheckAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RootcheckAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
-	distinct *bool
-	status *string
-	pciDss *string
-	cis *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
+	distinct        *bool
+	status          *string
+	pciDss          *string
+	cis             *string
 }
 
 // Show results in human-readable format
@@ -432,7 +433,7 @@ func (r ApiApiControllersRootcheckControllerGetRootcheckAgentRequest) Offset(off
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersRootcheckControllerGetRootcheckAgentRequest) Limit(limit int32) ApiApiControllersRootcheckControllerGetRootcheckAgentRequest {
 	r.limit = &limit
 	return r
@@ -495,26 +496,27 @@ ApiControllersRootcheckControllerGetRootcheckAgent Get results
 
 Return the rootcheck database of an agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersRootcheckControllerGetRootcheckAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersRootcheckControllerGetRootcheckAgentRequest
 */
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent(ctx context.Context, agentId string) ApiApiControllersRootcheckControllerGetRootcheckAgentRequest {
 	return ApiApiControllersRootcheckControllerGetRootcheckAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgentExecute(r ApiApiControllersRootcheckControllerGetRootcheckAgentRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RootcheckAPIService.ApiControllersRootcheckControllerGetRootcheckAgent")
@@ -637,8 +639,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -648,8 +650,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -659,8 +661,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -670,8 +672,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -681,8 +683,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -700,11 +702,11 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerGetRootcheckAgent
 }
 
 type ApiApiControllersRootcheckControllerPutRootcheckRequest struct {
-	ctx context.Context
-	ApiService *RootcheckAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RootcheckAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
+	agentsList      *[]string
 }
 
 // Show results in human-readable format
@@ -734,24 +736,25 @@ ApiControllersRootcheckControllerPutRootcheck Run scan
 
 Run rootcheck scan in all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersRootcheckControllerPutRootcheckRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersRootcheckControllerPutRootcheckRequest
 */
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheck(ctx context.Context) ApiApiControllersRootcheckControllerPutRootcheckRequest {
 	return ApiApiControllersRootcheckControllerPutRootcheckRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecute(r ApiApiControllersRootcheckControllerPutRootcheckRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RootcheckAPIService.ApiControllersRootcheckControllerPutRootcheck")
@@ -834,8 +837,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -845,8 +848,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -856,8 +859,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -867,8 +870,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -878,8 +881,8 @@ func (a *RootcheckAPIService) ApiControllersRootcheckControllerPutRootcheckExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

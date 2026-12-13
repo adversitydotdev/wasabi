@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alerts** | Pointer to **int32** | Alerts written in alerts log file | [optional] 
-**Archives** | Pointer to **int32** | Alerts written in archives log file | [optional] 
-**Firewall** | Pointer to **int32** | Alerts written in firewall log file | [optional] 
-**Fts** | Pointer to **int32** | Alerts written in FTS queue file | [optional] 
-**Stats** | Pointer to **int32** | Alerts written in stats files | [optional] 
+**Alerts** | Pointer to **int32** | Alerts written in alerts log file | [optional]
+**Archives** | Pointer to **int32** | Alerts written in archives log file | [optional]
+**Firewall** | Pointer to **int32** | Alerts written in firewall log file | [optional]
+**Fts** | Pointer to **int32** | Alerts written in FTS queue file | [optional]
+**Stats** | Pointer to **int32** | Alerts written in stats files | [optional]
 
 ## Methods
 

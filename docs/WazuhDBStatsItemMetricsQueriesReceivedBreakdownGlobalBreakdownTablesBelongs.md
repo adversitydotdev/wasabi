@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GetGroupAgents** | Pointer to **int32** |  | [optional] 
-**SelectGroupBelong** | Pointer to **int32** |  | [optional] 
+**GetGroupAgents** | Pointer to **int32** |  | [optional]
+**SelectGroupBelong** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

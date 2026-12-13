@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Size** | Pointer to **int32** | Syscollector messages queue size | [optional] 
-**Usage** | Pointer to **int32** | Current usage of the syscollector queue (percentage) | [optional] 
+**Size** | Pointer to **int32** | Syscollector messages queue size | [optional]
+**Usage** | Pointer to **int32** | Current usage of the syscollector queue (percentage) | [optional]
 
 ## Methods
 

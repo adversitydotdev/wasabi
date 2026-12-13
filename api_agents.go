@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,20 +16,19 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // AgentsAPIService AgentsAPI service
 type AgentsAPIService service
 
 type ApiApiControllersAgentControllerAddAgentRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentAddBody *AgentAddBody
+	agentAddBody    *AgentAddBody
 }
 
 // Show results in human-readable format
@@ -58,24 +57,25 @@ ApiControllersAgentControllerAddAgent Add agent
 
 Add a new agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerAddAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerAddAgentRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerAddAgent(ctx context.Context) ApiApiControllersAgentControllerAddAgentRequest {
 	return ApiApiControllersAgentControllerAddAgentRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerAddAgent200Response
+//
+//	@return ApiControllersAgentControllerAddAgent200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApiControllersAgentControllerAddAgentRequest) (*ApiControllersAgentControllerAddAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerAddAgent200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerAddAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerAddAgent")
@@ -149,8 +149,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -160,8 +160,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -171,8 +171,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -182,8 +182,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -193,8 +193,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -204,8 +204,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -215,8 +215,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -234,25 +234,25 @@ func (a *AgentsAPIService) ApiControllersAgentControllerAddAgentExecute(r ApiApi
 }
 
 type ApiApiControllersAgentControllerDeleteAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentsList *[]string
-	status *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentsList      *[]string
+	status          *[]string
+	pretty          *bool
 	waitForComplete *bool
-	purge *bool
-	olderThan *string
-	q *string
-	osPlatform *string
-	osVersion *string
-	osName *string
-	manager *string
-	version *string
-	group *string
-	nodeName *string
-	name *string
-	ip *string
-	registerIP *string
+	purge           *bool
+	olderThan       *string
+	q               *string
+	osPlatform      *string
+	osVersion       *string
+	osName          *string
+	manager         *string
+	version         *string
+	group           *string
+	nodeName        *string
+	name            *string
+	ip              *string
+	registerIP      *string
 }
 
 // List of agent IDs (separated by comma), use the keyword &#x60;all&#x60; to select all agents
@@ -366,24 +366,25 @@ ApiControllersAgentControllerDeleteAgents Delete agents
 
 Delete all agents or a list of them based on optional criteria
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerDeleteAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerDeleteAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgents(ctx context.Context) ApiApiControllersAgentControllerDeleteAgentsRequest {
 	return ApiApiControllersAgentControllerDeleteAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerDeleteAgents200Response
+//
+//	@return ApiControllersAgentControllerDeleteAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r ApiApiControllersAgentControllerDeleteAgentsRequest) (*ApiControllersAgentControllerDeleteAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerDeleteAgents200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerDeleteAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerDeleteAgents")
@@ -531,8 +532,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -542,8 +543,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -553,8 +554,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -564,8 +565,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -575,8 +576,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -594,11 +595,11 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteAgentsExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentsList *[]string
-	groupId *string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentsList      *[]string
+	groupId         *string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -635,24 +636,25 @@ ApiControllersAgentControllerDeleteMultipleAgentSingleGroup Remove agents from g
 
 Remove all agents assignment or a list of them from the specified group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingleGroup(ctx context.Context) ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest {
 	return ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerDeleteAgents200Response
+//
+//	@return ApiControllersAgentControllerDeleteAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingleGroupExecute(r ApiApiControllersAgentControllerDeleteMultipleAgentSingleGroupRequest) (*ApiControllersAgentControllerDeleteAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerDeleteAgents200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerDeleteAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerDeleteMultipleAgentSingleGroup")
@@ -742,8 +744,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -753,8 +755,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -764,8 +766,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -775,8 +777,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -786,8 +788,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -797,8 +799,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -816,12 +818,12 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteMultipleAgentSingl
 }
 
 type ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
-	groupsList *[]string
+	groupsList      *[]string
 }
 
 // Show results in human-readable format
@@ -851,26 +853,27 @@ ApiControllersAgentControllerDeleteSingleAgentMultipleGroups Remove agent from g
 
 Remove the agent from all groups or a list of them. The agent will automatically revert to the default group if it is removed from all its assigned groups
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipleGroups(ctx context.Context, agentId string) ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest {
 	return ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response
+//
+//	@return ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipleGroupsExecute(r ApiApiControllersAgentControllerDeleteSingleAgentMultipleGroupsRequest) (*ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerDeleteSingleAgentMultipleGroups")
@@ -957,8 +960,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -968,8 +971,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -979,8 +982,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -990,8 +993,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1001,8 +1004,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1020,11 +1023,11 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentMultipl
 }
 
 type ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	groupId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	groupId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1049,28 +1052,29 @@ ApiControllersAgentControllerDeleteSingleAgentSingleGroup Remove agent from grou
 
 Remove an agent from a specified group. If the agent belongs to several groups, only the specified group will be deleted.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleGroup(ctx context.Context, agentId string, groupId string) ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest {
 	return ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
-		groupId: groupId,
+		ctx:        ctx,
+		agentId:    agentId,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleGroupExecute(r ApiApiControllersAgentControllerDeleteSingleAgentSingleGroupRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerDeleteSingleAgentSingleGroup")
@@ -1147,8 +1151,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1158,8 +1162,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1169,8 +1173,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1180,8 +1184,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1191,8 +1195,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1202,8 +1206,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1221,12 +1225,12 @@ func (a *AgentsAPIService) ApiControllersAgentControllerDeleteSingleAgentSingleG
 }
 
 type ApiApiControllersAgentControllerGetAgentConfigRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	component string
-	configuration string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	component       string
+	configuration   string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1251,30 +1255,31 @@ ApiControllersAgentControllerGetAgentConfig Get active configuration
 
 Return the active configuration the agent is currently using. This can be different from the configuration present in the configuration file, if it has been modified and the agent has not been restarted yet
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @param component Selected agent's component
- @param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table> 
- @return ApiApiControllersAgentControllerGetAgentConfigRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@param component Selected agent's component
+	@param configuration <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table>
+	@return ApiApiControllersAgentControllerGetAgentConfigRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfig(ctx context.Context, agentId string, component string, configuration string) ApiApiControllersAgentControllerGetAgentConfigRequest {
 	return ApiApiControllersAgentControllerGetAgentConfigRequest{
-		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
-		component: component,
+		ApiService:    a,
+		ctx:           ctx,
+		agentId:       agentId,
+		component:     component,
 		configuration: configuration,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgentConfig200Response
+//
+//	@return ApiControllersAgentControllerGetAgentConfig200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r ApiApiControllersAgentControllerGetAgentConfigRequest) (*ApiControllersAgentControllerGetAgentConfig200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgentConfig200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgentConfig200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentConfig")
@@ -1352,8 +1357,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1363,8 +1368,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1374,8 +1379,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1385,8 +1390,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1396,8 +1401,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1415,16 +1420,16 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentConfigExecute(r 
 }
 
 type ApiApiControllersAgentControllerGetAgentFieldsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	fields *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	q *string
+	fields          *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	q               *string
 }
 
 // Show results in human-readable format
@@ -1451,7 +1456,7 @@ func (r ApiApiControllersAgentControllerGetAgentFieldsRequest) Offset(offset int
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetAgentFieldsRequest) Limit(limit int32) ApiApiControllersAgentControllerGetAgentFieldsRequest {
 	r.limit = &limit
 	return r
@@ -1484,24 +1489,25 @@ ApiControllersAgentControllerGetAgentFields List agents distinct
 
 Return all the different combinations that agents have for the selected fields. It also indicates the total number of agents that have each combination
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentFieldsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentFieldsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFields(ctx context.Context) ApiApiControllersAgentControllerGetAgentFieldsRequest {
 	return ApiApiControllersAgentControllerGetAgentFieldsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgentFields200Response
+//
+//	@return ApiControllersAgentControllerGetAgentFields200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r ApiApiControllersAgentControllerGetAgentFieldsRequest) (*ApiControllersAgentControllerGetAgentFields200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgentFields200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgentFields200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentFields")
@@ -1605,8 +1611,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1616,8 +1622,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1627,8 +1633,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1638,8 +1644,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1649,8 +1655,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1668,10 +1674,10 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentFieldsExecute(r 
 }
 
 type ApiApiControllersAgentControllerGetAgentKeyRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -1696,26 +1702,27 @@ ApiControllersAgentControllerGetAgentKey Get key
 
 Return the key of an agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersAgentControllerGetAgentKeyRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersAgentControllerGetAgentKeyRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKey(ctx context.Context, agentId string) ApiApiControllersAgentControllerGetAgentKeyRequest {
 	return ApiApiControllersAgentControllerGetAgentKeyRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgentKey200Response
+//
+//	@return ApiControllersAgentControllerGetAgentKey200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r ApiApiControllersAgentControllerGetAgentKeyRequest) (*ApiControllersAgentControllerGetAgentKey200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgentKey200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgentKey200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentKey")
@@ -1791,8 +1798,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1802,8 +1809,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1813,8 +1820,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1824,8 +1831,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1835,8 +1842,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1854,16 +1861,16 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentKeyExecute(r Api
 }
 
 type ApiApiControllersAgentControllerGetAgentNoGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
-	q *string
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
+	q               *string
 }
 
 // Show results in human-readable format
@@ -1884,7 +1891,7 @@ func (r ApiApiControllersAgentControllerGetAgentNoGroupRequest) Offset(offset in
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetAgentNoGroupRequest) Limit(limit int32) ApiApiControllersAgentControllerGetAgentNoGroupRequest {
 	r.limit = &limit
 	return r
@@ -1923,24 +1930,25 @@ ApiControllersAgentControllerGetAgentNoGroup List agents without group
 
 Return a list with all the available agents without an assigned group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentNoGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentNoGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroup(ctx context.Context) ApiApiControllersAgentControllerGetAgentNoGroupRequest {
 	return ApiApiControllersAgentControllerGetAgentNoGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgents200Response
+//
+//	@return ApiControllersAgentControllerGetAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r ApiApiControllersAgentControllerGetAgentNoGroupRequest) (*ApiControllersAgentControllerGetAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgents200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentNoGroup")
@@ -2044,8 +2052,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2055,8 +2063,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2066,8 +2074,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2077,8 +2085,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2088,8 +2096,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2107,16 +2115,16 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentNoGroupExecute(r
 }
 
 type ApiApiControllersAgentControllerGetAgentOutdatedRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	q *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	q               *string
 }
 
 // Show results in human-readable format
@@ -2137,7 +2145,7 @@ func (r ApiApiControllersAgentControllerGetAgentOutdatedRequest) Offset(offset i
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetAgentOutdatedRequest) Limit(limit int32) ApiApiControllersAgentControllerGetAgentOutdatedRequest {
 	r.limit = &limit
 	return r
@@ -2176,24 +2184,25 @@ ApiControllersAgentControllerGetAgentOutdated List outdated agents
 
 Return the list of outdated agents
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentOutdatedRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentOutdatedRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdated(ctx context.Context) ApiApiControllersAgentControllerGetAgentOutdatedRequest {
 	return ApiApiControllersAgentControllerGetAgentOutdatedRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgents200Response
+//
+//	@return ApiControllersAgentControllerGetAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(r ApiApiControllersAgentControllerGetAgentOutdatedRequest) (*ApiControllersAgentControllerGetAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgents200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentOutdated")
@@ -2297,8 +2306,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2308,8 +2317,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2319,8 +2328,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2330,8 +2339,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2341,8 +2350,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2360,9 +2369,9 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentOutdatedExecute(
 }
 
 type ApiApiControllersAgentControllerGetAgentSummaryOsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2387,24 +2396,25 @@ ApiControllersAgentControllerGetAgentSummaryOs Summarize agents OS
 
 Return a summary of the OS of available agents
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentSummaryOsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentSummaryOsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOs(ctx context.Context) ApiApiControllersAgentControllerGetAgentSummaryOsRequest {
 	return ApiApiControllersAgentControllerGetAgentSummaryOsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute(r ApiApiControllersAgentControllerGetAgentSummaryOsRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentSummaryOs")
@@ -2476,8 +2486,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2487,8 +2497,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2498,8 +2508,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2509,8 +2519,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2520,8 +2530,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2539,9 +2549,9 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryOsExecute
 }
 
 type ApiApiControllersAgentControllerGetAgentSummaryStatusRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2566,24 +2576,25 @@ ApiControllersAgentControllerGetAgentSummaryStatus Summarize agents status
 
 Return a summary of the connection and groups configuration synchronization statuses of available agents
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentSummaryStatusRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentSummaryStatusRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatus(ctx context.Context) ApiApiControllersAgentControllerGetAgentSummaryStatusRequest {
 	return ApiApiControllersAgentControllerGetAgentSummaryStatusRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgentSummaryStatus200Response
+//
+//	@return ApiControllersAgentControllerGetAgentSummaryStatus200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExecute(r ApiApiControllersAgentControllerGetAgentSummaryStatusRequest) (*ApiControllersAgentControllerGetAgentSummaryStatus200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgentSummaryStatus200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgentSummaryStatus200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentSummaryStatus")
@@ -2655,8 +2666,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2666,8 +2677,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2677,8 +2688,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2688,8 +2699,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2699,8 +2710,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2718,9 +2729,9 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentSummaryStatusExe
 }
 
 type ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -2745,24 +2756,25 @@ ApiControllersAgentControllerGetAgentUninstallPermission Check user's permission
 
 Verify if the user has the necessary permissions to uninstall agents.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermission(ctx context.Context) ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest {
 	return ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermissionExecute(r ApiApiControllersAgentControllerGetAgentUninstallPermissionRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentUninstallPermission")
@@ -2834,8 +2846,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2845,8 +2857,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2856,8 +2868,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2867,8 +2879,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2878,8 +2890,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2897,22 +2909,22 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUninstallPermiss
 }
 
 type ApiApiControllersAgentControllerGetAgentUpgradeRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	q *string
-	osPlatform *string
-	osVersion *string
-	osName *string
-	manager *string
-	version *string
-	group *string
-	nodeName *string
-	name *string
-	ip *string
-	registerIP *string
+	agentsList      *[]string
+	q               *string
+	osPlatform      *string
+	osVersion       *string
+	osName          *string
+	manager         *string
+	version         *string
+	group           *string
+	nodeName        *string
+	name            *string
+	ip              *string
+	registerIP      *string
 }
 
 // Show results in human-readable format
@@ -3008,24 +3020,25 @@ ApiControllersAgentControllerGetAgentUpgrade Get upgrade results
 
 Return the agents upgrade results
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentUpgradeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentUpgradeRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgrade(ctx context.Context) ApiApiControllersAgentControllerGetAgentUpgradeRequest {
 	return ApiApiControllersAgentControllerGetAgentUpgradeRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r ApiApiControllersAgentControllerGetAgentUpgradeRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgentUpgrade")
@@ -3141,8 +3154,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3152,8 +3165,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3163,8 +3176,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3174,8 +3187,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3185,8 +3198,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3204,31 +3217,31 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentUpgradeExecute(r
 }
 
 type ApiApiControllersAgentControllerGetAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
-	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
-	status *[]string
-	q *string
-	olderThan *string
-	osPlatform *string
-	osVersion *string
-	osName *string
-	manager *string
-	version *string
-	group *string
-	nodeName *string
-	name *string
-	ip *string
-	registerIP *string
+	ctx               context.Context
+	ApiService        *AgentsAPIService
+	pretty            *bool
+	waitForComplete   *bool
+	agentsList        *[]string
+	offset            *int32
+	limit             *int32
+	select_           *[]string
+	sort              *string
+	search            *string
+	status            *[]string
+	q                 *string
+	olderThan         *string
+	osPlatform        *string
+	osVersion         *string
+	osName            *string
+	manager           *string
+	version           *string
+	group             *string
+	nodeName          *string
+	name              *string
+	ip                *string
+	registerIP        *string
 	groupConfigStatus *string
-	distinct *bool
+	distinct          *bool
 }
 
 // Show results in human-readable format
@@ -3255,7 +3268,7 @@ func (r ApiApiControllersAgentControllerGetAgentsRequest) Offset(offset int32) A
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersAgentControllerGetAgentsRequest) Limit(limit int32) ApiApiControllersAgentControllerGetAgentsRequest {
 	r.limit = &limit
 	return r
@@ -3378,24 +3391,25 @@ ApiControllersAgentControllerGetAgents List agents
 
 Return information about all available agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerGetAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerGetAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgents(ctx context.Context) ApiApiControllersAgentControllerGetAgentsRequest {
 	return ApiApiControllersAgentControllerGetAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetAgents200Response
+//
+//	@return ApiControllersAgentControllerGetAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiApiControllersAgentControllerGetAgentsRequest) (*ApiControllersAgentControllerGetAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetAgents200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetAgents")
@@ -3563,8 +3577,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3574,8 +3588,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3585,8 +3599,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3596,8 +3610,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3607,8 +3621,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3626,11 +3640,11 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetAgentsExecute(r ApiAp
 }
 
 type ApiApiControllersAgentControllerGetComponentStatsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	component string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	component       string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -3655,28 +3669,29 @@ ApiControllersAgentControllerGetComponentStats Get agent's component stats
 
 Return Wazuh's {component} statistical information from agent {agent_id}
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @param component Selected component stats
- @return ApiApiControllersAgentControllerGetComponentStatsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@param component Selected component stats
+	@return ApiApiControllersAgentControllerGetComponentStatsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStats(ctx context.Context, agentId string, component string) ApiApiControllersAgentControllerGetComponentStatsRequest {
 	return ApiApiControllersAgentControllerGetComponentStatsRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
-		component: component,
+		ctx:        ctx,
+		agentId:    agentId,
+		component:  component,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute(r ApiApiControllersAgentControllerGetComponentStatsRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetComponentStats")
@@ -3753,8 +3768,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3764,8 +3779,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3775,8 +3790,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3786,8 +3801,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3797,8 +3812,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3816,12 +3831,12 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetComponentStatsExecute
 }
 
 type ApiApiControllersAgentControllerGetDaemonStatsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
-	daemonsList *[]string
+	daemonsList     *[]string
 }
 
 // Show results in human-readable format
@@ -3851,26 +3866,27 @@ ApiControllersAgentControllerGetDaemonStats Get Wazuh daemon stats from an agent
 
 Return Wazuh statistical information from specified daemons in a specified agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersAgentControllerGetDaemonStatsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersAgentControllerGetDaemonStatsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStats(ctx context.Context, agentId string) ApiApiControllersAgentControllerGetDaemonStatsRequest {
 	return ApiApiControllersAgentControllerGetDaemonStatsRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetDaemonStats200Response
+//
+//	@return ApiControllersAgentControllerGetDaemonStats200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r ApiApiControllersAgentControllerGetDaemonStatsRequest) (*ApiControllersAgentControllerGetDaemonStats200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetDaemonStats200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetDaemonStats200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetDaemonStats")
@@ -3957,8 +3973,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3968,8 +3984,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3979,8 +3995,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3990,8 +4006,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4001,8 +4017,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4020,10 +4036,10 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetDaemonStatsExecute(r 
 }
 
 type ApiApiControllersAgentControllerGetSyncAgentRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -4048,29 +4064,31 @@ ApiControllersAgentControllerGetSyncAgent Get configuration sync status
 
 Return whether the agent configuration has been synchronized with the agent or not. This can be useful to check after updating a group configuration
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersAgentControllerGetSyncAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersAgentControllerGetSyncAgentRequest
 
 Deprecated
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgent(ctx context.Context, agentId string) ApiApiControllersAgentControllerGetSyncAgentRequest {
 	return ApiApiControllersAgentControllerGetSyncAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerGetSyncAgent200Response
+//
+//	@return ApiControllersAgentControllerGetSyncAgent200Response
+//
 // Deprecated
 func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r ApiApiControllersAgentControllerGetSyncAgentRequest) (*ApiControllersAgentControllerGetSyncAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerGetSyncAgent200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerGetSyncAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerGetSyncAgent")
@@ -4146,8 +4164,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4157,8 +4175,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4168,8 +4186,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4179,8 +4197,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4190,8 +4208,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4209,9 +4227,9 @@ func (a *AgentsAPIService) ApiControllersAgentControllerGetSyncAgentExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerInsertAgentRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
 	agentInsertBody *AgentInsertBody
 }
@@ -4242,24 +4260,25 @@ ApiControllersAgentControllerInsertAgent Add agent full
 
 Add an agent specifying its name, ID and IP. If an agent with the same name, the same ID or the same IP already exists, replace it using the `force` parameter
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerInsertAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerInsertAgentRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgent(ctx context.Context) ApiApiControllersAgentControllerInsertAgentRequest {
 	return ApiApiControllersAgentControllerInsertAgentRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerAddAgent200Response
+//
+//	@return ApiControllersAgentControllerAddAgent200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r ApiApiControllersAgentControllerInsertAgentRequest) (*ApiControllersAgentControllerAddAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerAddAgent200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerAddAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerInsertAgent")
@@ -4333,8 +4352,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4344,8 +4363,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4355,8 +4374,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4366,8 +4385,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -4377,8 +4396,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -4388,8 +4407,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4399,8 +4418,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4418,14 +4437,14 @@ func (a *AgentsAPIService) ApiControllersAgentControllerInsertAgentExecute(r Api
 }
 
 type ApiApiControllersAgentControllerPostNewAgentRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentName *string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentName       *string
+	pretty          *bool
 	waitForComplete *bool
 }
 
-// Agent name. The special characters allowed are: &#39;-&#39;,&#39;_&#39;,&#39;.&#39; 
+// Agent name. The special characters allowed are: &#39;-&#39;,&#39;_&#39;,&#39;.&#39;
 func (r ApiApiControllersAgentControllerPostNewAgentRequest) AgentName(agentName string) ApiApiControllersAgentControllerPostNewAgentRequest {
 	r.agentName = &agentName
 	return r
@@ -4452,24 +4471,25 @@ ApiControllersAgentControllerPostNewAgent Add agent quick
 
 Add a new agent with name `agent_name`. This agent will use `any` as IP
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerPostNewAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerPostNewAgentRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgent(ctx context.Context) ApiApiControllersAgentControllerPostNewAgentRequest {
 	return ApiApiControllersAgentControllerPostNewAgentRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerAddAgent200Response
+//
+//	@return ApiControllersAgentControllerAddAgent200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r ApiApiControllersAgentControllerPostNewAgentRequest) (*ApiControllersAgentControllerAddAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerAddAgent200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerAddAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerPostNewAgent")
@@ -4548,8 +4568,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4559,8 +4579,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4570,8 +4590,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4581,8 +4601,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4592,8 +4612,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4611,12 +4631,12 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPostNewAgentExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerPutAgentSingleGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	groupId string
-	pretty *bool
-	waitForComplete *bool
+	ctx              context.Context
+	ApiService       *AgentsAPIService
+	agentId          string
+	groupId          string
+	pretty           *bool
+	waitForComplete  *bool
 	forceSingleGroup *bool
 }
 
@@ -4647,28 +4667,29 @@ ApiControllersAgentControllerPutAgentSingleGroup Assign agent to group
 
 Assign an agent to a specified group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerPutAgentSingleGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerPutAgentSingleGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroup(ctx context.Context, agentId string, groupId string) ApiApiControllersAgentControllerPutAgentSingleGroupRequest {
 	return ApiApiControllersAgentControllerPutAgentSingleGroupRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
-		groupId: groupId,
+		ctx:        ctx,
+		agentId:    agentId,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecute(r ApiApiControllersAgentControllerPutAgentSingleGroupRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerPutAgentSingleGroup")
@@ -4748,8 +4769,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4759,8 +4780,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4770,8 +4791,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4781,8 +4802,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -4792,8 +4813,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -4803,8 +4824,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4822,12 +4843,12 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutAgentSingleGroupExecu
 }
 
 type ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	groupId *string
-	pretty *bool
-	waitForComplete *bool
-	agentsList *[]string
+	ctx              context.Context
+	ApiService       *AgentsAPIService
+	groupId          *string
+	pretty           *bool
+	waitForComplete  *bool
+	agentsList       *[]string
 	forceSingleGroup *bool
 }
 
@@ -4870,24 +4891,25 @@ ApiControllersAgentControllerPutMultipleAgentSingleGroup Assign agents to group
 
 Assign all agents or a list of them to the specified group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGroup(ctx context.Context) ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest {
 	return ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerDeleteAgents200Response
+//
+//	@return ApiControllersAgentControllerDeleteAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGroupExecute(r ApiApiControllersAgentControllerPutMultipleAgentSingleGroupRequest) (*ApiControllersAgentControllerDeleteAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerDeleteAgents200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerDeleteAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerPutMultipleAgentSingleGroup")
@@ -4977,8 +4999,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -4988,8 +5010,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -4999,8 +5021,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5010,8 +5032,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5021,8 +5043,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5032,8 +5054,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5051,27 +5073,27 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutMultipleAgentSingleGr
 }
 
 type ApiApiControllersAgentControllerPutUpgradeAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentsList *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentsList      *[]string
+	pretty          *bool
 	waitForComplete *bool
-	wpkRepo *string
-	upgradeVersion *string
-	useHttp *bool
-	force *bool
-	packageType *string
-	q *string
-	osPlatform *string
-	osVersion *string
-	osName *string
-	manager *string
-	version *string
-	group *string
-	nodeName *string
-	name *string
-	ip *string
-	registerIP *string
+	wpkRepo         *string
+	upgradeVersion  *string
+	useHttp         *bool
+	force           *bool
+	packageType     *string
+	q               *string
+	osPlatform      *string
+	osVersion       *string
+	osName          *string
+	manager         *string
+	version         *string
+	group           *string
+	nodeName        *string
+	name            *string
+	ip              *string
+	registerIP      *string
 }
 
 // List of agent IDs (separated by comma), use the keyword &#x60;all&#x60; to select all agents
@@ -5197,24 +5219,25 @@ ApiControllersAgentControllerPutUpgradeAgents Upgrade agents
 
 Upgrade agents using a WPK file from online repository. When upgrading more than 3000 agents at the same time, it's highly recommended to use the parameter `wait_for_complete` set to `true` to avoid a possible API timeout
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerPutUpgradeAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerPutUpgradeAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgents(ctx context.Context) ApiApiControllersAgentControllerPutUpgradeAgentsRequest {
 	return ApiApiControllersAgentControllerPutUpgradeAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(r ApiApiControllersAgentControllerPutUpgradeAgentsRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerPutUpgradeAgents")
@@ -5354,8 +5377,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5365,8 +5388,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5376,8 +5399,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5387,8 +5410,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5398,8 +5421,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5417,24 +5440,24 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeAgentsExecute(
 }
 
 type ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentsList *[]string
-	filePath *string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentsList      *[]string
+	filePath        *string
+	pretty          *bool
 	waitForComplete *bool
-	installer *string
-	q *string
-	osPlatform *string
-	osVersion *string
-	osName *string
-	manager *string
-	version *string
-	group *string
-	nodeName *string
-	name *string
-	ip *string
-	registerIP *string
+	installer       *string
+	q               *string
+	osPlatform      *string
+	osVersion       *string
+	osName          *string
+	manager         *string
+	version         *string
+	group           *string
+	nodeName        *string
+	name            *string
+	ip              *string
+	registerIP      *string
 }
 
 // List of agent IDs (separated by comma), use the keyword &#x60;all&#x60; to select all agents
@@ -5542,24 +5565,25 @@ ApiControllersAgentControllerPutUpgradeCustomAgents Upgrade agents custom
 
 Upgrade the agents using a local WPK file. When upgrading more than 3000 agents at the same time, it's highly recommended to use the parameter `wait_for_complete` set to `true` to avoid a possible API timeout
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgents(ctx context.Context) ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest {
 	return ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiResponse
+//
+//	@return ApiResponse
 func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsExecute(r ApiApiControllersAgentControllerPutUpgradeCustomAgentsRequest) (*ApiResponse, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiResponse
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerPutUpgradeCustomAgents")
@@ -5685,8 +5709,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5696,8 +5720,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5707,8 +5731,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5718,8 +5742,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5729,8 +5753,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5748,11 +5772,11 @@ func (a *AgentsAPIService) ApiControllersAgentControllerPutUpgradeCustomAgentsEx
 }
 
 type ApiApiControllersAgentControllerReconnectAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
+	agentsList      *[]string
 }
 
 // Show results in human-readable format
@@ -5782,24 +5806,25 @@ ApiControllersAgentControllerReconnectAgents Force reconnect agents
 
 Force reconnect all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerReconnectAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerReconnectAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgents(ctx context.Context) ApiApiControllersAgentControllerReconnectAgentsRequest {
 	return ApiApiControllersAgentControllerReconnectAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerReconnectAgents200Response
+//
+//	@return ApiControllersAgentControllerReconnectAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r ApiApiControllersAgentControllerReconnectAgentsRequest) (*ApiControllersAgentControllerReconnectAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerReconnectAgents200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerReconnectAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerReconnectAgents")
@@ -5882,8 +5907,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -5893,8 +5918,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -5904,8 +5929,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -5915,8 +5940,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -5926,8 +5951,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5945,10 +5970,10 @@ func (a *AgentsAPIService) ApiControllersAgentControllerReconnectAgentsExecute(r
 }
 
 type ApiApiControllersAgentControllerRestartAgentRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	agentId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	agentId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -5973,26 +5998,27 @@ ApiControllersAgentControllerRestartAgent Restart agent
 
 Restart the specified agent
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param agentId Agent ID. All possible values from 000 onwards
- @return ApiApiControllersAgentControllerRestartAgentRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param agentId Agent ID. All possible values from 000 onwards
+	@return ApiApiControllersAgentControllerRestartAgentRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgent(ctx context.Context, agentId string) ApiApiControllersAgentControllerRestartAgentRequest {
 	return ApiApiControllersAgentControllerRestartAgentRequest{
 		ApiService: a,
-		ctx: ctx,
-		agentId: agentId,
+		ctx:        ctx,
+		agentId:    agentId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgent200Response
+//
+//	@return ApiControllersAgentControllerRestartAgent200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r ApiApiControllersAgentControllerRestartAgentRequest) (*ApiControllersAgentControllerRestartAgent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgent200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerRestartAgent")
@@ -6068,8 +6094,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6079,8 +6105,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6090,8 +6116,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6101,8 +6127,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6112,8 +6138,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6131,11 +6157,11 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentExecute(r Ap
 }
 
 type ApiApiControllersAgentControllerRestartAgentsRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
+	agentsList      *[]string
 }
 
 // Show results in human-readable format
@@ -6165,24 +6191,25 @@ ApiControllersAgentControllerRestartAgents Restart agents
 
 Restart all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersAgentControllerRestartAgentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersAgentControllerRestartAgentsRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgents(ctx context.Context) ApiApiControllersAgentControllerRestartAgentsRequest {
 	return ApiApiControllersAgentControllerRestartAgentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgents200Response
+//
+//	@return ApiControllersAgentControllerRestartAgents200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r ApiApiControllersAgentControllerRestartAgentsRequest) (*ApiControllersAgentControllerRestartAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgents200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerRestartAgents")
@@ -6265,8 +6292,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6276,8 +6303,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6287,8 +6314,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6298,8 +6325,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6309,8 +6336,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6328,10 +6355,10 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsExecute(r A
 }
 
 type ApiApiControllersAgentControllerRestartAgentsByGroupRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	groupId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	groupId         string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -6356,26 +6383,27 @@ ApiControllersAgentControllerRestartAgentsByGroup Restart agents in group
 
 Restart all agents which belong to a given group
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param groupId Group ID. (Name of the group)
- @return ApiApiControllersAgentControllerRestartAgentsByGroupRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param groupId Group ID. (Name of the group)
+	@return ApiApiControllersAgentControllerRestartAgentsByGroupRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroup(ctx context.Context, groupId string) ApiApiControllersAgentControllerRestartAgentsByGroupRequest {
 	return ApiApiControllersAgentControllerRestartAgentsByGroupRequest{
 		ApiService: a,
-		ctx: ctx,
-		groupId: groupId,
+		ctx:        ctx,
+		groupId:    groupId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgentsByGroup200Response
+//
+//	@return ApiControllersAgentControllerRestartAgentsByGroup200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExecute(r ApiApiControllersAgentControllerRestartAgentsByGroupRequest) (*ApiControllersAgentControllerRestartAgentsByGroup200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgentsByGroup200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgentsByGroup200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerRestartAgentsByGroup")
@@ -6448,8 +6476,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6459,8 +6487,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6470,8 +6498,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6481,8 +6509,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6492,8 +6520,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6503,8 +6531,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6522,10 +6550,10 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByGroupExec
 }
 
 type ApiApiControllersAgentControllerRestartAgentsByNodeRequest struct {
-	ctx context.Context
-	ApiService *AgentsAPIService
-	nodeId string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *AgentsAPIService
+	nodeId          string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -6550,26 +6578,27 @@ ApiControllersAgentControllerRestartAgentsByNode Restart agents in node
 
 Restart all agents which belong to a specific given node
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param nodeId Cluster node name
- @return ApiApiControllersAgentControllerRestartAgentsByNodeRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param nodeId Cluster node name
+	@return ApiApiControllersAgentControllerRestartAgentsByNodeRequest
 */
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNode(ctx context.Context, nodeId string) ApiApiControllersAgentControllerRestartAgentsByNodeRequest {
 	return ApiApiControllersAgentControllerRestartAgentsByNodeRequest{
 		ApiService: a,
-		ctx: ctx,
-		nodeId: nodeId,
+		ctx:        ctx,
+		nodeId:     nodeId,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgentsByNode200Response
+//
+//	@return ApiControllersAgentControllerRestartAgentsByNode200Response
 func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecute(r ApiApiControllersAgentControllerRestartAgentsByNodeRequest) (*ApiControllersAgentControllerRestartAgentsByNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgentsByNode200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgentsByNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AgentsAPIService.ApiControllersAgentControllerRestartAgentsByNode")
@@ -6642,8 +6671,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -6653,8 +6682,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -6664,8 +6693,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -6675,8 +6704,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -6686,8 +6715,8 @@ func (a *AgentsAPIService) ApiControllersAgentControllerRestartAgentsByNodeExecu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

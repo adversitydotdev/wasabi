@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Inode** | Pointer to **int64** | Port inode | [optional] 
-**Local** | Pointer to [**LocalPortInfo**](LocalPortInfo.md) |  | [optional] 
-**Protocol** | Pointer to **string** | Protocol used in the communication | [optional] 
-**Remote** | Pointer to [**RemotePortInfo**](RemotePortInfo.md) |  | [optional] 
-**RxQueue** | Pointer to **int32** | Packets at the receiver queue | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**State** | Pointer to **string** | Communication status | [optional] 
-**TxQueue** | Pointer to **int32** | Packets pending to be transmitted | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
-**Pid** | Pointer to **int32** | PID owner of the opened port | [optional] 
-**Process** | Pointer to **string** | Name of the PID | [optional] 
+**Inode** | Pointer to **int64** | Port inode | [optional]
+**Local** | Pointer to [**LocalPortInfo**](LocalPortInfo.md) |  | [optional]
+**Protocol** | Pointer to **string** | Protocol used in the communication | [optional]
+**Remote** | Pointer to [**RemotePortInfo**](RemotePortInfo.md) |  | [optional]
+**RxQueue** | Pointer to **int32** | Packets at the receiver queue | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**State** | Pointer to **string** | Communication status | [optional]
+**TxQueue** | Pointer to **int32** | Packets pending to be transmitted | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
+**Pid** | Pointer to **int32** | PID owner of the opened port | [optional]
+**Process** | Pointer to **string** | Name of the PID | [optional]
 
 ## Methods
 

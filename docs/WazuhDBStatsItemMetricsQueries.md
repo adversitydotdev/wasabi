@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Received** | Pointer to **int32** | Total number of queries through WazuhDB socket | [optional] 
-**ReceivedBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdown.md) |  | [optional] 
+**Received** | Pointer to **int32** | Total number of queries through WazuhDB socket | [optional]
+**ReceivedBreakdown** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdown**](WazuhDBStatsItemMetricsQueriesReceivedBreakdown.md) |  | [optional]
 
 ## Methods
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Enable force option | [optional] [default to true]
-**DisconnectedTime** | Pointer to [**AgentInsertForceDisconnectedTime**](AgentInsertForceDisconnectedTime.md) |  | [optional] 
+**DisconnectedTime** | Pointer to [**AgentInsertForceDisconnectedTime**](AgentInsertForceDisconnectedTime.md) |  | [optional]
 **AfterRegistrationTime** | Pointer to **string** | Time the agent must has been registered to force the insertion. Time in seconds, ‘[n_days]d’, ‘[n_hours]h’, ‘[n_minutes]m’ or ‘[n_seconds]s’. For example, &#x60;7d&#x60;, &#x60;10s&#x60; and &#x60;10&#x60; are valid values. If no time unit is specified, seconds are used | [optional] [default to "1h"]
 
 ## Methods

@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,20 +16,19 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
-	"reflect"
 	"os"
+	"reflect"
+	"strings"
 )
-
 
 // DecodersAPIService DecodersAPI service
 type DecodersAPIService service
 
 type ApiApiControllersDecoderControllerDeleteFileRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
 	relativeDirname *string
 }
@@ -61,26 +60,27 @@ ApiControllersDecoderControllerDeleteFile Delete decoders file
 
 Delete a specified decoder file
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersDecoderControllerDeleteFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersDecoderControllerDeleteFileRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFile(ctx context.Context, filename string) ApiApiControllersDecoderControllerDeleteFileRequest {
 	return ApiApiControllersDecoderControllerDeleteFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r ApiApiControllersDecoderControllerDeleteFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerDeleteFile")
@@ -156,8 +156,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -167,8 +167,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -178,8 +178,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -189,8 +189,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -200,8 +200,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -219,21 +219,21 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerDeleteFileExecute(r 
 }
 
 type ApiApiControllersDecoderControllerGetDecodersRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	decoderNames *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	decoderNames    *[]string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
-	q *string
-	filename *[]string
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
+	q               *string
+	filename        *[]string
 	relativeDirname *string
-	status *string
-	distinct *bool
+	status          *string
+	distinct        *bool
 }
 
 // Decoder name
@@ -260,7 +260,7 @@ func (r ApiApiControllersDecoderControllerGetDecodersRequest) Offset(offset int3
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersDecoderControllerGetDecodersRequest) Limit(limit int32) ApiApiControllersDecoderControllerGetDecodersRequest {
 	r.limit = &limit
 	return r
@@ -323,24 +323,25 @@ ApiControllersDecoderControllerGetDecoders List decoders
 
 Return information about all decoders included in ossec.conf. This information include decoder's route, decoder's name, decoder's file among others
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersDecoderControllerGetDecodersRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersDecoderControllerGetDecodersRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecoders(ctx context.Context) ApiApiControllersDecoderControllerGetDecodersRequest {
 	return ApiApiControllersDecoderControllerGetDecodersRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersDecoderControllerGetDecoders200Response
+//
+//	@return ApiControllersDecoderControllerGetDecoders200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r ApiApiControllersDecoderControllerGetDecodersRequest) (*ApiControllersDecoderControllerGetDecoders200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersDecoderControllerGetDecoders200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersDecoderControllerGetDecoders200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerGetDecoders")
@@ -478,8 +479,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -489,8 +490,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -500,8 +501,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -511,8 +512,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -522,8 +523,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -541,20 +542,20 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersExecute(r
 }
 
 type ApiApiControllersDecoderControllerGetDecodersFilesRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	filename *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	filename        *[]string
 	relativeDirname *string
-	status *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	status          *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -575,7 +576,7 @@ func (r ApiApiControllersDecoderControllerGetDecodersFilesRequest) Offset(offset
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersDecoderControllerGetDecodersFilesRequest) Limit(limit int32) ApiApiControllersDecoderControllerGetDecodersFilesRequest {
 	r.limit = &limit
 	return r
@@ -638,24 +639,25 @@ ApiControllersDecoderControllerGetDecodersFiles Get files
 
 Return information about all decoders files used in Wazuh. This information include decoder's file, decoder's route and decoder's status among others
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersDecoderControllerGetDecodersFilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersDecoderControllerGetDecodersFilesRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFiles(ctx context.Context) ApiApiControllersDecoderControllerGetDecodersFilesRequest {
 	return ApiApiControllersDecoderControllerGetDecodersFilesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersDecoderControllerGetDecodersFiles200Response
+//
+//	@return ApiControllersDecoderControllerGetDecodersFiles200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExecute(r ApiApiControllersDecoderControllerGetDecodersFilesRequest) (*ApiControllersDecoderControllerGetDecodersFiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersDecoderControllerGetDecodersFiles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersDecoderControllerGetDecodersFiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerGetDecodersFiles")
@@ -782,8 +784,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -793,8 +795,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -804,8 +806,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -815,8 +817,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -826,8 +828,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -845,15 +847,15 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersFilesExec
 }
 
 type ApiApiControllersDecoderControllerGetDecodersParentsRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
 }
 
 // Show results in human-readable format
@@ -874,7 +876,7 @@ func (r ApiApiControllersDecoderControllerGetDecodersParentsRequest) Offset(offs
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersDecoderControllerGetDecodersParentsRequest) Limit(limit int32) ApiApiControllersDecoderControllerGetDecodersParentsRequest {
 	r.limit = &limit
 	return r
@@ -907,24 +909,25 @@ ApiControllersDecoderControllerGetDecodersParents Get parent decoders
 
 Return information about all parent decoders. A parent decoder is a decoder used as base of other decoders
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersDecoderControllerGetDecodersParentsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersDecoderControllerGetDecodersParentsRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParents(ctx context.Context) ApiApiControllersDecoderControllerGetDecodersParentsRequest {
 	return ApiApiControllersDecoderControllerGetDecodersParentsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsExecute(r ApiApiControllersDecoderControllerGetDecodersParentsRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerGetDecodersParents")
@@ -1025,8 +1028,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1036,8 +1039,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1047,8 +1050,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1058,8 +1061,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1069,8 +1072,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1088,12 +1091,12 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetDecodersParentsEx
 }
 
 type ApiApiControllersDecoderControllerGetFileRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
-	raw *bool
+	raw             *bool
 	relativeDirname *string
 }
 
@@ -1130,26 +1133,27 @@ ApiControllersDecoderControllerGetFile Get decoders file content
 
 Get the content of a specified decoder file
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersDecoderControllerGetFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersDecoderControllerGetFileRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetFile(ctx context.Context, filename string) ApiApiControllersDecoderControllerGetFileRequest {
 	return ApiApiControllersDecoderControllerGetFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r ApiApiControllersDecoderControllerGetFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerGetFile")
@@ -1228,8 +1232,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1239,8 +1243,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1250,8 +1254,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1261,8 +1265,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1272,8 +1276,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1291,13 +1295,13 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerGetFileExecute(r Api
 }
 
 type ApiApiControllersDecoderControllerPutFileRequest struct {
-	ctx context.Context
-	ApiService *DecodersAPIService
-	filename string
-	body *os.File
-	pretty *bool
+	ctx             context.Context
+	ApiService      *DecodersAPIService
+	filename        string
+	body            *os.File
+	pretty          *bool
 	waitForComplete *bool
-	overwrite *bool
+	overwrite       *bool
 	relativeDirname *string
 }
 
@@ -1340,26 +1344,27 @@ ApiControllersDecoderControllerPutFile Update decoders file
 
 Upload or replace a user decoder file content
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersDecoderControllerPutFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersDecoderControllerPutFileRequest
 */
 func (a *DecodersAPIService) ApiControllersDecoderControllerPutFile(ctx context.Context, filename string) ApiApiControllersDecoderControllerPutFileRequest {
 	return ApiApiControllersDecoderControllerPutFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r ApiApiControllersDecoderControllerPutFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DecodersAPIService.ApiControllersDecoderControllerPutFile")
@@ -1446,8 +1451,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1457,8 +1462,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1468,8 +1473,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1479,8 +1484,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -1490,8 +1495,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -1501,8 +1506,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1512,8 +1517,8 @@ func (a *DecodersAPIService) ApiControllersDecoderControllerPutFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

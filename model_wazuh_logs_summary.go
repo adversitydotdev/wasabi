@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -19,39 +19,39 @@ var _ MappedNullable = &WazuhLogsSummary{}
 
 // WazuhLogsSummary struct for WazuhLogsSummary
 type WazuhLogsSummary struct {
-	IndexerConnector *LogSummary `json:"indexer-connector,omitempty"`
-	WazuhAgentlessd *LogSummary `json:"wazuh-agentlessd,omitempty"`
-	WazuhAnalysisd *LogSummary `json:"wazuh-analysisd,omitempty"`
-	WazuhAuthd *LogSummary `json:"wazuh-authd,omitempty"`
-	WazuhCsyslogd *LogSummary `json:"wazuh-csyslogd,omitempty"`
-	WazuhDbd *LogSummary `json:"wazuh-dbd,omitempty"`
-	WazuhExecd *LogSummary `json:"wazuh-execd,omitempty"`
-	WazuhIntegratord *LogSummary `json:"wazuh-integratord,omitempty"`
-	WazuhMaild *LogSummary `json:"wazuh-maild,omitempty"`
-	WazuhMonitord *LogSummary `json:"wazuh-monitord,omitempty"`
-	WazuhLogcollector *LogSummary `json:"wazuh-logcollector,omitempty"`
-	WazuhRemoted *LogSummary `json:"wazuh-remoted,omitempty"`
-	WazuhReportd *LogSummary `json:"wazuh-reportd,omitempty"`
-	Rootcheck *LogSummary `json:"rootcheck,omitempty"`
-	WazuhSyscheckd *LogSummary `json:"wazuh-syscheckd,omitempty"`
-	Sca *LogSummary `json:"sca,omitempty"`
-	WazuhDb *LogSummary `json:"wazuh-db,omitempty"`
-	WazuhModulesd *LogSummary `json:"wazuh-modulesd,omitempty"`
-	WazuhModulesdAgentUpgrade *LogSummary `json:"wazuh-modulesd:agent-upgrade,omitempty"`
-	WazuhModulesdAwsS3 *LogSummary `json:"wazuh-modulesd:aws-s3,omitempty"`
-	WazuhModulesdAzureLogs *LogSummary `json:"wazuh-modulesd:azure-logs,omitempty"`
-	WazuhModulesdCiscat *LogSummary `json:"wazuh-modulesd:ciscat,omitempty"`
-	WazuhModulesdControl *LogSummary `json:"wazuh-modulesd:control,omitempty"`
-	WazuhModulesdCommand *LogSummary `json:"wazuh-modulesd:command,omitempty"`
-	WazuhModulesdContentManager *LogSummary `json:"wazuh-modulesd:content_manager,omitempty"`
-	WazuhModulesdDatabase *LogSummary `json:"wazuh-modulesd:database,omitempty"`
-	WazuhModulesdDockerListener *LogSummary `json:"wazuh-modulesd:docker-listener,omitempty"`
-	WazuhModulesdDownload *LogSummary `json:"wazuh-modulesd:download,omitempty"`
-	WazuhModulesdOscap *LogSummary `json:"wazuh-modulesd:oscap,omitempty"`
-	WazuhModulesdOsquery *LogSummary `json:"wazuh-modulesd:osquery,omitempty"`
-	WazuhModulesdSyscollector *LogSummary `json:"wazuh-modulesd:syscollector,omitempty"`
+	IndexerConnector                  *LogSummary `json:"indexer-connector,omitempty"`
+	WazuhAgentlessd                   *LogSummary `json:"wazuh-agentlessd,omitempty"`
+	WazuhAnalysisd                    *LogSummary `json:"wazuh-analysisd,omitempty"`
+	WazuhAuthd                        *LogSummary `json:"wazuh-authd,omitempty"`
+	WazuhCsyslogd                     *LogSummary `json:"wazuh-csyslogd,omitempty"`
+	WazuhDbd                          *LogSummary `json:"wazuh-dbd,omitempty"`
+	WazuhExecd                        *LogSummary `json:"wazuh-execd,omitempty"`
+	WazuhIntegratord                  *LogSummary `json:"wazuh-integratord,omitempty"`
+	WazuhMaild                        *LogSummary `json:"wazuh-maild,omitempty"`
+	WazuhMonitord                     *LogSummary `json:"wazuh-monitord,omitempty"`
+	WazuhLogcollector                 *LogSummary `json:"wazuh-logcollector,omitempty"`
+	WazuhRemoted                      *LogSummary `json:"wazuh-remoted,omitempty"`
+	WazuhReportd                      *LogSummary `json:"wazuh-reportd,omitempty"`
+	Rootcheck                         *LogSummary `json:"rootcheck,omitempty"`
+	WazuhSyscheckd                    *LogSummary `json:"wazuh-syscheckd,omitempty"`
+	Sca                               *LogSummary `json:"sca,omitempty"`
+	WazuhDb                           *LogSummary `json:"wazuh-db,omitempty"`
+	WazuhModulesd                     *LogSummary `json:"wazuh-modulesd,omitempty"`
+	WazuhModulesdAgentUpgrade         *LogSummary `json:"wazuh-modulesd:agent-upgrade,omitempty"`
+	WazuhModulesdAwsS3                *LogSummary `json:"wazuh-modulesd:aws-s3,omitempty"`
+	WazuhModulesdAzureLogs            *LogSummary `json:"wazuh-modulesd:azure-logs,omitempty"`
+	WazuhModulesdCiscat               *LogSummary `json:"wazuh-modulesd:ciscat,omitempty"`
+	WazuhModulesdControl              *LogSummary `json:"wazuh-modulesd:control,omitempty"`
+	WazuhModulesdCommand              *LogSummary `json:"wazuh-modulesd:command,omitempty"`
+	WazuhModulesdContentManager       *LogSummary `json:"wazuh-modulesd:content_manager,omitempty"`
+	WazuhModulesdDatabase             *LogSummary `json:"wazuh-modulesd:database,omitempty"`
+	WazuhModulesdDockerListener       *LogSummary `json:"wazuh-modulesd:docker-listener,omitempty"`
+	WazuhModulesdDownload             *LogSummary `json:"wazuh-modulesd:download,omitempty"`
+	WazuhModulesdOscap                *LogSummary `json:"wazuh-modulesd:oscap,omitempty"`
+	WazuhModulesdOsquery              *LogSummary `json:"wazuh-modulesd:osquery,omitempty"`
+	WazuhModulesdSyscollector         *LogSummary `json:"wazuh-modulesd:syscollector,omitempty"`
 	WazuhModulesdVulnerabilityScanner *LogSummary `json:"wazuh-modulesd:vulnerability-scanner,omitempty"`
-	WazuhModulesdTaskManager *LogSummary `json:"wazuh-modulesd:task-manager,omitempty"`
+	WazuhModulesdTaskManager          *LogSummary `json:"wazuh-modulesd:task-manager,omitempty"`
 }
 
 // NewWazuhLogsSummary instantiates a new WazuhLogsSummary object
@@ -1128,7 +1128,7 @@ func (o *WazuhLogsSummary) SetWazuhModulesdTaskManager(v LogSummary) {
 }
 
 func (o WazuhLogsSummary) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1274,5 +1274,3 @@ func (v *NullableWazuhLogsSummary) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

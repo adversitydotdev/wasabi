@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] 
-**Platform** | Pointer to **string** |  | [optional] 
-**Version** | Pointer to **string** |  | [optional] 
+**Name** | Pointer to **string** |  | [optional]
+**Platform** | Pointer to **string** |  | [optional]
+**Version** | Pointer to **string** |  | [optional]
 
 ## Methods
 

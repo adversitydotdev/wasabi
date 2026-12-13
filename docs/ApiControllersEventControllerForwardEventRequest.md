@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Events** | **[]string** | Bulk of events | 
+**Events** | **[]string** | Bulk of events |
 
 ## Methods
 

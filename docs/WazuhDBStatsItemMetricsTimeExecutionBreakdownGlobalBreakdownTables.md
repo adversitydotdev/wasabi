@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Agent** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent.md) |  | [optional] 
-**Belongs** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs.md) |  | [optional] 
-**Group** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup.md) |  | [optional] 
-**Labels** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels.md) |  | [optional] 
+**Agent** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent.md) |  | [optional]
+**Belongs** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs.md) |  | [optional]
+**Group** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup.md) |  | [optional]
+**Labels** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels.md) |  | [optional]
 
 ## Methods
 

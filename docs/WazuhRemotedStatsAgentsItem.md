@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Timestamp** | Pointer to **time.Time** | Daemon stats request time | [optional] 
-**Name** | Pointer to **string** | Daemon name | [optional] 
-**Agents** | Pointer to [**[]WazuhRemotedStatsAgentsItemAgentsInner**](WazuhRemotedStatsAgentsItemAgentsInner.md) |  | [optional] 
+**Timestamp** | Pointer to **time.Time** | Daemon stats request time | [optional]
+**Name** | Pointer to **string** | Daemon name | [optional]
+**Agents** | Pointer to [**[]WazuhRemotedStatsAgentsItemAgentsInner**](WazuhRemotedStatsAgentsItemAgentsInner.md) |  | [optional]
 
 ## Methods
 

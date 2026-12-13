@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Tag** | Pointer to **string** | Version in the format vX.Y.Z | [optional] 
-**Description** | Pointer to **string** |  | [optional] 
-**Title** | Pointer to **string** |  | [optional] 
-**PublishedDate** | Pointer to **string** |  | [optional] 
-**Semver** | Pointer to [**NewVersionsLastAvailableMajorSemver**](NewVersionsLastAvailableMajorSemver.md) |  | [optional] 
+**Tag** | Pointer to **string** | Version in the format vX.Y.Z | [optional]
+**Description** | Pointer to **string** |  | [optional]
+**Title** | Pointer to **string** |  | [optional]
+**PublishedDate** | Pointer to **string** |  | [optional]
+**Semver** | Pointer to [**NewVersionsLastAvailableMajorSemver**](NewVersionsLastAvailableMajorSemver.md) |  | [optional]
 
 ## Methods
 

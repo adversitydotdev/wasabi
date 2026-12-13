@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeleteGroup** | Pointer to **int32** |  | [optional] 
-**FindGroup** | Pointer to **int32** |  | [optional] 
-**InsertAgentGroup** | Pointer to **int32** |  | [optional] 
-**SelectGroups** | Pointer to **int32** |  | [optional] 
+**DeleteGroup** | Pointer to **int32** |  | [optional]
+**FindGroup** | Pointer to **int32** |  | [optional]
+**InsertAgentGroup** | Pointer to **int32** |  | [optional]
+**SelectGroups** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

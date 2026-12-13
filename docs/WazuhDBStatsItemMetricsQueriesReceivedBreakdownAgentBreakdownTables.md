@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ciscat** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat.md) |  | [optional] 
-**Rootcheck** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck.md) |  | [optional] 
-**Sca** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca.md) |  | [optional] 
-**Sync** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync.md) |  | [optional] 
-**Syscheck** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck.md) |  | [optional] 
-**Syscollector** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector.md) |  | [optional] 
+**Ciscat** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat.md) |  | [optional]
+**Rootcheck** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck.md) |  | [optional]
+**Sca** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca.md) |  | [optional]
+**Sync** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync.md) |  | [optional]
+**Syscheck** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck.md) |  | [optional]
+**Syscollector** | Pointer to [**WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector**](WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector.md) |  | [optional]
 
 ## Methods
 

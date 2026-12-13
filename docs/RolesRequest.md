@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Role name | 
+**Name** | **string** | Role name |
 
 ## Methods
 

@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filename** | Pointer to **string** | Name of the file | [optional] 
-**RelativeDirname** | Pointer to **string** | Folder path where the file is located. This path is relative to the Wazuh installation path | [optional] 
-**Status** | Pointer to **string** | Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration | [optional] 
-**Description** | Pointer to **string** | Rule description. This description is shown when an alert matching the rule is raised | [optional] 
-**Details** | Pointer to **map[string]interface{}** | Rule definition details | [optional] 
-**Gdpr** | Pointer to **[]string** | GDPR checks the rule is checking | [optional] 
-**Gpg13** | Pointer to **[]string** | GPG13 checks the rule is checking | [optional] 
-**Groups** | Pointer to **[]string** | Groups the rule belongs to | [optional] 
-**Hipaa** | Pointer to **[]string** | HIPAA checks the rule is checking | [optional] 
-**Id** | Pointer to **int32** | Rule ID | [optional] 
-**Level** | Pointer to **int32** | Rule level | [optional] 
-**Nist80053** | Pointer to **[]string** | NIST-800-53 checks the rule is checking | [optional] 
-**Tsc** | Pointer to **[]string** | TSC checks the rule is checking | [optional] 
-**Pci** | Pointer to **[]string** | PCI DSS checks the rule is checking | [optional] 
+**Filename** | Pointer to **string** | Name of the file | [optional]
+**RelativeDirname** | Pointer to **string** | Folder path where the file is located. This path is relative to the Wazuh installation path | [optional]
+**Status** | Pointer to **string** | Whether the specified ruleset file is enabled or disabled in Wazuh manager configuration | [optional]
+**Description** | Pointer to **string** | Rule description. This description is shown when an alert matching the rule is raised | [optional]
+**Details** | Pointer to **map[string]interface{}** | Rule definition details | [optional]
+**Gdpr** | Pointer to **[]string** | GDPR checks the rule is checking | [optional]
+**Gpg13** | Pointer to **[]string** | GPG13 checks the rule is checking | [optional]
+**Groups** | Pointer to **[]string** | Groups the rule belongs to | [optional]
+**Hipaa** | Pointer to **[]string** | HIPAA checks the rule is checking | [optional]
+**Id** | Pointer to **int32** | Rule ID | [optional]
+**Level** | Pointer to **int32** | Rule level | [optional]
+**Nist80053** | Pointer to **[]string** | NIST-800-53 checks the rule is checking | [optional]
+**Tsc** | Pointer to **[]string** | TSC checks the rule is checking | [optional]
+**Pci** | Pointer to **[]string** | PCI DSS checks the rule is checking | [optional]
 
 ## Methods
 

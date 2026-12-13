@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | Pointer to **string** | A description of what is being checked | [optional] 
-**Directory** | Pointer to **string** | Analyzed directories | [optional] 
-**File** | Pointer to **string** | Analyzed file path | [optional] 
-**Id** | Pointer to **int32** | Policy check ID. A policy contains multiple checks | [optional] 
-**PolicyId** | Pointer to **string** | Scanned policy ID | [optional] 
-**Process** | Pointer to **string** | Check whether a process is running or not. It&#39;s only returned when the checked process is running | [optional] 
-**Rationale** | Pointer to **string** | Explain why this check is necessary | [optional] 
-**References** | Pointer to **string** | A link to a documentation page about the check | [optional] 
-**Registry** | Pointer to **string** | Analyzed registry | [optional] 
-**Remediation** | Pointer to **string** | Explain how to fix the check, this field is very useful in case the check failed | [optional] 
-**Result** | Pointer to **string** | Check result | [optional] 
-**Title** | Pointer to **string** | A brief description of what is being checked | [optional] 
-**Condition** | Pointer to **string** | Specify how rule results are aggregated in order to calculate the final value of a check | [optional] 
+**Description** | Pointer to **string** | A description of what is being checked | [optional]
+**Directory** | Pointer to **string** | Analyzed directories | [optional]
+**File** | Pointer to **string** | Analyzed file path | [optional]
+**Id** | Pointer to **int32** | Policy check ID. A policy contains multiple checks | [optional]
+**PolicyId** | Pointer to **string** | Scanned policy ID | [optional]
+**Process** | Pointer to **string** | Check whether a process is running or not. It&#39;s only returned when the checked process is running | [optional]
+**Rationale** | Pointer to **string** | Explain why this check is necessary | [optional]
+**References** | Pointer to **string** | A link to a documentation page about the check | [optional]
+**Registry** | Pointer to **string** | Analyzed registry | [optional]
+**Remediation** | Pointer to **string** | Explain how to fix the check, this field is very useful in case the check failed | [optional]
+**Result** | Pointer to **string** | Check result | [optional]
+**Title** | Pointer to **string** | A brief description of what is being checked | [optional]
+**Condition** | Pointer to **string** | Specify how rule results are aggregated in order to calculate the final value of a check | [optional]
 
 ## Methods
 

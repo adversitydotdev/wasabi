@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,20 +16,19 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
-	"reflect"
 	"os"
+	"reflect"
+	"strings"
 )
-
 
 // ListsAPIService ListsAPI service
 type ListsAPIService service
 
 type ApiApiControllersCdbListControllerDeleteFileRequest struct {
-	ctx context.Context
-	ApiService *ListsAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ListsAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -54,26 +53,27 @@ ApiControllersCdbListControllerDeleteFile Delete CDB list file
 
 Delete a specified CDB list file. Only the filename can be specified. It will be searched recursively if not found
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (CDB list) to get/edit/delete.
- @return ApiApiControllersCdbListControllerDeleteFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (CDB list) to get/edit/delete.
+	@return ApiApiControllersCdbListControllerDeleteFileRequest
 */
 func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFile(ctx context.Context, filename string) ApiApiControllersCdbListControllerDeleteFileRequest {
 	return ApiApiControllersCdbListControllerDeleteFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerUpdateConfiguration200Response
+//
+//	@return ApiControllersClusterControllerUpdateConfiguration200Response
 func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r ApiApiControllersCdbListControllerDeleteFileRequest) (*ApiControllersClusterControllerUpdateConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerUpdateConfiguration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerUpdateConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ListsAPIService.ApiControllersCdbListControllerDeleteFile")
@@ -146,8 +146,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -157,8 +157,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -168,8 +168,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -179,8 +179,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -190,8 +190,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -209,12 +209,12 @@ func (a *ListsAPIService) ApiControllersCdbListControllerDeleteFileExecute(r Api
 }
 
 type ApiApiControllersCdbListControllerGetFileRequest struct {
-	ctx context.Context
-	ApiService *ListsAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ListsAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
-	raw *bool
+	raw             *bool
 }
 
 // Show results in human-readable format
@@ -244,26 +244,27 @@ ApiControllersCdbListControllerGetFile Get CDB list file content
 
 Return the content of a CDB list file. Only the filename can be specified. It will be searched recursively if not found
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (CDB list) to get/edit/delete.
- @return ApiApiControllersCdbListControllerGetFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (CDB list) to get/edit/delete.
+	@return ApiApiControllersCdbListControllerGetFileRequest
 */
 func (a *ListsAPIService) ApiControllersCdbListControllerGetFile(ctx context.Context, filename string) ApiApiControllersCdbListControllerGetFileRequest {
 	return ApiApiControllersCdbListControllerGetFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersCdbListControllerGetFile200Response
+//
+//	@return ApiControllersCdbListControllerGetFile200Response
 func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApiControllersCdbListControllerGetFileRequest) (*ApiControllersCdbListControllerGetFile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersCdbListControllerGetFile200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersCdbListControllerGetFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ListsAPIService.ApiControllersCdbListControllerGetFile")
@@ -339,8 +340,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -350,8 +351,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -361,8 +362,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -372,8 +373,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -383,8 +384,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -402,19 +403,19 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetFileExecute(r ApiApi
 }
 
 type ApiApiControllersCdbListControllerGetListsRequest struct {
-	ctx context.Context
-	ApiService *ListsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ListsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
 	relativeDirname *string
-	filename *[]string
-	q *string
-	distinct *bool
+	filename        *[]string
+	q               *string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -435,7 +436,7 @@ func (r ApiApiControllersCdbListControllerGetListsRequest) Offset(offset int32) 
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersCdbListControllerGetListsRequest) Limit(limit int32) ApiApiControllersCdbListControllerGetListsRequest {
 	r.limit = &limit
 	return r
@@ -492,24 +493,25 @@ ApiControllersCdbListControllerGetLists Get CDB lists info
 
 Return the contents of all CDB lists. Optionally, the result can be filtered by several criteria. See available parameters for more details
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersCdbListControllerGetListsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersCdbListControllerGetListsRequest
 */
 func (a *ListsAPIService) ApiControllersCdbListControllerGetLists(ctx context.Context) ApiApiControllersCdbListControllerGetListsRequest {
 	return ApiApiControllersCdbListControllerGetListsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersCdbListControllerGetLists200Response
+//
+//	@return ApiControllersCdbListControllerGetLists200Response
 func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiApiControllersCdbListControllerGetListsRequest) (*ApiControllersCdbListControllerGetLists200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersCdbListControllerGetLists200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersCdbListControllerGetLists200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ListsAPIService.ApiControllersCdbListControllerGetLists")
@@ -633,8 +635,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -644,8 +646,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -655,8 +657,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -666,8 +668,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -677,8 +679,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -696,16 +698,16 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsExecute(r ApiAp
 }
 
 type ApiApiControllersCdbListControllerGetListsFilesRequest struct {
-	ctx context.Context
-	ApiService *ListsAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ListsAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
 	relativeDirname *string
-	filename *[]string
+	filename        *[]string
 }
 
 // Show results in human-readable format
@@ -726,7 +728,7 @@ func (r ApiApiControllersCdbListControllerGetListsFilesRequest) Offset(offset in
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersCdbListControllerGetListsFilesRequest) Limit(limit int32) ApiApiControllersCdbListControllerGetListsFilesRequest {
 	r.limit = &limit
 	return r
@@ -765,24 +767,25 @@ ApiControllersCdbListControllerGetListsFiles Get CDB lists files
 
 Return the path from all CDB lists. Use this method to know all the CDB lists and their location in the filesystem relative to Wazuh installation folder
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersCdbListControllerGetListsFilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersCdbListControllerGetListsFilesRequest
 */
 func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFiles(ctx context.Context) ApiApiControllersCdbListControllerGetListsFilesRequest {
 	return ApiApiControllersCdbListControllerGetListsFilesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersCdbListControllerGetFile200Response
+//
+//	@return ApiControllersCdbListControllerGetFile200Response
 func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r ApiApiControllersCdbListControllerGetListsFilesRequest) (*ApiControllersCdbListControllerGetFile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersCdbListControllerGetFile200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersCdbListControllerGetFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ListsAPIService.ApiControllersCdbListControllerGetListsFiles")
@@ -886,8 +889,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -897,8 +900,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -908,8 +911,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -919,8 +922,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -930,8 +933,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -949,13 +952,13 @@ func (a *ListsAPIService) ApiControllersCdbListControllerGetListsFilesExecute(r 
 }
 
 type ApiApiControllersCdbListControllerPutFileRequest struct {
-	ctx context.Context
-	ApiService *ListsAPIService
-	filename string
-	body *os.File
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ListsAPIService
+	filename        string
+	body            *os.File
+	pretty          *bool
 	waitForComplete *bool
-	overwrite *bool
+	overwrite       *bool
 }
 
 // Content of the file to be uploaded
@@ -991,26 +994,27 @@ ApiControllersCdbListControllerPutFile Update CDB list file
 
 Replace or upload a CDB list file with the data contained in the API request
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (CDB list) to get/edit/delete.
- @return ApiApiControllersCdbListControllerPutFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (CDB list) to get/edit/delete.
+	@return ApiApiControllersCdbListControllerPutFileRequest
 */
 func (a *ListsAPIService) ApiControllersCdbListControllerPutFile(ctx context.Context, filename string) ApiApiControllersCdbListControllerPutFileRequest {
 	return ApiApiControllersCdbListControllerPutFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersClusterControllerUpdateConfiguration200Response
+//
+//	@return ApiControllersClusterControllerUpdateConfiguration200Response
 func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApiControllersCdbListControllerPutFileRequest) (*ApiControllersClusterControllerUpdateConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersClusterControllerUpdateConfiguration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersClusterControllerUpdateConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ListsAPIService.ApiControllersCdbListControllerPutFile")
@@ -1094,8 +1098,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1105,8 +1109,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1116,8 +1120,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1127,8 +1131,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -1138,8 +1142,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1149,8 +1153,8 @@ func (a *ListsAPIService) ApiControllersCdbListControllerPutFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

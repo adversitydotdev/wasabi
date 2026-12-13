@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -16,20 +16,19 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
-	"reflect"
 	"os"
+	"reflect"
+	"strings"
 )
-
 
 // RulesAPIService RulesAPI service
 type RulesAPIService service
 
 type ApiApiControllersRuleControllerDeleteFileRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
 	relativeDirname *string
 }
@@ -61,26 +60,27 @@ ApiControllersRuleControllerDeleteFile Delete rules file
 
 Delete a specified rule file
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersRuleControllerDeleteFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersRuleControllerDeleteFileRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerDeleteFile(ctx context.Context, filename string) ApiApiControllersRuleControllerDeleteFileRequest {
 	return ApiApiControllersRuleControllerDeleteFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApiControllersRuleControllerDeleteFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerDeleteFile")
@@ -156,8 +156,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -167,8 +167,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -178,8 +178,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -189,8 +189,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -200,8 +200,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -219,12 +219,12 @@ func (a *RulesAPIService) ApiControllersRuleControllerDeleteFileExecute(r ApiApi
 }
 
 type ApiApiControllersRuleControllerGetFileRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	filename string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	filename        string
+	pretty          *bool
 	waitForComplete *bool
-	raw *bool
+	raw             *bool
 	relativeDirname *string
 }
 
@@ -261,26 +261,27 @@ ApiControllersRuleControllerGetFile Get rules file content
 
 Get the content of a specified rule in the ruleset
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersRuleControllerGetFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersRuleControllerGetFileRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerGetFile(ctx context.Context, filename string) ApiApiControllersRuleControllerGetFileRequest {
 	return ApiApiControllersRuleControllerGetFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiControllersRuleControllerGetFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerGetFile")
@@ -359,8 +360,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -370,8 +371,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -381,8 +382,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -392,8 +393,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -403,8 +404,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -422,30 +423,30 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetFileExecute(r ApiApiCon
 }
 
 type ApiApiControllersRuleControllerGetRulesRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	ruleIds *[]int32
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	ruleIds         *[]int32
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	select_ *[]string
-	sort *string
-	search *string
-	q *string
-	status *string
-	group *string
-	level *string
-	filename *[]string
+	offset          *int32
+	limit           *int32
+	select_         *[]string
+	sort            *string
+	search          *string
+	q               *string
+	status          *string
+	group           *string
+	level           *string
+	filename        *[]string
 	relativeDirname *string
-	pciDss *string
-	gdpr *string
-	gpg13 *string
-	hipaa *string
-	nist80053 *string
-	tsc *string
-	mitre *string
-	distinct *bool
+	pciDss          *string
+	gdpr            *string
+	gpg13           *string
+	hipaa           *string
+	nist80053       *string
+	tsc             *string
+	mitre           *string
+	distinct        *bool
 }
 
 // List of rule IDs
@@ -472,7 +473,7 @@ func (r ApiApiControllersRuleControllerGetRulesRequest) Offset(offset int32) Api
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersRuleControllerGetRulesRequest) Limit(limit int32) ApiApiControllersRuleControllerGetRulesRequest {
 	r.limit = &limit
 	return r
@@ -589,24 +590,25 @@ ApiControllersRuleControllerGetRules List rules
 
 Return a list containing information about each rule such as file where it's defined, description, rule group, status, etc
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersRuleControllerGetRulesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersRuleControllerGetRulesRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerGetRules(ctx context.Context) ApiApiControllersRuleControllerGetRulesRequest {
 	return ApiApiControllersRuleControllerGetRulesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersRuleControllerGetRules200Response
+//
+//	@return ApiControllersRuleControllerGetRules200Response
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiControllersRuleControllerGetRulesRequest) (*ApiControllersRuleControllerGetRules200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersRuleControllerGetRules200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersRuleControllerGetRules200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerGetRules")
@@ -771,8 +773,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -782,8 +784,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -793,8 +795,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -804,8 +806,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -815,8 +817,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -834,20 +836,20 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesExecute(r ApiApiCo
 }
 
 type ApiApiControllersRuleControllerGetRulesFilesRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
 	relativeDirname *string
-	filename *[]string
-	status *string
-	q *string
-	select_ *[]string
-	distinct *bool
+	filename        *[]string
+	status          *string
+	q               *string
+	select_         *[]string
+	distinct        *bool
 }
 
 // Show results in human-readable format
@@ -868,7 +870,7 @@ func (r ApiApiControllersRuleControllerGetRulesFilesRequest) Offset(offset int32
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersRuleControllerGetRulesFilesRequest) Limit(limit int32) ApiApiControllersRuleControllerGetRulesFilesRequest {
 	r.limit = &limit
 	return r
@@ -931,24 +933,25 @@ ApiControllersRuleControllerGetRulesFiles Get files
 
 Return a list containing all files used to define rules and their status
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersRuleControllerGetRulesFilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersRuleControllerGetRulesFilesRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFiles(ctx context.Context) ApiApiControllersRuleControllerGetRulesFilesRequest {
 	return ApiApiControllersRuleControllerGetRulesFilesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersRuleControllerGetRulesFiles200Response
+//
+//	@return ApiControllersRuleControllerGetRulesFiles200Response
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r ApiApiControllersRuleControllerGetRulesFilesRequest) (*ApiControllersRuleControllerGetRulesFiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersRuleControllerGetRulesFiles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersRuleControllerGetRulesFiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerGetRulesFiles")
@@ -1075,8 +1078,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1086,8 +1089,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1097,8 +1100,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1108,8 +1111,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1119,8 +1122,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1138,14 +1141,14 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesFilesExecute(r Api
 }
 
 type ApiApiControllersRuleControllerGetRulesGroupsRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
 }
 
 // Show results in human-readable format
@@ -1166,7 +1169,7 @@ func (r ApiApiControllersRuleControllerGetRulesGroupsRequest) Offset(offset int3
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersRuleControllerGetRulesGroupsRequest) Limit(limit int32) ApiApiControllersRuleControllerGetRulesGroupsRequest {
 	r.limit = &limit
 	return r
@@ -1193,24 +1196,25 @@ ApiControllersRuleControllerGetRulesGroups Get groups
 
 Return a list containing all rule groups names
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersRuleControllerGetRulesGroupsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersRuleControllerGetRulesGroupsRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroups(ctx context.Context) ApiApiControllersRuleControllerGetRulesGroupsRequest {
 	return ApiApiControllersRuleControllerGetRulesGroupsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r ApiApiControllersRuleControllerGetRulesGroupsRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerGetRulesGroups")
@@ -1300,8 +1304,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1311,8 +1315,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1322,8 +1326,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1333,8 +1337,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1344,8 +1348,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1363,15 +1367,15 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesGroupsExecute(r Ap
 }
 
 type ApiApiControllersRuleControllerGetRulesRequirementRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	requirement string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	requirement     string
+	pretty          *bool
 	waitForComplete *bool
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
 }
 
 // Show results in human-readable format
@@ -1392,7 +1396,7 @@ func (r ApiApiControllersRuleControllerGetRulesRequirementRequest) Offset(offset
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersRuleControllerGetRulesRequirementRequest) Limit(limit int32) ApiApiControllersRuleControllerGetRulesRequirementRequest {
 	r.limit = &limit
 	return r
@@ -1419,26 +1423,27 @@ ApiControllersRuleControllerGetRulesRequirement Get requirements
 
 Return all specified requirement names defined in the Wazuh ruleset
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param requirement
- @return ApiApiControllersRuleControllerGetRulesRequirementRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param requirement
+	@return ApiApiControllersRuleControllerGetRulesRequirementRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirement(ctx context.Context, requirement string) ApiApiControllersRuleControllerGetRulesRequirementRequest {
 	return ApiApiControllersRuleControllerGetRulesRequirementRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:  a,
+		ctx:         ctx,
 		requirement: requirement,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute(r ApiApiControllersRuleControllerGetRulesRequirementRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerGetRulesRequirement")
@@ -1529,8 +1534,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1540,8 +1545,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1551,8 +1556,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1562,8 +1567,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1573,8 +1578,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1592,13 +1597,13 @@ func (a *RulesAPIService) ApiControllersRuleControllerGetRulesRequirementExecute
 }
 
 type ApiApiControllersRuleControllerPutFileRequest struct {
-	ctx context.Context
-	ApiService *RulesAPIService
-	filename string
-	body *os.File
-	pretty *bool
+	ctx             context.Context
+	ApiService      *RulesAPIService
+	filename        string
+	body            *os.File
+	pretty          *bool
 	waitForComplete *bool
-	overwrite *bool
+	overwrite       *bool
 	relativeDirname *string
 }
 
@@ -1641,26 +1646,27 @@ ApiControllersRuleControllerPutFile Update rules file
 
 Upload or replace a user ruleset file content
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param filename Filename (rule or decoder) to download/upload/edit file.
- @return ApiApiControllersRuleControllerPutFileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param filename Filename (rule or decoder) to download/upload/edit file.
+	@return ApiApiControllersRuleControllerPutFileRequest
 */
 func (a *RulesAPIService) ApiControllersRuleControllerPutFile(ctx context.Context, filename string) ApiApiControllersRuleControllerPutFileRequest {
 	return ApiApiControllersRuleControllerPutFileRequest{
 		ApiService: a,
-		ctx: ctx,
-		filename: filename,
+		ctx:        ctx,
+		filename:   filename,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiControllersRuleControllerPutFileRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RulesAPIService.ApiControllersRuleControllerPutFile")
@@ -1747,8 +1753,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1758,8 +1764,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1769,8 +1775,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1780,8 +1786,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 406 {
@@ -1791,8 +1797,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 413 {
@@ -1802,8 +1808,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1813,8 +1819,8 @@ func (a *RulesAPIService) ApiControllersRuleControllerPutFileExecute(r ApiApiCon
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

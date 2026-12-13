@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CtrlMsgCount** | Pointer to **float32** | Number of control messages received from all agents during the last five seconds | [optional] 
-**DiscardedCount** | Pointer to **float32** | Number of discarded events received from agents during the last five seconds | [optional] 
-**EvtCount** | Pointer to **float32** | Number of events sent to analysisd during the last five seconds | [optional] 
-**SentBytes** | Pointer to **float32** | Number of sent bytes to the agents during the last five seconds | [optional] 
-**QueueSize** | Pointer to **float32** | Usage of the queue to storage events from agents | [optional] 
-**RecvBytes** | Pointer to **float32** | Number of received bytes from all agents during the last five seconds | [optional] 
-**TcpSessions** | Pointer to **float32** | Number of TCP active sessions during the last five seconds | [optional] 
-**TotalQueueSize** | Pointer to **float32** | Total queue size to store events from agents | [optional] 
+**CtrlMsgCount** | Pointer to **float32** | Number of control messages received from all agents during the last five seconds | [optional]
+**DiscardedCount** | Pointer to **float32** | Number of discarded events received from agents during the last five seconds | [optional]
+**EvtCount** | Pointer to **float32** | Number of events sent to analysisd during the last five seconds | [optional]
+**SentBytes** | Pointer to **float32** | Number of sent bytes to the agents during the last five seconds | [optional]
+**QueueSize** | Pointer to **float32** | Usage of the queue to storage events from agents | [optional]
+**RecvBytes** | Pointer to **float32** | Number of received bytes from all agents during the last five seconds | [optional]
+**TcpSessions** | Pointer to **float32** | Number of TCP active sessions during the last five seconds | [optional]
+**TotalQueueSize** | Pointer to **float32** | Total queue size to store events from agents | [optional]
 
 ## Methods
 

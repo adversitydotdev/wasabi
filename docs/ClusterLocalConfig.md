@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ClusterLocalConfigData**](ClusterLocalConfigData.md) |  | [optional] 
+**Data** | Pointer to [**ClusterLocalConfigData**](ClusterLocalConfigData.md) |  | [optional]
 
 ## Methods
 

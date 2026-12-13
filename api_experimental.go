@@ -1,7 +1,7 @@
 /*
 Wazuh API REST
 
-The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions /> 
+The Wazuh API is an open-source RESTful API that allows for interaction with the Wazuh manager from a web browser, command line tools like cURL or any script or program that can make web requests. The Wazuh WUI relies on this heavily and Wazuh’s goal is to accommodate complete remote management of the Wazuh infrastructure via the Wazuh WUI. Use the Wazuh API to easily perform everyday actions like adding an agent, restarting the manager(s) or agent(s) or looking up syscheck details.  # Authentication  Wazuh API endpoints require authentication to be used. Therefore, all calls must include a JSON Web Token. JWT is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. Perform a call with `basicAuth` to `POST /security/user/authenticate` and obtain a JWT token to run any endpoint.  JWT tokens have a default duration of 900 seconds. To change this value, you must perform a call with a valid JWT token to `PUT /security/config`. After this change, you will need to get a new JWT token as all previously issued tokens are revoked when any change is performed on security configuration.  Login with USER and PASSWORD:  `curl -u <USER>:<PASSWORD> -k -X POST \"https://<HOST_IP>:55000/security/user/authenticate\"` ```json {     \"data\": {         \"token\": \"<YOUR_JWT_TOKEN>\"     },     \"error\": 0 } ``` Use the token from the previous response to perform any endpoint request:  `curl -k -X <METHOD> \"https://<HOST_IP>:55000/<ENDPOINT>\" -H  \"Authorization: Bearer <YOUR_JWT_TOKEN>\"`  Change the token base duration:  `curl -k -X PUT \"https://<HOST_IP>:55000/security/config\" -H \"Authorization: Bearer <YOUR_JWT_TOKEN>\" -d '{\"auth_token_exp_timeout\": <NEW_EXPIRE_TIME_IN_SECONDS>}'`  <SecurityDefinitions />
 
 API version: 4.12.0
 */
@@ -19,15 +19,14 @@ import (
 	"reflect"
 )
 
-
 // ExperimentalAPIService ExperimentalAPI service
 type ExperimentalAPIService service
 
 type ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	agentsList *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	agentsList      *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -58,24 +57,25 @@ ApiControllersExperimentalControllerClearRootcheckDatabase Clear rootcheck resul
 
 Clear rootcheck database for all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootcheckDatabase(ctx context.Context) ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest {
 	return ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersMitreControllerGetGroups200Response
+//
+//	@return ApiControllersMitreControllerGetGroups200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootcheckDatabaseExecute(r ApiApiControllersExperimentalControllerClearRootcheckDatabaseRequest) (*ApiControllersMitreControllerGetGroups200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersMitreControllerGetGroups200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersMitreControllerGetGroups200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerClearRootcheckDatabase")
@@ -161,8 +161,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -172,8 +172,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -183,8 +183,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -194,8 +194,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -205,8 +205,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -224,10 +224,10 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearRootch
 }
 
 type ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	agentsList *[]string
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	agentsList      *[]string
+	pretty          *bool
 	waitForComplete *bool
 }
 
@@ -258,24 +258,25 @@ ApiControllersExperimentalControllerClearSyscheckDatabase Clear agents FIM resul
 
 Clear the syscheck database for all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSyscheckDatabase(ctx context.Context) ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest {
 	return ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersAgentControllerRestartAgentsByNode200Response
+//
+//	@return ApiControllersAgentControllerRestartAgentsByNode200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSyscheckDatabaseExecute(r ApiApiControllersExperimentalControllerClearSyscheckDatabaseRequest) (*ApiControllersAgentControllerRestartAgentsByNode200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersAgentControllerRestartAgentsByNode200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersAgentControllerRestartAgentsByNode200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerClearSyscheckDatabase")
@@ -361,8 +362,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -372,8 +373,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -383,8 +384,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -394,8 +395,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -405,8 +406,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -424,24 +425,24 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerClearSysche
 }
 
 type ApiApiControllersExperimentalControllerGetCisCatResultsRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	benchmark *string
-	profile *string
-	pass *int32
-	fail *int32
-	error_ *int32
-	notchecked *int32
-	unknown *int32
-	score *int32
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	benchmark       *string
+	profile         *string
+	pass            *int32
+	fail            *int32
+	error_          *int32
+	notchecked      *int32
+	unknown         *int32
+	score           *int32
 }
 
 // Show results in human-readable format
@@ -468,7 +469,7 @@ func (r ApiApiControllersExperimentalControllerGetCisCatResultsRequest) Offset(o
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetCisCatResultsRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetCisCatResultsRequest {
 	r.limit = &limit
 	return r
@@ -549,24 +550,25 @@ ApiControllersExperimentalControllerGetCisCatResults Get agents CIS-CAT results
 
 Return CIS-CAT results for all agents or a list of them
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetCisCatResultsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetCisCatResultsRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatResults(ctx context.Context) ApiApiControllersExperimentalControllerGetCisCatResultsRequest {
 	return ApiApiControllersExperimentalControllerGetCisCatResultsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersCiscatControllerGetAgentsCiscatResults200Response
+//
+//	@return ApiControllersCiscatControllerGetAgentsCiscatResults200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatResultsExecute(r ApiApiControllersExperimentalControllerGetCisCatResultsRequest) (*ApiControllersCiscatControllerGetAgentsCiscatResults200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersCiscatControllerGetAgentsCiscatResults200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersCiscatControllerGetAgentsCiscatResults200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetCisCatResults")
@@ -702,8 +704,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -713,8 +715,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -724,8 +726,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -735,8 +737,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -746,8 +748,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -765,22 +767,22 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetCisCatRe
 }
 
 type ApiApiControllersExperimentalControllerGetHardwareInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	ramFree *int64
-	ramTotal *int64
-	cpuCores *int32
-	cpuMhz *float32
-	cpuName *string
-	boardSerial *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	ramFree         *int64
+	ramTotal        *int64
+	cpuCores        *int32
+	cpuMhz          *float32
+	cpuName         *string
+	boardSerial     *string
 }
 
 // Show results in human-readable format
@@ -807,7 +809,7 @@ func (r ApiApiControllersExperimentalControllerGetHardwareInfoRequest) Offset(of
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetHardwareInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetHardwareInfoRequest {
 	r.limit = &limit
 	return r
@@ -876,24 +878,25 @@ ApiControllersExperimentalControllerGetHardwareInfo Get agents hardware
 
 Return all agents (or a list of them) hardware info. This information include cpu, ram, scan info among others of all agents
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetHardwareInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetHardwareInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardwareInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetHardwareInfoRequest {
 	return ApiApiControllersExperimentalControllerGetHardwareInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetHardwareInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetHardwareInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardwareInfoExecute(r ApiApiControllersExperimentalControllerGetHardwareInfoRequest) (*ApiControllersExperimentalControllerGetHardwareInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetHardwareInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetHardwareInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetHardwareInfo")
@@ -1023,8 +1026,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1034,8 +1037,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1045,8 +1048,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1056,8 +1059,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1067,8 +1070,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1086,17 +1089,17 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHardware
 }
 
 type ApiApiControllersExperimentalControllerGetHotfixesInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	hotfix *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	hotfix          *string
 }
 
 // Show results in human-readable format
@@ -1123,7 +1126,7 @@ func (r ApiApiControllersExperimentalControllerGetHotfixesInfoRequest) Offset(of
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetHotfixesInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetHotfixesInfoRequest {
 	r.limit = &limit
 	return r
@@ -1162,24 +1165,25 @@ ApiControllersExperimentalControllerGetHotfixesInfo Get agents hotfixes
 
 Return all agents (or a list of them) hotfixes info
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetHotfixesInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetHotfixesInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixesInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetHotfixesInfoRequest {
 	return ApiApiControllersExperimentalControllerGetHotfixesInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetHotfixesInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetHotfixesInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixesInfoExecute(r ApiApiControllersExperimentalControllerGetHotfixesInfoRequest) (*ApiControllersExperimentalControllerGetHotfixesInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetHotfixesInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetHotfixesInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetHotfixesInfo")
@@ -1294,8 +1298,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1305,8 +1309,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1316,8 +1320,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1327,8 +1331,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1338,8 +1342,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1357,20 +1361,20 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetHotfixes
 }
 
 type ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	proto *string
-	address *string
-	broadcast *string
-	netmask *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	proto           *string
+	address         *string
+	broadcast       *string
+	netmask         *string
 }
 
 // Show results in human-readable format
@@ -1397,7 +1401,7 @@ func (r ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest) Off
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest {
 	r.limit = &limit
 	return r
@@ -1454,24 +1458,25 @@ ApiControllersExperimentalControllerGetNetworkAddressInfo Get agents netaddr
 
 Return all agents (or a list of them) IPv4 and IPv6 addresses associated to their network interfaces. This information include used IP protocol, interface, and IP address among others
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkAddressInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest {
 	return ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetNetworkAddressInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetNetworkAddressInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkAddressInfoExecute(r ApiApiControllersExperimentalControllerGetNetworkAddressInfoRequest) (*ApiControllersExperimentalControllerGetNetworkAddressInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetNetworkAddressInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetNetworkAddressInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetNetworkAddressInfo")
@@ -1595,8 +1600,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1606,8 +1611,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -1617,8 +1622,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -1628,8 +1633,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -1639,8 +1644,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1658,29 +1663,29 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkA
 }
 
 type ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	name *string
-	adapter *string
-	type_ *string
-	state *string
-	mtu *int32
-	txPackets *int32
-	rxPackets *int32
-	txBytes *int32
-	rxBytes *int32
-	txErrors *int32
-	rxErrors *int32
-	txDropped *int32
-	rxDropped *int32
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	name            *string
+	adapter         *string
+	type_           *string
+	state           *string
+	mtu             *int32
+	txPackets       *int32
+	rxPackets       *int32
+	txBytes         *int32
+	rxBytes         *int32
+	txErrors        *int32
+	rxErrors        *int32
+	txDropped       *int32
+	rxDropped       *int32
 }
 
 // Show results in human-readable format
@@ -1707,7 +1712,7 @@ func (r ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest) O
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest {
 	r.limit = &limit
 	return r
@@ -1818,24 +1823,25 @@ ApiControllersExperimentalControllerGetNetworkInterfaceInfo Get agents netiface
 
 Return all agents (or a list of them) network interfaces. This information includes rx, scan, tx info and some network information among other
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkInterfaceInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest {
 	return ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkInterfaceInfoExecute(r ApiApiControllersExperimentalControllerGetNetworkInterfaceInfoRequest) (*ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetNetworkInterfaceInfo")
@@ -1986,8 +1992,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -1997,8 +2003,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2008,8 +2014,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2019,8 +2025,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2030,8 +2036,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2049,20 +2055,20 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkI
 }
 
 type ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	iface *string
-	type_ *string
-	gateway *string
-	dhcp *DHCPStatus
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	iface           *string
+	type_           *string
+	gateway         *string
+	dhcp            *DHCPStatus
 }
 
 // Show results in human-readable format
@@ -2089,7 +2095,7 @@ func (r ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest) Of
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest {
 	r.limit = &limit
 	return r
@@ -2146,24 +2152,25 @@ ApiControllersExperimentalControllerGetNetworkProtocolInfo Get agents netproto
 
 Return all agents (or a list of them) routing configuration for each network interface. This information includes interface, type protocol information among other
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkProtocolInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest {
 	return ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkProtocolInfoExecute(r ApiApiControllersExperimentalControllerGetNetworkProtocolInfoRequest) (*ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetNetworkProtocolInfo")
@@ -2287,8 +2294,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2298,8 +2305,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2309,8 +2316,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2320,8 +2327,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2331,8 +2338,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2350,21 +2357,21 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetNetworkP
 }
 
 type ApiApiControllersExperimentalControllerGetOsInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	osName *string
-	architecture *string
-	osVersion *string
-	version *string
-	release *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	osName          *string
+	architecture    *string
+	osVersion       *string
+	version         *string
+	release         *string
 }
 
 // Show results in human-readable format
@@ -2391,7 +2398,7 @@ func (r ApiApiControllersExperimentalControllerGetOsInfoRequest) Offset(offset i
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetOsInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetOsInfoRequest {
 	r.limit = &limit
 	return r
@@ -2454,24 +2461,25 @@ ApiControllersExperimentalControllerGetOsInfo Get agents OS
 
 Return all agents (or a list of them) OS info. This information includes os information, architecture information among other
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetOsInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetOsInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetOsInfoRequest {
 	return ApiApiControllersExperimentalControllerGetOsInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetOsInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetOsInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoExecute(r ApiApiControllersExperimentalControllerGetOsInfoRequest) (*ApiControllersExperimentalControllerGetOsInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetOsInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetOsInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetOsInfo")
@@ -2598,8 +2606,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2609,8 +2617,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2620,8 +2628,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2631,8 +2639,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2642,8 +2650,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2661,21 +2669,21 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetOsInfoEx
 }
 
 type ApiApiControllersExperimentalControllerGetPackagesInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	vendor *string
-	name *string
-	architecture *string
-	format *string
-	version *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	vendor          *string
+	name            *string
+	architecture    *string
+	format          *string
+	version         *string
 }
 
 // Show results in human-readable format
@@ -2702,7 +2710,7 @@ func (r ApiApiControllersExperimentalControllerGetPackagesInfoRequest) Offset(of
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetPackagesInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetPackagesInfoRequest {
 	r.limit = &limit
 	return r
@@ -2765,24 +2773,25 @@ ApiControllersExperimentalControllerGetPackagesInfo Get agents packages
 
 Return all agents (or a list of them) packages info. This information includes name, section, size, and priority information of all packages among other
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetPackagesInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetPackagesInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackagesInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetPackagesInfoRequest {
 	return ApiApiControllersExperimentalControllerGetPackagesInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetPackagesInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetPackagesInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackagesInfoExecute(r ApiApiControllersExperimentalControllerGetPackagesInfoRequest) (*ApiControllersExperimentalControllerGetPackagesInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetPackagesInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetPackagesInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetPackagesInfo")
@@ -2909,8 +2918,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -2920,8 +2929,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -2931,8 +2940,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -2942,8 +2951,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -2953,8 +2962,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2972,24 +2981,24 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPackages
 }
 
 type ApiApiControllersExperimentalControllerGetPortsInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	pid *string
-	protocol *string
-	localIp *string
-	localPort *string
-	remoteIp *string
-	txQueue *string
-	state *string
-	process *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	pid             *string
+	protocol        *string
+	localIp         *string
+	localPort       *string
+	remoteIp        *string
+	txQueue         *string
+	state           *string
+	process         *string
 }
 
 // Show results in human-readable format
@@ -3016,7 +3025,7 @@ func (r ApiApiControllersExperimentalControllerGetPortsInfoRequest) Offset(offse
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetPortsInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetPortsInfoRequest {
 	r.limit = &limit
 	return r
@@ -3097,24 +3106,25 @@ ApiControllersExperimentalControllerGetPortsInfo Get agents ports
 
 Return all agents (or a list of them) ports info. This information includes local IP, Remote IP, protocol information among other
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetPortsInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetPortsInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetPortsInfoRequest {
 	return ApiApiControllersExperimentalControllerGetPortsInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetPortsInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetPortsInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInfoExecute(r ApiApiControllersExperimentalControllerGetPortsInfoRequest) (*ApiControllersExperimentalControllerGetPortsInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetPortsInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetPortsInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetPortsInfo")
@@ -3250,8 +3260,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3261,8 +3271,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3272,8 +3282,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3283,8 +3293,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3294,8 +3304,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3313,30 +3323,30 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetPortsInf
 }
 
 type ApiApiControllersExperimentalControllerGetProcessesInfoRequest struct {
-	ctx context.Context
-	ApiService *ExperimentalAPIService
-	pretty *bool
+	ctx             context.Context
+	ApiService      *ExperimentalAPIService
+	pretty          *bool
 	waitForComplete *bool
-	agentsList *[]string
-	offset *int32
-	limit *int32
-	sort *string
-	search *string
-	select_ *[]string
-	pid *string
-	state *string
-	ppid *string
-	egroup *string
-	euser *string
-	fgroup *string
-	name *string
-	nlwp *string
-	pgrp *string
-	priority *string
-	rgroup *string
-	ruser *string
-	sgroup *string
-	suser *string
+	agentsList      *[]string
+	offset          *int32
+	limit           *int32
+	sort            *string
+	search          *string
+	select_         *[]string
+	pid             *string
+	state           *string
+	ppid            *string
+	egroup          *string
+	euser           *string
+	fgroup          *string
+	name            *string
+	nlwp            *string
+	pgrp            *string
+	priority        *string
+	rgroup          *string
+	ruser           *string
+	sgroup          *string
+	suser           *string
 }
 
 // Show results in human-readable format
@@ -3363,7 +3373,7 @@ func (r ApiApiControllersExperimentalControllerGetProcessesInfoRequest) Offset(o
 	return r
 }
 
-// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded. 
+// Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.
 func (r ApiApiControllersExperimentalControllerGetProcessesInfoRequest) Limit(limit int32) ApiApiControllersExperimentalControllerGetProcessesInfoRequest {
 	r.limit = &limit
 	return r
@@ -3480,24 +3490,25 @@ ApiControllersExperimentalControllerGetProcessesInfo Get agents processes
 
 Return all agents (or a list of them) processes info
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiApiControllersExperimentalControllerGetProcessesInfoRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiApiControllersExperimentalControllerGetProcessesInfoRequest
 */
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcessesInfo(ctx context.Context) ApiApiControllersExperimentalControllerGetProcessesInfoRequest {
 	return ApiApiControllersExperimentalControllerGetProcessesInfoRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ApiControllersExperimentalControllerGetProcessesInfo200Response
+//
+//	@return ApiControllersExperimentalControllerGetProcessesInfo200Response
 func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcessesInfoExecute(r ApiApiControllersExperimentalControllerGetProcessesInfoRequest) (*ApiControllersExperimentalControllerGetProcessesInfo200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ApiControllersExperimentalControllerGetProcessesInfo200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ApiControllersExperimentalControllerGetProcessesInfo200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ExperimentalAPIService.ApiControllersExperimentalControllerGetProcessesInfo")
@@ -3651,8 +3662,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcesse
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -3662,8 +3673,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcesse
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -3673,8 +3684,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcesse
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 405 {
@@ -3684,8 +3695,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcesse
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
@@ -3695,8 +3706,8 @@ func (a *ExperimentalAPIService) ApiControllersExperimentalControllerGetProcesse
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

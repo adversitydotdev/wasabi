@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Data** | Pointer to [**ApiControllersClusterControllerGetNodeConfig200ResponseData**](ApiControllersClusterControllerGetNodeConfig200ResponseData.md) |  | [optional] 
+**Data** | Pointer to [**ApiControllersClusterControllerGetNodeConfig200ResponseData**](ApiControllersClusterControllerGetNodeConfig200ResponseData.md) |  | [optional]
 
 ## Methods
 

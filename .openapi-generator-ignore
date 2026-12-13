@@ -21,3 +21,10 @@
 #docs/*.md
 # Then explicitly reverse the ignore rule for a single file:
 #!docs/README.md
+
+# Hand-maintained files; do not let the generator overwrite/recreate them
+.gitignore
+.travis.yml
+git_push.sh
+go.mod
+go.sum

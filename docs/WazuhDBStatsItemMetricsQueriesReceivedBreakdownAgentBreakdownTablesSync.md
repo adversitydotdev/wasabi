@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dbsync** | Pointer to **int32** |  | [optional] 
+**Dbsync** | Pointer to **int32** |  | [optional]
 
 ## Methods
 

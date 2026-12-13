@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Control** | Pointer to **int32** | Control messages received from agents | [optional] 
-**ControlBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown**](WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown.md) |  | [optional] 
-**DequeuedAfter** | Pointer to **int32** | Messages dequeued after newer messages (counter &lt; current counter) | [optional] 
-**Discarded** | Pointer to **int32** | Messages discarded because the received queue was full | [optional] 
-**Event** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agents | [optional] 
-**Ping** | Pointer to **int32** | Ping messages received | [optional] 
-**Unknown** | Pointer to **int32** | Not recognized messages | [optional] 
+**Control** | Pointer to **int32** | Control messages received from agents | [optional]
+**ControlBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown**](WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown.md) |  | [optional]
+**DequeuedAfter** | Pointer to **int32** | Messages dequeued after newer messages (counter &lt; current counter) | [optional]
+**Discarded** | Pointer to **int32** | Messages discarded because the received queue was full | [optional]
+**Event** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agents | [optional]
+**Ping** | Pointer to **int32** | Ping messages received | [optional]
+**Unknown** | Pointer to **int32** | Not recognized messages | [optional]
 
 ## Methods
 

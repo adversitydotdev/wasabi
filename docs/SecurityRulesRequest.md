@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Rule name | 
-**Rule** | **map[string]interface{}** | Rule body | 
+**Name** | **string** | Rule name |
+**Rule** | **map[string]interface{}** | Rule body |
 
 ## Methods
 

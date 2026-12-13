@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **string** | Value of the CDB list item key | 
-**Value** | **string** | Value of the CDB list item value | 
+**Key** | **string** | Value of the CDB list item key |
+**Value** | **string** | Value of the CDB list item value |
 
 ## Methods
 

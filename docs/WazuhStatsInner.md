@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alerts** | Pointer to [**[]WazuhStatsInnerAlertsInner**](WazuhStatsInnerAlertsInner.md) |  | [optional] 
-**Events** | Pointer to **int32** | Number of events processed during the specified hour | [optional] 
-**Firewall** | Pointer to **int32** | Number of firewall alerts raised during the specified hour | [optional] 
-**Hour** | Pointer to **int32** | Hour of the day in 24h format | [optional] 
-**Syscheck** | Pointer to **int32** | Number of syscheck alerts raised during the specified hour | [optional] 
-**TotalAlerts** | Pointer to **int32** | Number of alerts raised during the specified hour | [optional] 
+**Alerts** | Pointer to [**[]WazuhStatsInnerAlertsInner**](WazuhStatsInnerAlertsInner.md) |  | [optional]
+**Events** | Pointer to **int32** | Number of events processed during the specified hour | [optional]
+**Firewall** | Pointer to **int32** | Number of firewall alerts raised during the specified hour | [optional]
+**Hour** | Pointer to **int32** | Hour of the day in 24h format | [optional]
+**Syscheck** | Pointer to **int32** | Number of syscheck alerts raised during the specified hour | [optional]
+**TotalAlerts** | Pointer to **int32** | Number of alerts raised during the specified hour | [optional]
 
 ## Methods
 

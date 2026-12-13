@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Received** | Pointer to **int32** | Bytes received from agents | [optional] 
-**Sent** | Pointer to **int32** | Bytes sent to agents | [optional] 
+**Received** | Pointer to **int32** | Bytes received from agents | [optional]
+**Sent** | Pointer to **int32** | Bytes sent to agents | [optional]
 
 ## Methods
 

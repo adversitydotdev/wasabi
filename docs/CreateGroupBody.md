@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GroupId** | **string** | Group name. It can contain any of the characters between a-z, A-Z, 0-9, &#39;_&#39;, &#39;-&#39; and &#39;.&#39;. Names &#39;.&#39; and &#39;..&#39; are restricted. | 
+**GroupId** | **string** | Group name. It can contain any of the characters between a-z, A-Z, 0-9, &#39;_&#39;, &#39;-&#39; and &#39;.&#39;. Names &#39;.&#39; and &#39;..&#39; are restricted. |
 
 ## Methods
 

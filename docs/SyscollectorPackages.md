@@ -4,19 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Architecture** | Pointer to **string** | Package architecture | [optional] 
-**Description** | Pointer to **string** | Brief package description | [optional] 
-**Format** | Pointer to **string** | Package format | [optional] 
-**Multiarch** | Pointer to **string** | Whether the package has multi architecture support | [optional] 
-**Name** | Pointer to **string** | Package name | [optional] 
-**Priority** | Pointer to **string** | Package priority | [optional] 
-**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional] 
-**Section** | Pointer to **string** | Package section | [optional] 
-**Source** | Pointer to **string** | Source section | [optional] 
-**Size** | Pointer to **int32** | Installed package size in bytes | [optional] 
-**Vendor** | Pointer to **string** | Vendor name | [optional] 
-**Version** | Pointer to **string** | Release version installed | [optional] 
-**AgentId** | Pointer to **string** | Agent ID | [optional] 
+**Architecture** | Pointer to **string** | Package architecture | [optional]
+**Description** | Pointer to **string** | Brief package description | [optional]
+**Format** | Pointer to **string** | Package format | [optional]
+**Multiarch** | Pointer to **string** | Whether the package has multi architecture support | [optional]
+**Name** | Pointer to **string** | Package name | [optional]
+**Priority** | Pointer to **string** | Package priority | [optional]
+**Scan** | Pointer to [**ScanIdTime**](ScanIdTime.md) |  | [optional]
+**Section** | Pointer to **string** | Package section | [optional]
+**Source** | Pointer to **string** | Source section | [optional]
+**Size** | Pointer to **int32** | Installed package size in bytes | [optional]
+**Vendor** | Pointer to **string** | Vendor name | [optional]
+**Version** | Pointer to **string** | Release version installed | [optional]
+**AgentId** | Pointer to **string** | Agent ID | [optional]
 
 ## Methods
 

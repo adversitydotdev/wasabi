@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Virustotal** | Pointer to **int32** | Events discarded from VirusTotal integration because the queue was full | [optional] 
+**Virustotal** | Pointer to **int32** | Events discarded from VirusTotal integration because the queue was full | [optional]
 
 ## Methods
 

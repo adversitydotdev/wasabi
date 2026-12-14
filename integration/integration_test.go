@@ -133,6 +133,18 @@ func TestAgents(t *testing.T) {
 		ids = append(ids, a.GetId())
 	}
 	require.Contains(t, ids, "000", "manager agent 000 should always be present")
+
+	// Verify AgentsSummaryStatus wasn't clobbered by AgentsSummary.status inline schema.
+	statusRes, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgentSummaryStatus(ctx).Execute()
+	ok(t, httpRes, err)
+	statusData := statusRes.GetData()
+	require.NotNil(t, statusData.Connection, "AgentsSummaryStatus.Connection must be populated")
+	require.NotNil(t, statusData.Configuration, "AgentsSummaryStatus.Configuration must be populated")
+
+	summaryRes, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgentsSummary(ctx).Execute()
+	ok(t, httpRes, err)
+	summaryData := summaryRes.GetData()
+	require.NotNil(t, summaryData.Status, "AgentsSummary.Status must be populated")
 }
 
 func TestRulesetAndSecurity(t *testing.T) {

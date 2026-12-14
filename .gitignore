@@ -2,4 +2,6 @@ main
 fly.env
 .envrc
 cosign.pub
-cosign.key.build/
+cosign.key
+.build/
+

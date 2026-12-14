@@ -41,9 +41,9 @@ info:
     <SecurityDefinitions />
   license:
     name: GPL 2.0
-    url: https://github.com/wazuh/wazuh/blob/v4.14.0/LICENSE
+    url: https://github.com/wazuh/wazuh/blob/v4.14.1/LICENSE
   title: Wazuh API REST
-  version: 4.14.0
+  version: 4.14.1
   x-revision: rc2
 externalDocs:
   description: Learn more about the Wazuh API
@@ -129,7 +129,7 @@ paths:
                 api_version: v4.5.0
                 revision: beta1
                 license_name: GPL 2.0
-                license_url: https://github.com/wazuh/wazuh/blob/v4.14.0/LICENSE
+                license_url: https://github.com/wazuh/wazuh/blob/v4.14.1/LICENSE
                 hostname: wazuh
                 timestamp: 2019-04-02T08:08:11Z
               schema:
@@ -25113,8 +25113,8 @@ paths:
                   total_affected_items: 307
                   total_failed_items: 0
                   failed_items: []
-                  message: All specified syscollector information was returned
-                  error: 0
+                message: All specified syscollector information was returned
+                error: 0
               schema:
                 $ref: '#/components/schemas/api_controllers_experimental_controller_get_packages_info_200_response'
           description: Return a list of agent's packages results
@@ -36852,7 +36852,7 @@ components:
           active: 0
       properties:
         status:
-          $ref: '#/components/schemas/AgentsSummary_status'
+          $ref: '#/components/schemas/AgentsSummaryStatusCounts'
         os:
           type: object
         groups:
@@ -43449,7 +43449,7 @@ components:
         minor:
           type: string
       type: object
-    AgentsSummary_status:
+    AgentsSummaryStatusCounts:
       example:
         disconnected: 6
         never_connected: 1

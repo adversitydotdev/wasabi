@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Connection** | Pointer to [**AgentsSummaryStatusConnection**](AgentsSummaryStatusConnection.md) |  | [optional]
-**Configuration** | Pointer to [**AgentsSummaryStatusConfiguration**](AgentsSummaryStatusConfiguration.md) |  | [optional]
+**Active** | Pointer to **int32** |  | [optional]
+**Disconnected** | Pointer to **int32** |  | [optional]
+**NeverConnected** | Pointer to **int32** |  | [optional]
+**Pending** | Pointer to **int32** |  | [optional]
 
 ## Methods
 
@@ -26,55 +28,105 @@ NewAgentsSummaryStatusWithDefaults instantiates a new AgentsSummaryStatus object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetConnection
+### GetActive
 
-`func (o *AgentsSummaryStatus) GetConnection() AgentsSummaryStatusConnection`
+`func (o *AgentsSummaryStatus) GetActive() int32`
 
-GetConnection returns the Connection field if non-nil, zero value otherwise.
+GetActive returns the Active field if non-nil, zero value otherwise.
 
-### GetConnectionOk
+### GetActiveOk
 
-`func (o *AgentsSummaryStatus) GetConnectionOk() (*AgentsSummaryStatusConnection, bool)`
+`func (o *AgentsSummaryStatus) GetActiveOk() (*int32, bool)`
 
-GetConnectionOk returns a tuple with the Connection field if it's non-nil, zero value otherwise
+GetActiveOk returns a tuple with the Active field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetConnection
+### SetActive
 
-`func (o *AgentsSummaryStatus) SetConnection(v AgentsSummaryStatusConnection)`
+`func (o *AgentsSummaryStatus) SetActive(v int32)`
 
-SetConnection sets Connection field to given value.
+SetActive sets Active field to given value.
 
-### HasConnection
+### HasActive
 
-`func (o *AgentsSummaryStatus) HasConnection() bool`
+`func (o *AgentsSummaryStatus) HasActive() bool`
 
-HasConnection returns a boolean if a field has been set.
+HasActive returns a boolean if a field has been set.
 
-### GetConfiguration
+### GetDisconnected
 
-`func (o *AgentsSummaryStatus) GetConfiguration() AgentsSummaryStatusConfiguration`
+`func (o *AgentsSummaryStatus) GetDisconnected() int32`
 
-GetConfiguration returns the Configuration field if non-nil, zero value otherwise.
+GetDisconnected returns the Disconnected field if non-nil, zero value otherwise.
 
-### GetConfigurationOk
+### GetDisconnectedOk
 
-`func (o *AgentsSummaryStatus) GetConfigurationOk() (*AgentsSummaryStatusConfiguration, bool)`
+`func (o *AgentsSummaryStatus) GetDisconnectedOk() (*int32, bool)`
 
-GetConfigurationOk returns a tuple with the Configuration field if it's non-nil, zero value otherwise
+GetDisconnectedOk returns a tuple with the Disconnected field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetConfiguration
+### SetDisconnected
 
-`func (o *AgentsSummaryStatus) SetConfiguration(v AgentsSummaryStatusConfiguration)`
+`func (o *AgentsSummaryStatus) SetDisconnected(v int32)`
 
-SetConfiguration sets Configuration field to given value.
+SetDisconnected sets Disconnected field to given value.
 
-### HasConfiguration
+### HasDisconnected
 
-`func (o *AgentsSummaryStatus) HasConfiguration() bool`
+`func (o *AgentsSummaryStatus) HasDisconnected() bool`
 
-HasConfiguration returns a boolean if a field has been set.
+HasDisconnected returns a boolean if a field has been set.
+
+### GetNeverConnected
+
+`func (o *AgentsSummaryStatus) GetNeverConnected() int32`
+
+GetNeverConnected returns the NeverConnected field if non-nil, zero value otherwise.
+
+### GetNeverConnectedOk
+
+`func (o *AgentsSummaryStatus) GetNeverConnectedOk() (*int32, bool)`
+
+GetNeverConnectedOk returns a tuple with the NeverConnected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNeverConnected
+
+`func (o *AgentsSummaryStatus) SetNeverConnected(v int32)`
+
+SetNeverConnected sets NeverConnected field to given value.
+
+### HasNeverConnected
+
+`func (o *AgentsSummaryStatus) HasNeverConnected() bool`
+
+HasNeverConnected returns a boolean if a field has been set.
+
+### GetPending
+
+`func (o *AgentsSummaryStatus) GetPending() int32`
+
+GetPending returns the Pending field if non-nil, zero value otherwise.
+
+### GetPendingOk
+
+`func (o *AgentsSummaryStatus) GetPendingOk() (*int32, bool)`
+
+GetPendingOk returns a tuple with the Pending field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPending
+
+`func (o *AgentsSummaryStatus) SetPending(v int32)`
+
+SetPending sets Pending field to given value.
+
+### HasPending
+
+`func (o *AgentsSummaryStatus) HasPending() bool`
+
+HasPending returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

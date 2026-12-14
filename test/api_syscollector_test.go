@@ -22,6 +22,34 @@ func Test_api_SyscollectorAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test SyscollectorAPIService ApiControllersSyscollectorControllerGetBrowserExtensionsInfo", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var agentId string
+
+		resp, httpRes, err := apiClient.SyscollectorAPI.ApiControllersSyscollectorControllerGetBrowserExtensionsInfo(context.Background(), agentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SyscollectorAPIService ApiControllersSyscollectorControllerGetGroupInfo", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var agentId string
+
+		resp, httpRes, err := apiClient.SyscollectorAPI.ApiControllersSyscollectorControllerGetGroupInfo(context.Background(), agentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SyscollectorAPIService ApiControllersSyscollectorControllerGetHardwareInfo", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
@@ -141,6 +169,34 @@ func Test_api_SyscollectorAPIService(t *testing.T) {
 		var agentId string
 
 		resp, httpRes, err := apiClient.SyscollectorAPI.ApiControllersSyscollectorControllerGetProcessesInfo(context.Background(), agentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SyscollectorAPIService ApiControllersSyscollectorControllerGetServicesInfo", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var agentId string
+
+		resp, httpRes, err := apiClient.SyscollectorAPI.ApiControllersSyscollectorControllerGetServicesInfo(context.Background(), agentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SyscollectorAPIService ApiControllersSyscollectorControllerGetUserInfo", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var agentId string
+
+		resp, httpRes, err := apiClient.SyscollectorAPI.ApiControllersSyscollectorControllerGetUserInfo(context.Background(), agentId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

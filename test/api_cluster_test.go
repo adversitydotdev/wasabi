@@ -288,6 +288,18 @@ func Test_api_ClusterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ClusterAPIService ApiControllersClusterControllerPutReloadAnalysisd", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ClusterAPIService ApiControllersClusterControllerPutRestart", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test

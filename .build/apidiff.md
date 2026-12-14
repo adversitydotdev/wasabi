@@ -1,4 +1,4 @@
-## Go API diff: HEAD (1.0.2) → working tree (4.12.0)
+## Go API diff: HEAD (4.12.0) → working tree (4.14.0)
 
 **⚠️ Incompatible changes detected.** Consumers may need code changes.
 
@@ -6,893 +6,225 @@
 
 ```
 Incompatible changes:
-- (*UsersResponse).GetRoles: changed from func() []string to func() []int32
-- (*UsersResponse).GetRolesOk: changed from func() ([]string, bool) to func() ([]int32, bool)
-- (*UsersResponse).SetRoles: changed from func([]string) to func([]int32)
-- AgentAddBody: old is comparable, new is not
-- AgentGroup: old is comparable, new is not
-- AgentIdKey: old is comparable, new is not
-- AgentInsertBody: old is comparable, new is not
-- AgentInsertForce: old is comparable, new is not
-- AgentInsertForceDisconnectedTime: old is comparable, new is not
-- AgentOs: old is comparable, new is not
-- AgentSynced: old is comparable, new is not
-- AgentsSummaryStatus: old is comparable, new is not
-- AgentsSummaryStatusConfiguration: old is comparable, new is not
-- AgentsSummaryStatusConnection: old is comparable, new is not
-- ApiControllersAgentControllerAddAgent200Response: old is comparable, new is not
-- ApiControllersAgentControllerDeleteAgents200Response: old is comparable, new is not
-- ApiControllersAgentControllerDeleteGroups200Response: old is comparable, new is not
-- ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetAgentFields200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetAgentKey200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetAgentSummaryStatus200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetAgents200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetDaemonStats200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetGroupConfig200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetGroupFile200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetGroupFile200ResponseData.ArrayOfString: removed
-- ApiControllersAgentControllerGetGroupFiles200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetListGroup200Response: old is comparable, new is not
-- ApiControllersAgentControllerGetSyncAgent200Response: old is comparable, new is not
-- ApiControllersAgentControllerPutGroupConfigRequest: old is comparable, new is not
-- ApiControllersAgentControllerReconnectAgents200Response: old is comparable, new is not
-- ApiControllersAgentControllerRestartAgent200Response: old is comparable, new is not
-- ApiControllersAgentControllerRestartAgents200Response: old is comparable, new is not
-- ApiControllersAgentControllerRestartAgentsByGroup200Response: old is comparable, new is not
-- ApiControllersAgentControllerRestartAgentsByNode200Response: old is comparable, new is not
-- ApiControllersCdbListControllerGetFile200Response: old is comparable, new is not
-- ApiControllersCdbListControllerGetLists200Response: old is comparable, new is not
-- ApiControllersCiscatControllerGetAgentsCiscatResults200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetClusterNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetClusterNodes200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetConfValidation200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetConfig200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetConfigurationNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetDaemonStatsNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetHealthcheck200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetInfoNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetLogNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetLogSummaryNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetNodeConfig200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetNodeConfig200ResponseData.ArrayOfString: removed
-- ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetStatsNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetStatus200Response: old is comparable, new is not
-- ApiControllersClusterControllerGetStatusNode200Response: old is comparable, new is not
-- ApiControllersClusterControllerPutRestart200Response: old is comparable, new is not
-- ApiControllersClusterControllerUpdateConfiguration200Response: old is comparable, new is not
-- ApiControllersDecoderControllerGetDecoders200Response: old is comparable, new is not
-- ApiControllersDecoderControllerGetDecodersFiles200Response: old is comparable, new is not
-- ApiControllersDefaultControllerDefaultInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetHardwareInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetHotfixesInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetNetworkAddressInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetOsInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetPackagesInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetPortsInfo200Response: old is comparable, new is not
-- ApiControllersExperimentalControllerGetProcessesInfo200Response: old is comparable, new is not
-- ApiControllersManagerControllerCheckAvailableVersion200Response: old is comparable, new is not
-- ApiControllersMitreControllerGetGroups200Response: old is comparable, new is not
-- ApiControllersOverviewControllerGetOverviewAgents200Response: old is comparable, new is not
-- ApiControllersRuleControllerGetRules200Response: old is comparable, new is not
-- ApiControllersRuleControllerGetRulesFiles200Response: old is comparable, new is not
-- ApiControllersScaControllerGetScaAgent200Response: old is comparable, new is not
-- ApiControllersScaControllerGetScaChecks200Response: old is comparable, new is not
-- ApiControllersSecurityControllerCreateUser200Response: old is comparable, new is not
-- ApiControllersSecurityControllerCreateUserRequest: old is comparable, new is not
-- ApiControllersSecurityControllerDeleteUsers200Response: old is comparable, new is not
-- ApiControllersSecurityControllerDeprecatedLoginUser200Response: old is comparable, new is not
-- ApiControllersSecurityControllerEditRunAs200Response: old is comparable, new is not
-- ApiControllersSecurityControllerGetPolicies200Response: old is comparable, new is not
-- ApiControllersSecurityControllerGetRbacActions200Response: old is comparable, new is not
-- ApiControllersSecurityControllerGetRoles200Response: old is comparable, new is not
-- ApiControllersSecurityControllerGetUserMe200Response: old is comparable, new is not
-- ApiControllersSecurityControllerGetUsers200Response: old is comparable, new is not
-- ApiControllersSecurityControllerRunAsLogin200Response: old is comparable, new is not
-- ApiControllersSecurityControllerSetUserRole200Response: old is comparable, new is not
-- ApiControllersSecurityControllerUpdateRule200Response: old is comparable, new is not
-- ApiControllersSecurityControllerUpdateUser200Response: old is comparable, new is not
-- ApiControllersSecurityControllerUpdateUserRequest: old is comparable, new is not
-- ApiControllersSyscheckControllerGetLastScanAgent200Response: old is comparable, new is not
-- ApiControllersSyscheckControllerGetSyscheckAgent200Response: old is comparable, new is not
-- ApiError: old is comparable, new is not
-- ApiErrorDapiErrorsValue: old is comparable, new is not
-- ApiResponse: old is comparable, new is not
-- ArrayOfStringAsApiControllersAgentControllerGetGroupFile200ResponseData: removed
-- ArrayOfStringAsApiControllersClusterControllerGetNodeConfig200ResponseData: removed
-- BasicInfo: old is comparable, new is not
-- CDBListPair: old is comparable, new is not
-- CiscatResults: old is comparable, new is not
-- ClusterLocalConfig: old is comparable, new is not
-- ClusterLocalInfo: old is comparable, new is not
-- ClusterLocalInfoData: old is comparable, new is not
-- ClusterNode: old is comparable, new is not
-- ClusterNodeBasic: old is comparable, new is not
-- ClusterStatus: old is comparable, new is not
-- ClusterStatusData: old is comparable, new is not
-- ConfigurationValidation: old is comparable, new is not
-- ConfirmationMessage: old is comparable, new is not
-- CreateGroupBody: old is comparable, new is not
-- Decoder: old is comparable, new is not
-- DecoderFile: old is comparable, new is not
-- GroupConfigurationFilters: old is comparable, new is not
-- GroupFiles: old is comparable, new is not
-- LastScan: old is comparable, new is not
-- LocalPortInfo: old is comparable, new is not
-- LogSummary: old is comparable, new is not
-- LogtestRequest: old is comparable, new is not
-- NetworkInterfaceReceivedPackets: old is comparable, new is not
-- NetworkInterfaceSentPackets: old is comparable, new is not
-- NewVersions: old is comparable, new is not
-- NewVersionsLastAvailableMajor: old is comparable, new is not
-- NewVersionsLastAvailableMajorSemver: old is comparable, new is not
-- NewVersionsLastAvailableMinor: old is comparable, new is not
-- NewVersionsLastAvailablePatch: old is comparable, new is not
-- NodeHealthcheck: old is comparable, new is not
-- NodeHealthcheckName: old is comparable, new is not
-- NodeHealthcheckNameInfo: old is comparable, new is not
-- NodeHealthcheckNameInfoInfo: old is comparable, new is not
-- NodeHealthcheckNameStatus: old is comparable, new is not
-- NodeHealthcheckNameStatusLastSyncAgentgroup: old is comparable, new is not
-- NodeHealthcheckNameStatusLastSyncAgentinfo: old is comparable, new is not
-- NodeHealthcheckNameStatusLastSyncIntegrity: old is comparable, new is not
-- NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles: old is comparable, new is not
-- NodeRulesetSyncStatus: old is comparable, new is not
-- OverviewAgentsAgentOsInner: old is comparable, new is not
-- OverviewAgentsAgentOsInnerOs: old is comparable, new is not
-- OverviewAgentsAgentVersionInner: old is comparable, new is not
-- OverviewAgentsNodesInner: old is comparable, new is not
-- PoliciesRequestNoRequired: old is comparable, new is not
-- PoliciesResponse: old is comparable, new is not
-- RemotePortInfo: old is comparable, new is not
-- RequestError: old is comparable, new is not
-- RolesRequest: old is comparable, new is not
-- RolesRequestNoRequired: old is comparable, new is not
-- RuleFile: old is comparable, new is not
-- RulesetFile: old is comparable, new is not
-- RulesetStatus: old is comparable, new is not
-- SCAChecks: old is comparable, new is not
-- SCADatabase: old is comparable, new is not
-- ScanIdTime: old is comparable, new is not
-- SecurityConfiguration: old is comparable, new is not
-- SimpleApiErrorErrorValue: old is comparable, new is not
-- SyscheckDatabase: old is comparable, new is not
-- SyscollectorHardware: old is comparable, new is not
-- SyscollectorHardwareCpu: old is comparable, new is not
-- SyscollectorHardwareRam: old is comparable, new is not
-- SyscollectorHotfix: old is comparable, new is not
-- SyscollectorInterface: old is comparable, new is not
-- SyscollectorNetwork: old is comparable, new is not
-- SyscollectorOS: old is comparable, new is not
-- SyscollectorOSOs: old is comparable, new is not
-- SyscollectorPackages: old is comparable, new is not
-- SyscollectorPorts: old is comparable, new is not
-- SyscollectorProcess: old is comparable, new is not
-- SyscollectorProtocol: old is comparable, new is not
-- Token: old is comparable, new is not
-- UsersResponse.Roles: changed from []string to []int32
-- ValidationStatus: old is comparable, new is not
-- WazuhAnalysisdStats: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInner: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItem: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetrics: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsBytes: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEps: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEvents: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdownLogcollectorBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueues: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesAlerts: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesArchives: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesDbsync: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesEventchannel: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesFirewall: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesFts: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesHostinfo: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesOthers: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesProcessed: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesRootcheck: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesSca: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesStats: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesSyscheck: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesSyscollector: old is comparable, new is not
-- WazuhAnalysisdStatsItemMetricsQueuesUpgrade: old is comparable, new is not
-- WazuhDBStatsItem: old is comparable, new is not
-- WazuhDBStatsItemMetrics: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueries: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsTime: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown: old is comparable, new is not
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdownDb: old is comparable, new is not
-- WazuhDaemonsStatus: old is comparable, new is not
-- WazuhInfo: old is comparable, new is not
-- WazuhLogs: old is comparable, new is not
-- WazuhLogsSummary: old is comparable, new is not
-- WazuhRemotedStats: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInner: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInnerMetrics: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown: old is comparable, new is not
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown: old is comparable, new is not
-- WazuhRemotedStatsItem: old is comparable, new is not
-- WazuhRemotedStatsItemMetrics: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsBytes: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsMessages: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsMessagesSentBreakdown: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsQueues: old is comparable, new is not
-- WazuhRemotedStatsItemMetricsQueuesReceived: old is comparable, new is not
-- WazuhStatsInnerAlertsInner: old is comparable, new is not
-- WazuhWeeklyStats: old is comparable, new is not
+- (*AgentsSummaryStatus).GetConfiguration: removed
+- (*AgentsSummaryStatus).GetConfigurationOk: removed
+- (*AgentsSummaryStatus).GetConnection: removed
+- (*AgentsSummaryStatus).GetConnectionOk: removed
+- (*AgentsSummaryStatus).HasConfiguration: removed
+- (*AgentsSummaryStatus).HasConnection: removed
+- (*AgentsSummaryStatus).SetConfiguration: removed
+- (*AgentsSummaryStatus).SetConnection: removed
+- (*ClusterAPIService).ApiControllersClusterControllerPutRestartExecute: changed from func(ApiApiControllersClusterControllerPutRestartRequest) (*ApiControllersClusterControllerPutRestart200Response, *net/http.Response, error) to func(ApiApiControllersClusterControllerPutRestartRequest) (*ApiControllersClusterControllerPutRestart202Response, *net/http.Response, error)
+- AgentsSummaryStatus.Configuration: removed
+- AgentsSummaryStatus.Connection: removed
+- ApiApiControllersClusterControllerPutRestartRequest.Execute: changed from func() (*ApiControllersClusterControllerPutRestart200Response, *net/http.Response, error) to func() (*ApiControllersClusterControllerPutRestart202Response, *net/http.Response, error)
+- ApiApiControllersClusterControllerPutRestartRequest.WaitForComplete: removed
+- ApiApiControllersManagerControllerPutRestartRequest.WaitForComplete: removed
+- ApiControllersClusterControllerPutRestart200Response: removed
+- NewApiControllersClusterControllerPutRestart200Response: removed
+- NewApiControllersClusterControllerPutRestart200ResponseWithDefaults: removed
+- NewNullableApiControllersClusterControllerPutRestart200Response: removed
+- NullableApiControllersClusterControllerPutRestart200Response: removed
+- WazuhAPIVersion: value changed from "4.12.0" to "4.14.0"
 Compatible changes:
-- (*ActiveResponseBodyAlert).UnmarshalJSON: added
-- (*Agent).UnmarshalJSON: added
-- (*AgentDistinct).UnmarshalJSON: added
-- (*AgentGroup).UnmarshalJSON: added
-- (*AgentInsertForce).UnmarshalJSON: added
-- (*AgentInsertForceDisconnectedTime).UnmarshalJSON: added
-- (*AgentOs).UnmarshalJSON: added
-- (*AgentSynced).UnmarshalJSON: added
-- (*AgentsSummaryStatus).UnmarshalJSON: added
-- (*AgentsSummaryStatusConfiguration).UnmarshalJSON: added
-- (*AgentsSummaryStatusConnection).UnmarshalJSON: added
-- (*ApiControllersAgentControllerAddAgent200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerDeleteAgents200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerDeleteGroups200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetAgentConfig200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetAgentFields200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetAgentKey200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetAgentSummaryStatus200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetAgents200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetDaemonStats200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetGroupConfig200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetGroupConfig200ResponseData).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetGroupFile200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetGroupFiles200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetListGroup200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerGetSyncAgent200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerPutGroupConfigRequest).UnmarshalJSON: added
-- (*ApiControllersAgentControllerReconnectAgents200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerRestartAgent200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerRestartAgents200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerRestartAgentsByGroup200Response).UnmarshalJSON: added
-- (*ApiControllersAgentControllerRestartAgentsByNode200Response).UnmarshalJSON: added
-- (*ApiControllersCdbListControllerGetFile200Response).UnmarshalJSON: added
-- (*ApiControllersCdbListControllerGetLists200Response).UnmarshalJSON: added
-- (*ApiControllersCiscatControllerGetAgentsCiscatResults200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetClusterNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetClusterNodes200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetConfValidation200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetConfig200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetConfigurationNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetDaemonStatsNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetHealthcheck200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetInfoNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetLogNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetLogSummaryNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetNodeConfig200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetStatsNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetStatus200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerGetStatusNode200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerPutRestart200Response).UnmarshalJSON: added
-- (*ApiControllersClusterControllerUpdateConfiguration200Response).UnmarshalJSON: added
-- (*ApiControllersDecoderControllerGetDecoders200Response).UnmarshalJSON: added
-- (*ApiControllersDecoderControllerGetDecodersFiles200Response).UnmarshalJSON: added
-- (*ApiControllersDefaultControllerDefaultInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetHardwareInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetHotfixesInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetNetworkAddressInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetOsInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetPackagesInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetPortsInfo200Response).UnmarshalJSON: added
-- (*ApiControllersExperimentalControllerGetProcessesInfo200Response).UnmarshalJSON: added
-- (*ApiControllersManagerControllerCheckAvailableVersion200Response).UnmarshalJSON: added
-- (*ApiControllersMitreControllerGetGroups200Response).UnmarshalJSON: added
-- (*ApiControllersOverviewControllerGetOverviewAgents200Response).UnmarshalJSON: added
-- (*ApiControllersRuleControllerGetRules200Response).UnmarshalJSON: added
-- (*ApiControllersRuleControllerGetRulesFiles200Response).UnmarshalJSON: added
-- (*ApiControllersScaControllerGetScaAgent200Response).UnmarshalJSON: added
-- (*ApiControllersScaControllerGetScaChecks200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerCreateUser200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerDeleteUsers200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerDeprecatedLoginUser200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerEditRunAs200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerGetPolicies200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerGetRbacActions200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerGetRoles200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerGetUserMe200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerGetUsers200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerRunAsLogin200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerSetUserRole200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerUpdateRule200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerUpdateUser200Response).UnmarshalJSON: added
-- (*ApiControllersSecurityControllerUpdateUserRequest).UnmarshalJSON: added
-- (*ApiControllersSyscheckControllerGetLastScanAgent200Response).UnmarshalJSON: added
-- (*ApiControllersSyscheckControllerGetSyscheckAgent200Response).UnmarshalJSON: added
-- (*ApiErrorDapiErrorsValue).UnmarshalJSON: added
-- (*ApiResponse).UnmarshalJSON: added
-- (*BasicInfo).UnmarshalJSON: added
-- (*CDBList).UnmarshalJSON: added
-- (*CiscatResults).UnmarshalJSON: added
-- (*ClusterLocalConfig).UnmarshalJSON: added
-- (*ClusterLocalConfigData).UnmarshalJSON: added
-- (*ClusterLocalInfo).UnmarshalJSON: added
-- (*ClusterLocalInfoData).UnmarshalJSON: added
-- (*ClusterNode).UnmarshalJSON: added
-- (*ClusterNodeBasic).UnmarshalJSON: added
-- (*ClusterStatus).UnmarshalJSON: added
-- (*ClusterStatusData).UnmarshalJSON: added
-- (*ConfigurationValidation).UnmarshalJSON: added
-- (*ConfirmationMessage).UnmarshalJSON: added
-- (*Decoder).UnmarshalJSON: added
-- (*DecoderFile).UnmarshalJSON: added
-- (*GroupConfigurationFilters).UnmarshalJSON: added
-- (*GroupFiles).UnmarshalJSON: added
-- (*LastScan).UnmarshalJSON: added
-- (*LocalPortInfo).UnmarshalJSON: added
-- (*LogSummary).UnmarshalJSON: added
-- (*NetworkInterfaceReceivedPackets).UnmarshalJSON: added
-- (*NetworkInterfaceSentPackets).UnmarshalJSON: added
-- (*NewVersions).UnmarshalJSON: added
-- (*NewVersionsLastAvailableMajor).UnmarshalJSON: added
-- (*NewVersionsLastAvailableMajorSemver).UnmarshalJSON: added
-- (*NewVersionsLastAvailableMinor).UnmarshalJSON: added
-- (*NewVersionsLastAvailablePatch).UnmarshalJSON: added
-- (*NodeHealthcheck).UnmarshalJSON: added
-- (*NodeHealthcheckName).UnmarshalJSON: added
-- (*NodeHealthcheckNameInfo).UnmarshalJSON: added
-- (*NodeHealthcheckNameInfoInfo).UnmarshalJSON: added
-- (*NodeHealthcheckNameStatus).UnmarshalJSON: added
-- (*NodeHealthcheckNameStatusLastSyncAgentgroup).UnmarshalJSON: added
-- (*NodeHealthcheckNameStatusLastSyncAgentinfo).UnmarshalJSON: added
-- (*NodeHealthcheckNameStatusLastSyncIntegrity).UnmarshalJSON: added
-- (*NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles).UnmarshalJSON: added
-- (*NodeRulesetSyncStatus).UnmarshalJSON: added
-- (*OverviewAgentsAgentOsInner).UnmarshalJSON: added
-- (*OverviewAgentsAgentOsInnerOs).UnmarshalJSON: added
-- (*OverviewAgentsAgentVersionInner).UnmarshalJSON: added
-- (*OverviewAgentsNodesInner).UnmarshalJSON: added
-- (*PoliciesRequestNoRequired).UnmarshalJSON: added
-- (*PoliciesResponse).UnmarshalJSON: added
-- (*PoliciesResponsePolicy).UnmarshalJSON: added
-- (*RemotePortInfo).UnmarshalJSON: added
-- (*RolesRequestNoRequired).UnmarshalJSON: added
-- (*RolesResponse).UnmarshalJSON: added
-- (*Rule).UnmarshalJSON: added
-- (*RuleFile).UnmarshalJSON: added
-- (*RulesetFile).UnmarshalJSON: added
-- (*RulesetStatus).UnmarshalJSON: added
-- (*SCAChecks).UnmarshalJSON: added
-- (*SCADatabase).UnmarshalJSON: added
-- (*ScanIdTime).UnmarshalJSON: added
-- (*SecurityConfiguration).UnmarshalJSON: added
-- (*SecurityRulesRequestNoRequired).UnmarshalJSON: added
-- (*SimpleApiErrorErrorValue).UnmarshalJSON: added
-- (*SyscheckDatabase).UnmarshalJSON: added
-- (*SyscollectorHardware).UnmarshalJSON: added
-- (*SyscollectorHardwareCpu).UnmarshalJSON: added
-- (*SyscollectorHardwareRam).UnmarshalJSON: added
-- (*SyscollectorHotfix).UnmarshalJSON: added
-- (*SyscollectorInterface).UnmarshalJSON: added
-- (*SyscollectorNetwork).UnmarshalJSON: added
-- (*SyscollectorOS).UnmarshalJSON: added
-- (*SyscollectorOSOs).UnmarshalJSON: added
-- (*SyscollectorPackages).UnmarshalJSON: added
-- (*SyscollectorPorts).UnmarshalJSON: added
-- (*SyscollectorProcess).UnmarshalJSON: added
-- (*SyscollectorProtocol).UnmarshalJSON: added
-- (*Token).UnmarshalJSON: added
-- (*UsersResponse).UnmarshalJSON: added
-- (*ValidationStatus).UnmarshalJSON: added
-- (*WazuhAnalysisdStats).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItem).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInner).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItem).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetrics).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsBytes).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEps).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEvents).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdownLogcollectorBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueues).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesAlerts).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesArchives).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesDbsync).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesEventchannel).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesFirewall).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesFts).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesHostinfo).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesOthers).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesProcessed).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesRootcheck).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesSca).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesStats).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesSyscheck).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesSyscollector).UnmarshalJSON: added
-- (*WazuhAnalysisdStatsItemMetricsQueuesUpgrade).UnmarshalJSON: added
-- (*WazuhDBStatsItem).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetrics).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueries).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTime).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown).UnmarshalJSON: added
-- (*WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdownDb).UnmarshalJSON: added
-- (*WazuhDaemonsStatus).UnmarshalJSON: added
-- (*WazuhHourlyStats).UnmarshalJSON: added
-- (*WazuhInfo).UnmarshalJSON: added
-- (*WazuhLogs).UnmarshalJSON: added
-- (*WazuhLogsSummary).UnmarshalJSON: added
-- (*WazuhManagerConfiguration).UnmarshalJSON: added
-- (*WazuhRemotedStats).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItem).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInner).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInnerMetrics).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsItem).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetrics).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsBytes).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsMessages).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsMessagesSentBreakdown).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsQueues).UnmarshalJSON: added
-- (*WazuhRemotedStatsItemMetricsQueuesReceived).UnmarshalJSON: added
-- (*WazuhStatsInner).UnmarshalJSON: added
-- (*WazuhStatsInnerAlertsInner).UnmarshalJSON: added
-- (*WazuhWeeklyStats).UnmarshalJSON: added
-- ActiveResponseBody.AdditionalProperties: added
-- ActiveResponseBodyAlert.AdditionalProperties: added
-- Agent.AdditionalProperties: added
-- AgentAddBody.AdditionalProperties: added
-- AgentDistinct.AdditionalProperties: added
-- AgentGroup.AdditionalProperties: added
-- AgentGroupDeleted.AdditionalProperties: added
-- AgentIdKey.AdditionalProperties: added
-- AgentInsertBody.AdditionalProperties: added
-- AgentInsertForce.AdditionalProperties: added
-- AgentInsertForceDisconnectedTime.AdditionalProperties: added
-- AgentOs.AdditionalProperties: added
-- AgentSynced.AdditionalProperties: added
-- AgentsSummaryStatus.AdditionalProperties: added
-- AgentsSummaryStatusConfiguration.AdditionalProperties: added
-- AgentsSummaryStatusConnection.AdditionalProperties: added
-- AllItemsResponse.AdditionalProperties: added
-- AllItemsResponseAgentIDs.AdditionalProperties: added
-- AllItemsResponseAgents.AdditionalProperties: added
-- AllItemsResponseAgentsDistinct.AdditionalProperties: added
-- AllItemsResponseAgentsKeys.AdditionalProperties: added
-- AllItemsResponseAgentsSynced.AdditionalProperties: added
-- AllItemsResponseCiscatResult.AdditionalProperties: added
-- AllItemsResponseClusterNodes.AdditionalProperties: added
-- AllItemsResponseDecoders.AdditionalProperties: added
-- AllItemsResponseDecodersFiles.AdditionalProperties: added
-- AllItemsResponseGroupFiles.AdditionalProperties: added
-- AllItemsResponseGroupIDs.AdditionalProperties: added
-- AllItemsResponseGroups.AdditionalProperties: added
-- AllItemsResponseLastScan.AdditionalProperties: added
-- AllItemsResponseLists.AdditionalProperties: added
-- AllItemsResponseListsFiles.AdditionalProperties: added
-- AllItemsResponseNodeHealthcheck.AdditionalProperties: added
-- AllItemsResponseNodeIDs.AdditionalProperties: added
-- AllItemsResponseNodeRulesetSynchronizationStatus.AdditionalProperties: added
-- AllItemsResponsePolicies.AdditionalProperties: added
-- AllItemsResponseRoles.AdditionalProperties: added
-- AllItemsResponseRules.AdditionalProperties: added
-- AllItemsResponseRulesFiles.AdditionalProperties: added
-- AllItemsResponseSCAChecks.AdditionalProperties: added
-- AllItemsResponseSCADatabase.AdditionalProperties: added
-- AllItemsResponseSyscheckResult.AdditionalProperties: added
-- AllItemsResponseSyscollectorHardware.AdditionalProperties: added
-- AllItemsResponseSyscollectorHotfixes.AdditionalProperties: added
-- AllItemsResponseSyscollectorInterface.AdditionalProperties: added
-- AllItemsResponseSyscollectorNetwork.AdditionalProperties: added
-- AllItemsResponseSyscollectorOS.AdditionalProperties: added
-- AllItemsResponseSyscollectorPackages.AdditionalProperties: added
-- AllItemsResponseSyscollectorPorts.AdditionalProperties: added
-- AllItemsResponseSyscollectorProcesses.AdditionalProperties: added
-- AllItemsResponseSyscollectorProtocol.AdditionalProperties: added
-- AllItemsResponseUsers.AdditionalProperties: added
-- AllItemsResponseValidationStatus.AdditionalProperties: added
-- AllItemsResponseWazuhDaemonStats.AdditionalProperties: added
-- AllItemsResponseWazuhDaemonStatsAgents.AdditionalProperties: added
-- AllItemsResponseWazuhLogs.AdditionalProperties: added
-- AllItemsResponseWazuhStats.AdditionalProperties: added
-- ApiControllersAgentControllerAddAgent200Response.AdditionalProperties: added
-- ApiControllersAgentControllerDeleteAgents200Response.AdditionalProperties: added
-- ApiControllersAgentControllerDeleteGroups200Response.AdditionalProperties: added
-- ApiControllersAgentControllerDeleteSingleAgentMultipleGroups200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetAgentConfig200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetAgentFields200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetAgentKey200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetAgentSummaryStatus200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetAgents200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetDaemonStats200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetGroupConfig200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetGroupConfig200ResponseData.AdditionalProperties: added
-- ApiControllersAgentControllerGetGroupFile200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetGroupFile200ResponseData.ArrayOfAny: added
-- ApiControllersAgentControllerGetGroupFiles200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetListGroup200Response.AdditionalProperties: added
-- ApiControllersAgentControllerGetSyncAgent200Response.AdditionalProperties: added
-- ApiControllersAgentControllerPutGroupConfigRequest.AdditionalProperties: added
-- ApiControllersAgentControllerReconnectAgents200Response.AdditionalProperties: added
-- ApiControllersAgentControllerRestartAgent200Response.AdditionalProperties: added
-- ApiControllersAgentControllerRestartAgents200Response.AdditionalProperties: added
-- ApiControllersAgentControllerRestartAgentsByGroup200Response.AdditionalProperties: added
-- ApiControllersAgentControllerRestartAgentsByNode200Response.AdditionalProperties: added
-- ApiControllersCdbListControllerGetFile200Response.AdditionalProperties: added
-- ApiControllersCdbListControllerGetLists200Response.AdditionalProperties: added
-- ApiControllersCiscatControllerGetAgentsCiscatResults200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetClusterNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetClusterNodes200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetConfValidation200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetConfig200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetConfigurationNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetDaemonStatsNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetHealthcheck200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetInfoNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetLogNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetLogSummaryNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetNodeConfig200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetNodeConfig200ResponseData.ArrayOfAny: added
-- ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetStatsNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetStatus200Response.AdditionalProperties: added
-- ApiControllersClusterControllerGetStatusNode200Response.AdditionalProperties: added
-- ApiControllersClusterControllerPutRestart200Response.AdditionalProperties: added
-- ApiControllersClusterControllerUpdateConfiguration200Response.AdditionalProperties: added
-- ApiControllersDecoderControllerGetDecoders200Response.AdditionalProperties: added
-- ApiControllersDecoderControllerGetDecodersFiles200Response.AdditionalProperties: added
-- ApiControllersDefaultControllerDefaultInfo200Response.AdditionalProperties: added
-- ApiControllersEventControllerForwardEventRequest.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetHardwareInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetHotfixesInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetNetworkAddressInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetNetworkInterfaceInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetNetworkProtocolInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetOsInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetPackagesInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetPortsInfo200Response.AdditionalProperties: added
-- ApiControllersExperimentalControllerGetProcessesInfo200Response.AdditionalProperties: added
-- ApiControllersManagerControllerCheckAvailableVersion200Response.AdditionalProperties: added
-- ApiControllersMitreControllerGetGroups200Response.AdditionalProperties: added
-- ApiControllersOverviewControllerGetOverviewAgents200Response.AdditionalProperties: added
-- ApiControllersRuleControllerGetRules200Response.AdditionalProperties: added
-- ApiControllersRuleControllerGetRulesFiles200Response.AdditionalProperties: added
-- ApiControllersScaControllerGetScaAgent200Response.AdditionalProperties: added
-- ApiControllersScaControllerGetScaChecks200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerCreateUser200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerCreateUserRequest.AdditionalProperties: added
-- ApiControllersSecurityControllerDeleteUsers200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerDeprecatedLoginUser200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerEditRunAs200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerGetPolicies200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerGetRbacActions200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerGetRoles200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerGetUserMe200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerGetUsers200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerRunAsLogin200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerSetUserRole200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerUpdateRule200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerUpdateUser200Response.AdditionalProperties: added
-- ApiControllersSecurityControllerUpdateUserRequest.AdditionalProperties: added
-- ApiControllersSyscheckControllerGetLastScanAgent200Response.AdditionalProperties: added
-- ApiControllersSyscheckControllerGetSyscheckAgent200Response.AdditionalProperties: added
-- ApiError.AdditionalProperties: added
-- ApiErrorDapiErrorsValue.AdditionalProperties: added
-- ApiResponse.AdditionalProperties: added
-- ArrayOfAnyAsApiControllersAgentControllerGetGroupFile200ResponseData: added
-- ArrayOfAnyAsApiControllersClusterControllerGetNodeConfig200ResponseData: added
-- BasicInfo.AdditionalProperties: added
-- CDBList.AdditionalProperties: added
-- CDBListPair.AdditionalProperties: added
-- CiscatResults.AdditionalProperties: added
-- ClusterLocalConfig.AdditionalProperties: added
-- ClusterLocalConfigData.AdditionalProperties: added
-- ClusterLocalInfo.AdditionalProperties: added
-- ClusterLocalInfoData.AdditionalProperties: added
-- ClusterNode.AdditionalProperties: added
-- ClusterNodeBasic.AdditionalProperties: added
-- ClusterStatus.AdditionalProperties: added
-- ClusterStatusData.AdditionalProperties: added
-- ConfigurationValidation.AdditionalProperties: added
-- ConfirmationMessage.AdditionalProperties: added
-- CreateGroupBody.AdditionalProperties: added
-- Decoder.AdditionalProperties: added
-- DecoderFile.AdditionalProperties: added
-- GroupConfiguration.AdditionalProperties: added
-- GroupConfigurationFilters.AdditionalProperties: added
-- GroupFiles.AdditionalProperties: added
-- ItemAffected.AdditionalProperties: added
-- LastScan.AdditionalProperties: added
-- LocalPortInfo.AdditionalProperties: added
-- LogSummary.AdditionalProperties: added
-- LogtestRequest.AdditionalProperties: added
-- NetworkInterfaceReceivedPackets.AdditionalProperties: added
-- NetworkInterfaceSentPackets.AdditionalProperties: added
-- NewVersions.AdditionalProperties: added
-- NewVersionsLastAvailableMajor.AdditionalProperties: added
-- NewVersionsLastAvailableMajorSemver.AdditionalProperties: added
-- NewVersionsLastAvailableMinor.AdditionalProperties: added
-- NewVersionsLastAvailablePatch.AdditionalProperties: added
-- NodeHealthcheck.AdditionalProperties: added
-- NodeHealthcheckName.AdditionalProperties: added
-- NodeHealthcheckNameInfo.AdditionalProperties: added
-- NodeHealthcheckNameInfoInfo.AdditionalProperties: added
-- NodeHealthcheckNameStatus.AdditionalProperties: added
-- NodeHealthcheckNameStatusLastSyncAgentgroup.AdditionalProperties: added
-- NodeHealthcheckNameStatusLastSyncAgentinfo.AdditionalProperties: added
-- NodeHealthcheckNameStatusLastSyncIntegrity.AdditionalProperties: added
-- NodeHealthcheckNameStatusLastSyncIntegrityTotalFiles.AdditionalProperties: added
-- NodeRulesetSyncStatus.AdditionalProperties: added
-- OverviewAgents.AdditionalProperties: added
-- OverviewAgentsAgentOsInner.AdditionalProperties: added
-- OverviewAgentsAgentOsInnerOs.AdditionalProperties: added
-- OverviewAgentsAgentVersionInner.AdditionalProperties: added
-- OverviewAgentsNodesInner.AdditionalProperties: added
-- PoliciesRequest.AdditionalProperties: added
-- PoliciesRequestNoRequired.AdditionalProperties: added
-- PoliciesRequestPolicy.AdditionalProperties: added
-- PoliciesResponse.AdditionalProperties: added
-- PoliciesResponsePolicy.AdditionalProperties: added
-- RemotePortInfo.AdditionalProperties: added
-- RequestError.AdditionalProperties: added
-- RolesRequest.AdditionalProperties: added
-- RolesRequestNoRequired.AdditionalProperties: added
-- RolesResponse.AdditionalProperties: added
-- Rule.AdditionalProperties: added
-- RuleFile.AdditionalProperties: added
-- RulesetFile.AdditionalProperties: added
-- RulesetStatus.AdditionalProperties: added
-- SCAChecks.AdditionalProperties: added
-- SCADatabase.AdditionalProperties: added
-- ScanIdTime.AdditionalProperties: added
-- SecurityConfiguration.AdditionalProperties: added
-- SecurityRulesRequest.AdditionalProperties: added
-- SecurityRulesRequestNoRequired.AdditionalProperties: added
-- SimpleApiError.AdditionalProperties: added
-- SimpleApiErrorErrorValue.AdditionalProperties: added
-- SyscheckDatabase.AdditionalProperties: added
-- SyscollectorHardware.AdditionalProperties: added
-- SyscollectorHardwareCpu.AdditionalProperties: added
-- SyscollectorHardwareRam.AdditionalProperties: added
-- SyscollectorHotfix.AdditionalProperties: added
-- SyscollectorInterface.AdditionalProperties: added
-- SyscollectorNetwork.AdditionalProperties: added
-- SyscollectorOS.AdditionalProperties: added
-- SyscollectorOSOs.AdditionalProperties: added
-- SyscollectorPackages.AdditionalProperties: added
-- SyscollectorPorts.AdditionalProperties: added
-- SyscollectorProcess.AdditionalProperties: added
-- SyscollectorProtocol.AdditionalProperties: added
-- Token.AdditionalProperties: added
-- UsersResponse.AdditionalProperties: added
-- ValidationStatus.AdditionalProperties: added
-- WazuhAPIVersion: added
-- WazuhAnalysisdStats.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItem.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInner.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetrics.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEvents.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsAgentsItemAgentsInnerMetricsEventsWrittenBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItem.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetrics.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsBytes.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEps.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEvents.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownIntegrationsBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDecodedBreakdownModulesBreakdownLogcollectorBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownIntegrationsBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsReceivedBreakdownDroppedBreakdownModulesBreakdownLogcollectorBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsEventsWrittenBreakdown.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueues.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesAlerts.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesArchives.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesDbsync.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesEventchannel.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesFirewall.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesFts.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesHostinfo.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesOthers.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesProcessed.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesRootcheck.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesSca.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesStats.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesSyscheck.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesSyscollector.AdditionalProperties: added
-- WazuhAnalysisdStatsItemMetricsQueuesUpgrade.AdditionalProperties: added
-- WazuhDBStatsItem.AdditionalProperties: added
-- WazuhDBStatsItemMetrics.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueries.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesCiscat.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesRootcheck.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSca.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSync.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscheck.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollector.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownAgentBreakdownTablesSyscollectorDeprecated.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesGroup.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesLabels.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownMitreBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownTaskBreakdownTablesTasks.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsQueriesReceivedBreakdownWazuhdbBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTime.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownAgentBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownGlobalBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdown.AdditionalProperties: added
-- WazuhDBStatsItemMetricsTimeExecutionBreakdownWazuhdbBreakdownDb.AdditionalProperties: added
-- WazuhDaemonsStatus.AdditionalProperties: added
-- WazuhHourlyStats.AdditionalProperties: added
-- WazuhInfo.AdditionalProperties: added
-- WazuhLogs.AdditionalProperties: added
-- WazuhLogsSummary.AdditionalProperties: added
-- WazuhManagerConfiguration.AdditionalProperties: added
-- WazuhRemotedStats.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItem.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInner.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInnerMetrics.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessages.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesReceivedBreakdownControlBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsAgentsItemAgentsInnerMetricsMessagesSentBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsItem.AdditionalProperties: added
-- WazuhRemotedStatsItemMetrics.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsBytes.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsMessages.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsMessagesSentBreakdown.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsQueues.AdditionalProperties: added
-- WazuhRemotedStatsItemMetricsQueuesReceived.AdditionalProperties: added
-- WazuhStatsInner.AdditionalProperties: added
-- WazuhStatsInnerAlertsInner.AdditionalProperties: added
-- WazuhWeeklyStats.AdditionalProperties: added
+- (*AgentsAPIService).ApiControllersAgentControllerGetAgentsSummary: added
+- (*AgentsAPIService).ApiControllersAgentControllerGetAgentsSummaryExecute: added
+- (*AgentsSummaryStatus).GetActive: added
+- (*AgentsSummaryStatus).GetActiveOk: added
+- (*AgentsSummaryStatus).GetDisconnected: added
+- (*AgentsSummaryStatus).GetDisconnectedOk: added
+- (*AgentsSummaryStatus).GetNeverConnected: added
+- (*AgentsSummaryStatus).GetNeverConnectedOk: added
+- (*AgentsSummaryStatus).GetPending: added
+- (*AgentsSummaryStatus).GetPendingOk: added
+- (*AgentsSummaryStatus).HasActive: added
+- (*AgentsSummaryStatus).HasDisconnected: added
+- (*AgentsSummaryStatus).HasNeverConnected: added
+- (*AgentsSummaryStatus).HasPending: added
+- (*AgentsSummaryStatus).SetActive: added
+- (*AgentsSummaryStatus).SetDisconnected: added
+- (*AgentsSummaryStatus).SetNeverConnected: added
+- (*AgentsSummaryStatus).SetPending: added
+- (*ClusterAPIService).ApiControllersClusterControllerPutReloadAnalysisd: added
+- (*ClusterAPIService).ApiControllersClusterControllerPutReloadAnalysisdExecute: added
+- (*ManagerAPIService).ApiControllersManagerControllerPutReloadAnalysisd: added
+- (*ManagerAPIService).ApiControllersManagerControllerPutReloadAnalysisdExecute: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetBrowserExtensionsInfo: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetBrowserExtensionsInfoExecute: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetGroupInfo: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetGroupInfoExecute: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetServicesInfo: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetServicesInfoExecute: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetUserInfo: added
+- (*SyscollectorAPIService).ApiControllersSyscollectorControllerGetUserInfoExecute: added
+- (*WazuhInfo).GetUuid: added
+- (*WazuhInfo).GetUuidOk: added
+- (*WazuhInfo).HasUuid: added
+- (*WazuhInfo).SetUuid: added
+- (*WazuhInfo).SetUuidNil: added
+- (*WazuhInfo).UnsetUuid: added
+- AgentsSummary: added
+- AgentsSummaryStatus.Active: added
+- AgentsSummaryStatus.Disconnected: added
+- AgentsSummaryStatus.NeverConnected: added
+- AgentsSummaryStatus.Pending: added
+- AllItemsResponseNodeAnalysisdReload: added
+- AllItemsResponseSyscollectorBrowserExtensions: added
+- AllItemsResponseSyscollectorGroups: added
+- AllItemsResponseSyscollectorService: added
+- AllItemsResponseSyscollectorUsers: added
+- ApiApiControllersAgentControllerGetAgentsSummaryRequest: added
+- ApiApiControllersClusterControllerPutReloadAnalysisdRequest: added
+- ApiApiControllersManagerControllerPutReloadAnalysisdRequest: added
+- ApiApiControllersSyscollectorControllerGetBrowserExtensionsInfoRequest: added
+- ApiApiControllersSyscollectorControllerGetGroupInfoRequest: added
+- ApiApiControllersSyscollectorControllerGetServicesInfoRequest: added
+- ApiApiControllersSyscollectorControllerGetUserInfoRequest: added
+- ApiControllersAgentControllerGetAgentsSummary200Response: added
+- ApiControllersClusterControllerPutReloadAnalysisd200Response: added
+- ApiControllersClusterControllerPutRestart202Response: added
+- ApiControllersManagerControllerPutReloadAnalysisd200Response: added
+- ApiControllersSyscollectorControllerGetBrowserExtensionsInfo200Response: added
+- ApiControllersSyscollectorControllerGetGroupInfo200Response: added
+- ApiControllersSyscollectorControllerGetServicesInfo200Response: added
+- ApiControllersSyscollectorControllerGetUserInfo200Response: added
+- NewAgentsSummary: added
+- NewAgentsSummaryWithDefaults: added
+- NewAllItemsResponseNodeAnalysisdReload: added
+- NewAllItemsResponseNodeAnalysisdReloadWithDefaults: added
+- NewAllItemsResponseSyscollectorBrowserExtensions: added
+- NewAllItemsResponseSyscollectorBrowserExtensionsWithDefaults: added
+- NewAllItemsResponseSyscollectorGroups: added
+- NewAllItemsResponseSyscollectorGroupsWithDefaults: added
+- NewAllItemsResponseSyscollectorService: added
+- NewAllItemsResponseSyscollectorServiceWithDefaults: added
+- NewAllItemsResponseSyscollectorUsers: added
+- NewAllItemsResponseSyscollectorUsersWithDefaults: added
+- NewApiControllersAgentControllerGetAgentsSummary200Response: added
+- NewApiControllersAgentControllerGetAgentsSummary200ResponseWithDefaults: added
+- NewApiControllersClusterControllerPutReloadAnalysisd200Response: added
+- NewApiControllersClusterControllerPutReloadAnalysisd200ResponseWithDefaults: added
+- NewApiControllersClusterControllerPutRestart202Response: added
+- NewApiControllersClusterControllerPutRestart202ResponseWithDefaults: added
+- NewApiControllersManagerControllerPutReloadAnalysisd200Response: added
+- NewApiControllersManagerControllerPutReloadAnalysisd200ResponseWithDefaults: added
+- NewApiControllersSyscollectorControllerGetBrowserExtensionsInfo200Response: added
+- NewApiControllersSyscollectorControllerGetBrowserExtensionsInfo200ResponseWithDefaults: added
+- NewApiControllersSyscollectorControllerGetGroupInfo200Response: added
+- NewApiControllersSyscollectorControllerGetGroupInfo200ResponseWithDefaults: added
+- NewApiControllersSyscollectorControllerGetServicesInfo200Response: added
+- NewApiControllersSyscollectorControllerGetServicesInfo200ResponseWithDefaults: added
+- NewApiControllersSyscollectorControllerGetUserInfo200Response: added
+- NewApiControllersSyscollectorControllerGetUserInfo200ResponseWithDefaults: added
+- NewNodeAnalysisdReload: added
+- NewNodeAnalysisdReloadWithDefaults: added
+- NewNullableAgentsSummary: added
+- NewNullableAllItemsResponseNodeAnalysisdReload: added
+- NewNullableAllItemsResponseSyscollectorBrowserExtensions: added
+- NewNullableAllItemsResponseSyscollectorGroups: added
+- NewNullableAllItemsResponseSyscollectorService: added
+- NewNullableAllItemsResponseSyscollectorUsers: added
+- NewNullableApiControllersAgentControllerGetAgentsSummary200Response: added
+- NewNullableApiControllersClusterControllerPutReloadAnalysisd200Response: added
+- NewNullableApiControllersClusterControllerPutRestart202Response: added
+- NewNullableApiControllersManagerControllerPutReloadAnalysisd200Response: added
+- NewNullableApiControllersSyscollectorControllerGetBrowserExtensionsInfo200Response: added
+- NewNullableApiControllersSyscollectorControllerGetGroupInfo200Response: added
+- NewNullableApiControllersSyscollectorControllerGetServicesInfo200Response: added
+- NewNullableApiControllersSyscollectorControllerGetUserInfo200Response: added
+- NewNullableNodeAnalysisdReload: added
+- NewNullableSyscollectorBrowserExtension: added
+- NewNullableSyscollectorBrowserExtensionBrowser: added
+- NewNullableSyscollectorBrowserExtensionFileHash: added
+- NewNullableSyscollectorBrowserExtensionPackage: added
+- NewNullableSyscollectorGroup: added
+- NewNullableSyscollectorGroupGroup: added
+- NewNullableSyscollectorService: added
+- NewNullableSyscollectorServiceErrorLogFile: added
+- NewNullableSyscollectorServiceFile: added
+- NewNullableSyscollectorServiceLogFile: added
+- NewNullableSyscollectorServiceProcess: added
+- NewNullableSyscollectorServiceService: added
+- NewNullableSyscollectorUser: added
+- NewNullableSyscollectorUserLogin: added
+- NewNullableSyscollectorUserUser: added
+- NewSyscollectorBrowserExtension: added
+- NewSyscollectorBrowserExtensionBrowser: added
+- NewSyscollectorBrowserExtensionBrowserWithDefaults: added
+- NewSyscollectorBrowserExtensionFileHash: added
+- NewSyscollectorBrowserExtensionFileHashWithDefaults: added
+- NewSyscollectorBrowserExtensionPackage: added
+- NewSyscollectorBrowserExtensionPackageWithDefaults: added
+- NewSyscollectorBrowserExtensionWithDefaults: added
+- NewSyscollectorGroup: added
+- NewSyscollectorGroupGroup: added
+- NewSyscollectorGroupGroupWithDefaults: added
+- NewSyscollectorGroupWithDefaults: added
+- NewSyscollectorService: added
+- NewSyscollectorServiceErrorLogFile: added
+- NewSyscollectorServiceErrorLogFileWithDefaults: added
+- NewSyscollectorServiceFile: added
+- NewSyscollectorServiceFileWithDefaults: added
+- NewSyscollectorServiceLogFile: added
+- NewSyscollectorServiceLogFileWithDefaults: added
+- NewSyscollectorServiceProcess: added
+- NewSyscollectorServiceProcessWithDefaults: added
+- NewSyscollectorServiceService: added
+- NewSyscollectorServiceServiceWithDefaults: added
+- NewSyscollectorServiceWithDefaults: added
+- NewSyscollectorUser: added
+- NewSyscollectorUserLogin: added
+- NewSyscollectorUserLoginWithDefaults: added
+- NewSyscollectorUserUser: added
+- NewSyscollectorUserUserWithDefaults: added
+- NewSyscollectorUserWithDefaults: added
+- NodeAnalysisdReload: added
+- NullableAgentsSummary: added
+- NullableAllItemsResponseNodeAnalysisdReload: added
+- NullableAllItemsResponseSyscollectorBrowserExtensions: added
+- NullableAllItemsResponseSyscollectorGroups: added
+- NullableAllItemsResponseSyscollectorService: added
+- NullableAllItemsResponseSyscollectorUsers: added
+- NullableApiControllersAgentControllerGetAgentsSummary200Response: added
+- NullableApiControllersClusterControllerPutReloadAnalysisd200Response: added
+- NullableApiControllersClusterControllerPutRestart202Response: added
+- NullableApiControllersManagerControllerPutReloadAnalysisd200Response: added
+- NullableApiControllersSyscollectorControllerGetBrowserExtensionsInfo200Response: added
+- NullableApiControllersSyscollectorControllerGetGroupInfo200Response: added
+- NullableApiControllersSyscollectorControllerGetServicesInfo200Response: added
+- NullableApiControllersSyscollectorControllerGetUserInfo200Response: added
+- NullableNodeAnalysisdReload: added
+- NullableSyscollectorBrowserExtension: added
+- NullableSyscollectorBrowserExtensionBrowser: added
+- NullableSyscollectorBrowserExtensionFileHash: added
+- NullableSyscollectorBrowserExtensionPackage: added
+- NullableSyscollectorGroup: added
+- NullableSyscollectorGroupGroup: added
+- NullableSyscollectorService: added
+- NullableSyscollectorServiceErrorLogFile: added
+- NullableSyscollectorServiceFile: added
+- NullableSyscollectorServiceLogFile: added
+- NullableSyscollectorServiceProcess: added
+- NullableSyscollectorServiceService: added
+- NullableSyscollectorUser: added
+- NullableSyscollectorUserLogin: added
+- NullableSyscollectorUserUser: added
+- SyscollectorBrowserExtension: added
+- SyscollectorBrowserExtensionBrowser: added
+- SyscollectorBrowserExtensionFileHash: added
+- SyscollectorBrowserExtensionPackage: added
+- SyscollectorGroup: added
+- SyscollectorGroupGroup: added
+- SyscollectorService: added
+- SyscollectorServiceErrorLogFile: added
+- SyscollectorServiceFile: added
+- SyscollectorServiceLogFile: added
+- SyscollectorServiceProcess: added
+- SyscollectorServiceService: added
+- SyscollectorUser: added
+- SyscollectorUserLogin: added
+- SyscollectorUserUser: added
+- WazuhInfo.Uuid: added
 ```
 
 </details>

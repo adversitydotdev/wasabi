@@ -48,6 +48,7 @@ docs/AgentsSummary.md
 docs/AgentsSummaryStatus.md
 docs/AgentsSummaryStatusConfiguration.md
 docs/AgentsSummaryStatusConnection.md
+docs/AgentsSummaryStatusCounts.md
 docs/AllItemsResponse.md
 docs/AllItemsResponseAgentIDs.md
 docs/AllItemsResponseAgents.md
@@ -440,6 +441,7 @@ model_agents_summary.go
 model_agents_summary_status.go
 model_agents_summary_status_configuration.go
 model_agents_summary_status_connection.go
+model_agents_summary_status_counts.go
 model_all_items_response.go
 model_all_items_response_agent_ids.go
 model_all_items_response_agents.go

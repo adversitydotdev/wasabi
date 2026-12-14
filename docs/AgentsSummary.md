@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | Pointer to [**AgentsSummaryStatus**](AgentsSummaryStatus.md) |  | [optional]
+**Status** | Pointer to [**AgentsSummaryStatusCounts**](AgentsSummaryStatusCounts.md) |  | [optional]
 **Os** | Pointer to **map[string]interface{}** |  | [optional]
 **Groups** | Pointer to **map[string]interface{}** |  | [optional]
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetStatus
 
-`func (o *AgentsSummary) GetStatus() AgentsSummaryStatus`
+`func (o *AgentsSummary) GetStatus() AgentsSummaryStatusCounts`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *AgentsSummary) GetStatusOk() (*AgentsSummaryStatus, bool)`
+`func (o *AgentsSummary) GetStatusOk() (*AgentsSummaryStatusCounts, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *AgentsSummary) SetStatus(v AgentsSummaryStatus)`
+`func (o *AgentsSummary) SetStatus(v AgentsSummaryStatusCounts)`
 
 SetStatus sets Status field to given value.
 

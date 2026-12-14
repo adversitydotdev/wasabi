@@ -205,6 +205,18 @@ func Test_api_ManagerAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ManagerAPIService ApiControllersManagerControllerPutReloadAnalysisd", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.ManagerAPI.ApiControllersManagerControllerPutReloadAnalysisd(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ManagerAPIService ApiControllersManagerControllerPutRestart", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test

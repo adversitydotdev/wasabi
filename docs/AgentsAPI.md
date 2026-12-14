@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**ApiControllersAgentControllerGetAgentUninstallPermission**](AgentsAPI.md#ApiControllersAgentControllerGetAgentUninstallPermission) | **Get** /agents/uninstall | Check user&#39;s permission to uninstall agents
 [**ApiControllersAgentControllerGetAgentUpgrade**](AgentsAPI.md#ApiControllersAgentControllerGetAgentUpgrade) | **Get** /agents/upgrade_result | Get upgrade results
 [**ApiControllersAgentControllerGetAgents**](AgentsAPI.md#ApiControllersAgentControllerGetAgents) | **Get** /agents | List agents
+[**ApiControllersAgentControllerGetAgentsSummary**](AgentsAPI.md#ApiControllersAgentControllerGetAgentsSummary) | **Get** /agents/summary | Summarize agents information
 [**ApiControllersAgentControllerGetComponentStats**](AgentsAPI.md#ApiControllersAgentControllerGetComponentStats) | **Get** /agents/{agent_id}/stats/{component} | Get agent&#39;s component stats
 [**ApiControllersAgentControllerGetDaemonStats**](AgentsAPI.md#ApiControllersAgentControllerGetDaemonStats) | **Get** /agents/{agent_id}/daemons/stats | Get Wazuh daemon stats from an agent
 [**ApiControllersAgentControllerGetSyncAgent**](AgentsAPI.md#ApiControllersAgentControllerGetSyncAgent) | **Get** /agents/{agent_id}/group/is_sync | Get configuration sync status
@@ -131,7 +132,7 @@ func main() {
 	status := []string{"Status_example"} // []string | Filter by agent status (use commas to enter multiple statuses)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	purge := true // bool | Permanently delete an agent from the key store (optional) (default to false)
+	purge := true // bool | Permanently delete an agent from the key store. The wazuh-authd `purge` configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  (optional) (default to false)
 	olderThan := "olderThan_example" // string | Consider only agents whose last keep alive is older than the specified time frame. For never_connected agents, register date is considered instead of last keep alive. For example, `7d`, `10s` and `10` are valid values. When no time unit is specified, seconds are assumed. Use 0s to select all agents (optional) (default to "7d")
 	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
 	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
@@ -172,7 +173,7 @@ Name | Type | Description  | Notes
  **status** | **[]string** | Filter by agent status (use commas to enter multiple statuses) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **purge** | **bool** | Permanently delete an agent from the key store | [default to false]
+ **purge** | **bool** | Permanently delete an agent from the key store. The wazuh-authd &#x60;purge&#x60; configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  | [default to false]
  **olderThan** | **string** | Consider only agents whose last keep alive is older than the specified time frame. For never_connected agents, register date is considered instead of last keep alive. For example, &#x60;7d&#x60;, &#x60;10s&#x60; and &#x60;10&#x60; are valid values. When no time unit is specified, seconds are assumed. Use 0s to select all agents | [default to &quot;7d&quot;]
  **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
  **osPlatform** | **string** | Filter by OS platform |
@@ -1214,6 +1215,76 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ApiControllersAgentControllerGetAgents200Response**](ApiControllersAgentControllerGetAgents200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersAgentControllerGetAgentsSummary
+
+> ApiControllersAgentControllerGetAgentsSummary200Response ApiControllersAgentControllerGetAgentsSummary(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
+
+Summarize agents information
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v4"
+)
+
+func main() {
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), all agents selected by default if not specified (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgentsSummary(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetAgentsSummary``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerGetAgentsSummary`: ApiControllersAgentControllerGetAgentsSummary200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetAgentsSummary`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetAgentsSummaryRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+ **agentsList** | **[]string** | List of agent IDs (separated by comma), all agents selected by default if not specified |
+
+### Return type
+
+[**ApiControllersAgentControllerGetAgentsSummary200Response**](ApiControllersAgentControllerGetAgentsSummary200Response.md)
 
 ### Authorization
 

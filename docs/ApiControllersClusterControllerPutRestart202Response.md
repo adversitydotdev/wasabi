@@ -1,4 +1,4 @@
-# ApiControllersClusterControllerPutRestart200Response
+# ApiControllersClusterControllerPutRestart202Response
 
 ## Properties
 
@@ -9,70 +9,70 @@ Name | Type | Description | Notes
 
 ## Methods
 
-### NewApiControllersClusterControllerPutRestart200Response
+### NewApiControllersClusterControllerPutRestart202Response
 
-`func NewApiControllersClusterControllerPutRestart200Response() *ApiControllersClusterControllerPutRestart200Response`
+`func NewApiControllersClusterControllerPutRestart202Response() *ApiControllersClusterControllerPutRestart202Response`
 
-NewApiControllersClusterControllerPutRestart200Response instantiates a new ApiControllersClusterControllerPutRestart200Response object
+NewApiControllersClusterControllerPutRestart202Response instantiates a new ApiControllersClusterControllerPutRestart202Response object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewApiControllersClusterControllerPutRestart200ResponseWithDefaults
+### NewApiControllersClusterControllerPutRestart202ResponseWithDefaults
 
-`func NewApiControllersClusterControllerPutRestart200ResponseWithDefaults() *ApiControllersClusterControllerPutRestart200Response`
+`func NewApiControllersClusterControllerPutRestart202ResponseWithDefaults() *ApiControllersClusterControllerPutRestart202Response`
 
-NewApiControllersClusterControllerPutRestart200ResponseWithDefaults instantiates a new ApiControllersClusterControllerPutRestart200Response object
+NewApiControllersClusterControllerPutRestart202ResponseWithDefaults instantiates a new ApiControllersClusterControllerPutRestart202Response object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetMessage
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) GetMessage() string`
+`func (o *ApiControllersClusterControllerPutRestart202Response) GetMessage() string`
 
 GetMessage returns the Message field if non-nil, zero value otherwise.
 
 ### GetMessageOk
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) GetMessageOk() (*string, bool)`
+`func (o *ApiControllersClusterControllerPutRestart202Response) GetMessageOk() (*string, bool)`
 
 GetMessageOk returns a tuple with the Message field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMessage
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) SetMessage(v string)`
+`func (o *ApiControllersClusterControllerPutRestart202Response) SetMessage(v string)`
 
 SetMessage sets Message field to given value.
 
 ### HasMessage
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) HasMessage() bool`
+`func (o *ApiControllersClusterControllerPutRestart202Response) HasMessage() bool`
 
 HasMessage returns a boolean if a field has been set.
 
 ### GetData
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) GetData() AllItemsResponseNodeIDs`
+`func (o *ApiControllersClusterControllerPutRestart202Response) GetData() AllItemsResponseNodeIDs`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) GetDataOk() (*AllItemsResponseNodeIDs, bool)`
+`func (o *ApiControllersClusterControllerPutRestart202Response) GetDataOk() (*AllItemsResponseNodeIDs, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) SetData(v AllItemsResponseNodeIDs)`
+`func (o *ApiControllersClusterControllerPutRestart202Response) SetData(v AllItemsResponseNodeIDs)`
 
 SetData sets Data field to given value.
 
 ### HasData
 
-`func (o *ApiControllersClusterControllerPutRestart200Response) HasData() bool`
+`func (o *ApiControllersClusterControllerPutRestart202Response) HasData() bool`
 
 HasData returns a boolean if a field has been set.
 

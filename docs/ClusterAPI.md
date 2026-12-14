@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**ApiControllersClusterControllerGetStatsWeeklyNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsWeeklyNode) | **Get** /cluster/{node_id}/stats/weekly | Get node stats week
 [**ApiControllersClusterControllerGetStatus**](ClusterAPI.md#ApiControllersClusterControllerGetStatus) | **Get** /cluster/status | Get cluster status
 [**ApiControllersClusterControllerGetStatusNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatusNode) | **Get** /cluster/{node_id}/status | Get node status
+[**ApiControllersClusterControllerPutReloadAnalysisd**](ClusterAPI.md#ApiControllersClusterControllerPutReloadAnalysisd) | **Put** /cluster/analysisd/reload | Reloads the analysisd process for the nodes
 [**ApiControllersClusterControllerPutRestart**](ClusterAPI.md#ApiControllersClusterControllerPutRestart) | **Put** /cluster/restart | Restart nodes
 [**ApiControllersClusterControllerUpdateConfiguration**](ClusterAPI.md#ApiControllersClusterControllerUpdateConfiguration) | **Put** /cluster/{node_id}/configuration | Update node configuration
 
@@ -1522,11 +1523,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersClusterControllerPutRestart
+## ApiControllersClusterControllerPutReloadAnalysisd
 
-> ApiControllersClusterControllerPutRestart200Response ApiControllersClusterControllerPutRestart(ctx).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+> ApiControllersClusterControllerPutReloadAnalysisd200Response ApiControllersClusterControllerPutReloadAnalysisd(ctx).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
 
-Restart nodes
+Reloads the analysisd process for the nodes
 
 
 
@@ -1549,12 +1550,81 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutRestart(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersClusterControllerPutReloadAnalysisd`: ApiControllersClusterControllerPutReloadAnalysisd200Response
+	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersClusterControllerPutReloadAnalysisdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+ **nodesList** | **[]string** | List of node IDs (separated by comma), all nodes selected by default if not specified |
+
+### Return type
+
+[**ApiControllersClusterControllerPutReloadAnalysisd200Response**](ApiControllersClusterControllerPutReloadAnalysisd200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersClusterControllerPutRestart
+
+> ApiControllersClusterControllerPutRestart202Response ApiControllersClusterControllerPutRestart(ctx).Pretty(pretty).NodesList(nodesList).Execute()
+
+Restart nodes
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v4"
+)
+
+func main() {
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	nodesList := []string{"Inner_example"} // []string | List of node IDs (separated by comma), all nodes selected by default if not specified (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutRestart(context.Background()).Pretty(pretty).NodesList(nodesList).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerPutRestart``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersClusterControllerPutRestart`: ApiControllersClusterControllerPutRestart200Response
+	// response from `ApiControllersClusterControllerPutRestart`: ApiControllersClusterControllerPutRestart202Response
 	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerPutRestart`: %v\n", resp)
 }
 ```
@@ -1571,12 +1641,11 @@ Other parameters are passed through a pointer to a apiApiControllersClusterContr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **nodesList** | **[]string** | List of node IDs (separated by comma), all nodes selected by default if not specified |
 
 ### Return type
 
-[**ApiControllersClusterControllerPutRestart200Response**](ApiControllersClusterControllerPutRestart200Response.md)
+[**ApiControllersClusterControllerPutRestart202Response**](ApiControllersClusterControllerPutRestart202Response.md)
 
 ### Authorization
 

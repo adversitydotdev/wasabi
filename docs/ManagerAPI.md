@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**ApiControllersManagerControllerGetStatsRemoted**](ManagerAPI.md#ApiControllersManagerControllerGetStatsRemoted) | **Get** /manager/stats/remoted | Get stats remoted
 [**ApiControllersManagerControllerGetStatsWeekly**](ManagerAPI.md#ApiControllersManagerControllerGetStatsWeekly) | **Get** /manager/stats/weekly | Get stats week
 [**ApiControllersManagerControllerGetStatus**](ManagerAPI.md#ApiControllersManagerControllerGetStatus) | **Get** /manager/status | Get status
+[**ApiControllersManagerControllerPutReloadAnalysisd**](ManagerAPI.md#ApiControllersManagerControllerPutReloadAnalysisd) | **Put** /manager/analysisd/reload | Reloads the analysisd process for the master or local node
 [**ApiControllersManagerControllerPutRestart**](ManagerAPI.md#ApiControllersManagerControllerPutRestart) | **Put** /manager/restart | Restart manager
 [**ApiControllersManagerControllerUpdateConfiguration**](ManagerAPI.md#ApiControllersManagerControllerUpdateConfiguration) | **Put** /manager/configuration | Update Wazuh configuration
 
@@ -1084,11 +1085,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersManagerControllerPutRestart
+## ApiControllersManagerControllerPutReloadAnalysisd
 
-> ApiResponse ApiControllersManagerControllerPutRestart(ctx).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+> ApiControllersManagerControllerPutReloadAnalysisd200Response ApiControllersManagerControllerPutReloadAnalysisd(ctx).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
 
-Restart manager
+Reloads the analysisd process for the master or local node
 
 
 
@@ -1110,7 +1111,74 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ManagerAPI.ApiControllersManagerControllerPutRestart(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	resp, r, err := apiClient.ManagerAPI.ApiControllersManagerControllerPutReloadAnalysisd(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ManagerAPI.ApiControllersManagerControllerPutReloadAnalysisd``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersManagerControllerPutReloadAnalysisd`: ApiControllersManagerControllerPutReloadAnalysisd200Response
+	fmt.Fprintf(os.Stdout, "Response from `ManagerAPI.ApiControllersManagerControllerPutReloadAnalysisd`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersManagerControllerPutReloadAnalysisdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+
+### Return type
+
+[**ApiControllersManagerControllerPutReloadAnalysisd200Response**](ApiControllersManagerControllerPutReloadAnalysisd200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersManagerControllerPutRestart
+
+> ApiResponse ApiControllersManagerControllerPutRestart(ctx).Pretty(pretty).Execute()
+
+Restart manager
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v4"
+)
+
+func main() {
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ManagerAPI.ApiControllersManagerControllerPutRestart(context.Background()).Pretty(pretty).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ManagerAPI.ApiControllersManagerControllerPutRestart``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1132,7 +1200,6 @@ Other parameters are passed through a pointer to a apiApiControllersManagerContr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
 
 ### Return type
 

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **FirewallQueueSize** | Pointer to **float32** | _Events to write in the firewall log_ queue size | [optional]
 **FirewallQueueUsage** | Pointer to **float32** | Percentage of use in the queue of events to write in the firewall log | [optional]
 **FirewallWritten** | Pointer to **float32** | Same as &#x60;alerts_written&#x60; but focusing on firewall alerts | [optional]
-**FtsWritten** | Pointer to **float32** | Same as &#x60;alerts_written&#x60; but focusing on [FTS alerts] (https://documentation.wazuh.com/4.12/user-manual/ruleset/ruleset-xml-syntax/decoders.html?highlight&#x3D;fts #fts) | [optional]
+**FtsWritten** | Pointer to **float32** | Same as &#x60;alerts_written&#x60; but focusing on [FTS alerts] (https://documentation.wazuh.com/4.14/user-manual/ruleset/ruleset-xml-syntax/decoders.html?highlight&#x3D;fts #fts) | [optional]
 **HostinfoQueueSize** | Pointer to **float32** | Hostinfo events queue size | [optional]
 **HostinfoQueueUsage** | Pointer to **float32** | Same as &#x60;syscheck_queue_usage&#x60; but for hostinfo events | [optional]
 **OtherEventsDecoded** | Pointer to **float32** | Same as &#x60;total_events_decoded&#x60; but for non-catalogued events | [optional]

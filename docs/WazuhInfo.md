@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **OpensslSupport** | Pointer to **string** |  | [optional]
 **TzOffset** | Pointer to **string** |  | [optional]
 **TzName** | Pointer to **string** |  | [optional]
+**Uuid** | Pointer to **NullableString** |  | [optional]
 
 ## Methods
 
@@ -206,6 +207,41 @@ SetTzName sets TzName field to given value.
 
 HasTzName returns a boolean if a field has been set.
 
+### GetUuid
+
+`func (o *WazuhInfo) GetUuid() string`
+
+GetUuid returns the Uuid field if non-nil, zero value otherwise.
+
+### GetUuidOk
+
+`func (o *WazuhInfo) GetUuidOk() (*string, bool)`
+
+GetUuidOk returns a tuple with the Uuid field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUuid
+
+`func (o *WazuhInfo) SetUuid(v string)`
+
+SetUuid sets Uuid field to given value.
+
+### HasUuid
+
+`func (o *WazuhInfo) HasUuid() bool`
+
+HasUuid returns a boolean if a field has been set.
+
+### SetUuidNil
+
+`func (o *WazuhInfo) SetUuidNil(b bool)`
+
+ SetUuidNil sets the value for Uuid to be an explicit nil
+
+### UnsetUuid
+`func (o *WazuhInfo) UnsetUuid()`
+
+UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

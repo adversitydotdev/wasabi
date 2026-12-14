@@ -25,6 +25,7 @@
 # Hand-maintained files; do not let the generator overwrite/recreate them
 .gitignore
 .travis.yml
+LICENSE
 git_push.sh
 go.mod
 go.sum

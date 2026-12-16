@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | Node ID | [optional]
-**Info** | Pointer to [**NodeHealthcheckNameInfoInfo**](NodeHealthcheckNameInfoInfo.md) |  | [optional]
+**Info** | Pointer to [**ClusterNodeBasic**](ClusterNodeBasic.md) |  | [optional]
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetInfo
 
-`func (o *NodeHealthcheckNameInfo) GetInfo() NodeHealthcheckNameInfoInfo`
+`func (o *NodeHealthcheckNameInfo) GetInfo() ClusterNodeBasic`
 
 GetInfo returns the Info field if non-nil, zero value otherwise.
 
 ### GetInfoOk
 
-`func (o *NodeHealthcheckNameInfo) GetInfoOk() (*NodeHealthcheckNameInfoInfo, bool)`
+`func (o *NodeHealthcheckNameInfo) GetInfoOk() (*ClusterNodeBasic, bool)`
 
 GetInfoOk returns a tuple with the Info field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInfo
 
-`func (o *NodeHealthcheckNameInfo) SetInfo(v NodeHealthcheckNameInfoInfo)`
+`func (o *NodeHealthcheckNameInfo) SetInfo(v ClusterNodeBasic)`
 
 SetInfo sets Info field to given value.
 

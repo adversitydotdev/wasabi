@@ -10,7 +10,6 @@ Method | HTTP request | Description
 [**ApiControllersSecurityControllerCreateUser**](SecurityAPI.md#ApiControllersSecurityControllerCreateUser) | **Post** /security/users | Add user
 [**ApiControllersSecurityControllerDeleteSecurityConfig**](SecurityAPI.md#ApiControllersSecurityControllerDeleteSecurityConfig) | **Delete** /security/config | Restore default security config
 [**ApiControllersSecurityControllerDeleteUsers**](SecurityAPI.md#ApiControllersSecurityControllerDeleteUsers) | **Delete** /security/users | Delete users
-[**ApiControllersSecurityControllerDeprecatedLoginUser**](SecurityAPI.md#ApiControllersSecurityControllerDeprecatedLoginUser) | **Get** /security/user/authenticate | Login
 [**ApiControllersSecurityControllerEditRunAs**](SecurityAPI.md#ApiControllersSecurityControllerEditRunAs) | **Put** /security/users/{user_id}/run_as | Enable/Disable run_as
 [**ApiControllersSecurityControllerGetPolicies**](SecurityAPI.md#ApiControllersSecurityControllerGetPolicies) | **Get** /security/policies | List policies
 [**ApiControllersSecurityControllerGetRbacActions**](SecurityAPI.md#ApiControllersSecurityControllerGetRbacActions) | **Get** /security/actions | List RBAC actions
@@ -59,7 +58,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -129,7 +128,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -199,7 +198,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -269,7 +268,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -339,7 +338,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -407,7 +406,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -460,72 +459,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersSecurityControllerDeprecatedLoginUser
-
-> ApiControllersSecurityControllerDeprecatedLoginUser200Response ApiControllersSecurityControllerDeprecatedLoginUser(ctx).Raw(raw).Execute()
-
-Login
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	raw := true // bool | Format response in plain text (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.ApiControllersSecurityControllerDeprecatedLoginUser(context.Background()).Raw(raw).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.ApiControllersSecurityControllerDeprecatedLoginUser``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersSecurityControllerDeprecatedLoginUser`: ApiControllersSecurityControllerDeprecatedLoginUser200Response
-	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.ApiControllersSecurityControllerDeprecatedLoginUser`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersSecurityControllerDeprecatedLoginUserRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **raw** | **bool** | Format response in plain text |
-
-### Return type
-
-[**ApiControllersSecurityControllerDeprecatedLoginUser200Response**](ApiControllersSecurityControllerDeprecatedLoginUser200Response.md)
-
-### Authorization
-
-[basicAuth](../README.md#basicAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json, text/plain
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ApiControllersSecurityControllerEditRunAs
 
 > ApiControllersSecurityControllerEditRunAs200Response ApiControllersSecurityControllerEditRunAs(ctx, userId).AllowRunAs(allowRunAs).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
@@ -543,7 +476,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -619,13 +552,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	policyIds := []string{"Inner_example"} // []string | List of policy IDs (optional)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -659,7 +592,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **policyIds** | **[]string** | List of policy IDs |
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -703,7 +636,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -771,7 +704,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -839,13 +772,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	roleIds := []string{"Inner_example"} // []string | List of role IDs (separated by comma) (optional)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -879,7 +812,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **roleIds** | **[]string** | List of role IDs (separated by comma) |
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -923,13 +856,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	ruleIds := []string{"Inner_example"} // []string | List of rule IDs (separated by comma) (optional)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -963,7 +896,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **ruleIds** | **[]string** | List of rule IDs (separated by comma) |
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -1007,7 +940,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1075,7 +1008,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1143,7 +1076,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1209,13 +1142,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	userIds := []string{"Inner_example"} // []string | List of user IDs (separated by comma) (optional)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -1249,7 +1182,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userIds** | **[]string** | List of user IDs (separated by comma) |
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -1278,7 +1211,7 @@ Name | Type | Description  | Notes
 
 ## ApiControllersSecurityControllerLoginUser
 
-> ApiControllersSecurityControllerDeprecatedLoginUser200Response ApiControllersSecurityControllerLoginUser(ctx).Raw(raw).Execute()
+> ApiControllersSecurityControllerLoginUser200Response ApiControllersSecurityControllerLoginUser(ctx).Raw(raw).Execute()
 
 Login
 
@@ -1293,7 +1226,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1306,7 +1239,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.ApiControllersSecurityControllerLoginUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersSecurityControllerLoginUser`: ApiControllersSecurityControllerDeprecatedLoginUser200Response
+	// response from `ApiControllersSecurityControllerLoginUser`: ApiControllersSecurityControllerLoginUser200Response
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.ApiControllersSecurityControllerLoginUser`: %v\n", resp)
 }
 ```
@@ -1326,7 +1259,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiControllersSecurityControllerDeprecatedLoginUser200Response**](ApiControllersSecurityControllerDeprecatedLoginUser200Response.md)
+[**ApiControllersSecurityControllerLoginUser200Response**](ApiControllersSecurityControllerLoginUser200Response.md)
 
 ### Authorization
 
@@ -1359,7 +1292,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1420,7 +1353,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1490,7 +1423,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1560,7 +1493,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1636,7 +1569,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1712,7 +1645,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1782,7 +1715,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1852,7 +1785,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1928,7 +1861,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1989,7 +1922,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2033,7 +1966,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, text/plain
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -2057,7 +1990,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2135,7 +2068,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2211,7 +2144,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2289,7 +2222,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2365,7 +2298,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2441,7 +2374,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2517,7 +2450,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {

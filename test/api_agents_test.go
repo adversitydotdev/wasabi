@@ -11,7 +11,7 @@ package api
 
 import (
 	"context"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -34,11 +34,49 @@ func Test_api_AgentsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerCreateEnrollmentToken", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerCreateEnrollmentToken(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AgentsAPIService ApiControllersAgentControllerDeleteAgents", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteAgents(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerDeleteEnrollmentToken", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var tokenId string
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentToken(context.Background(), tokenId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerDeleteEnrollmentTokens", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentTokens(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -80,22 +118,6 @@ func Test_api_AgentsAPIService(t *testing.T) {
 		var groupId string
 
 		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteSingleAgentSingleGroup(context.Background(), agentId, groupId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetAgentConfig", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var agentId string
-		var component string
-		var configuration string
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgentConfig(context.Background(), agentId, component, configuration).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -189,18 +211,6 @@ func Test_api_AgentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetAgentUpgrade", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgentUpgrade(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetAgents", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
@@ -225,42 +235,11 @@ func Test_api_AgentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetComponentStats", func(t *testing.T) {
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetEnrollmentTokens", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var agentId string
-		var component string
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetComponentStats(context.Background(), agentId, component).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetDaemonStats", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var agentId string
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetDaemonStats(context.Background(), agentId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerGetSyncAgent", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var agentId string
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetSyncAgent(context.Background(), agentId).Execute()
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetEnrollmentTokens(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -343,11 +322,39 @@ func Test_api_AgentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerReconnectAgents", func(t *testing.T) {
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerReloadAgent", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerReconnectAgents(context.Background()).Execute()
+		var agentId string
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgent(context.Background(), agentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerReloadAgents", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgents(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerReloadAgentsByGroup", func(t *testing.T) {
+
+		t.Skip("skip test") // remove to run test
+
+		var groupId string
+
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgentsByGroup(context.Background(), groupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -395,13 +402,11 @@ func Test_api_AgentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test AgentsAPIService ApiControllersAgentControllerRestartAgentsByNode", func(t *testing.T) {
+	t.Run("Test AgentsAPIService ApiControllersAgentControllerScanAgents", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var nodeId string
-
-		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerRestartAgentsByNode(context.Background(), nodeId).Execute()
+		resp, httpRes, err := apiClient.AgentsAPI.ApiControllersAgentControllerScanAgents(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

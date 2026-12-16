@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Nodes** | [**[]OverviewAgentsNodesInner**](OverviewAgentsNodesInner.md) | Active nodes in the cluster |
 **Groups** | [**[]AgentGroup**](AgentGroup.md) | Recount of the number of Wazuh agents group by Wazuh groups |
 **AgentOs** | [**[]OverviewAgentsAgentOsInner**](OverviewAgentsAgentOsInner.md) | Recount of the number of Wazuh agents group by OS |
 **AgentStatus** | [**AgentsSummaryStatus**](AgentsSummaryStatus.md) |  |
@@ -15,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewOverviewAgents
 
-`func NewOverviewAgents(nodes []OverviewAgentsNodesInner, groups []AgentGroup, agentOs []OverviewAgentsAgentOsInner, agentStatus AgentsSummaryStatus, agentVersion []OverviewAgentsAgentVersionInner, lastRegisteredAgent []Agent, ) *OverviewAgents`
+`func NewOverviewAgents(groups []AgentGroup, agentOs []OverviewAgentsAgentOsInner, agentStatus AgentsSummaryStatus, agentVersion []OverviewAgentsAgentVersionInner, lastRegisteredAgent []Agent, ) *OverviewAgents`
 
 NewOverviewAgents instantiates a new OverviewAgents object
 This constructor will assign default values to properties that have it defined,
@@ -29,26 +28,6 @@ will change when the set of required properties is changed
 NewOverviewAgentsWithDefaults instantiates a new OverviewAgents object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetNodes
-
-`func (o *OverviewAgents) GetNodes() []OverviewAgentsNodesInner`
-
-GetNodes returns the Nodes field if non-nil, zero value otherwise.
-
-### GetNodesOk
-
-`func (o *OverviewAgents) GetNodesOk() (*[]OverviewAgentsNodesInner, bool)`
-
-GetNodesOk returns a tuple with the Nodes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNodes
-
-`func (o *OverviewAgents) SetNodes(v []OverviewAgentsNodesInner)`
-
-SetNodes sets Nodes field to given value.
-
 
 ### GetGroups
 

@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enabled** | Pointer to **string** | Whether the cluster is enabled in the Wazuh configuration | [optional]
 **Running** | Pointer to **string** | Whether the cluster daemon is running | [optional]
 
 ## Methods
@@ -25,31 +24,6 @@ will change when the set of required properties is changed
 NewClusterStatusDataWithDefaults instantiates a new ClusterStatusData object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetEnabled
-
-`func (o *ClusterStatusData) GetEnabled() string`
-
-GetEnabled returns the Enabled field if non-nil, zero value otherwise.
-
-### GetEnabledOk
-
-`func (o *ClusterStatusData) GetEnabledOk() (*string, bool)`
-
-GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnabled
-
-`func (o *ClusterStatusData) SetEnabled(v string)`
-
-SetEnabled sets Enabled field to given value.
-
-### HasEnabled
-
-`func (o *ClusterStatusData) HasEnabled() bool`
-
-HasEnabled returns a boolean if a field has been set.
 
 ### GetRunning
 

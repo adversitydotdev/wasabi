@@ -5,7 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GetGroupAgents** | Pointer to **int32** |  | [optional]
-**SelectGroupBelong** | Pointer to **int32** |  | [optional]
 
 ## Methods
 
@@ -50,31 +49,6 @@ SetGetGroupAgents sets GetGroupAgents field to given value.
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) HasGetGroupAgents() bool`
 
 HasGetGroupAgents returns a boolean if a field has been set.
-
-### GetSelectGroupBelong
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) GetSelectGroupBelong() int32`
-
-GetSelectGroupBelong returns the SelectGroupBelong field if non-nil, zero value otherwise.
-
-### GetSelectGroupBelongOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) GetSelectGroupBelongOk() (*int32, bool)`
-
-GetSelectGroupBelongOk returns a tuple with the SelectGroupBelong field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSelectGroupBelong
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) SetSelectGroupBelong(v int32)`
-
-SetSelectGroupBelong sets SelectGroupBelong field to given value.
-
-### HasSelectGroupBelong
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesBelongs) HasSelectGroupBelong() bool`
-
-HasSelectGroupBelong returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

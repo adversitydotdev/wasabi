@@ -8,18 +8,13 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Agent ID | [optional]
 **Name** | Pointer to **string** | Agent name used at the registration process | [optional]
 **Status** | Pointer to [**AgentStatus**](AgentStatus.md) |  | [optional]
-**ConfigSum** | Pointer to **string** | MD5 checksum of the group configuration file (agent.conf) | [optional]
 **Group** | Pointer to **[]string** | List of groups the agent belongs to | [optional]
-**MergedSum** | Pointer to **string** | MD5 checksum of all group shared files merged in a single one (merged.mg) | [optional]
 **Ip** | Pointer to **string** | IP where the agent communicates with the manager. If the manager can&#39;t get this information, it will be the same as registerIP field | [optional]
 **RegisterIP** | Pointer to **string** | IP used at agent the registration process | [optional]
-**Manager** | Pointer to **string** | Hostname of the manager the agent is reporting to | [optional]
-**NodeName** | Pointer to **string** | ID of the node the agent is reporting to | [optional]
 **DateAdd** | Pointer to **string** | Date when the agent was registered | [optional]
 **LastKeepAlive** | Pointer to **string** | Date when the last keepalive was received from the agent | [optional]
 **Os** | Pointer to [**AgentOs**](AgentOs.md) |  | [optional]
 **StatusCode** | Pointer to **int32** | Agent connection status code | [optional] [default to 0]
-**GroupConfigStatus** | Pointer to **string** | Agent groups configuration sync status | [optional]
 **Count** | Pointer to **int32** | Number of agents with the specified unique fields | [optional]
 
 ## Methods
@@ -141,31 +136,6 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
-### GetConfigSum
-
-`func (o *AgentDistinct) GetConfigSum() string`
-
-GetConfigSum returns the ConfigSum field if non-nil, zero value otherwise.
-
-### GetConfigSumOk
-
-`func (o *AgentDistinct) GetConfigSumOk() (*string, bool)`
-
-GetConfigSumOk returns a tuple with the ConfigSum field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetConfigSum
-
-`func (o *AgentDistinct) SetConfigSum(v string)`
-
-SetConfigSum sets ConfigSum field to given value.
-
-### HasConfigSum
-
-`func (o *AgentDistinct) HasConfigSum() bool`
-
-HasConfigSum returns a boolean if a field has been set.
-
 ### GetGroup
 
 `func (o *AgentDistinct) GetGroup() []string`
@@ -190,31 +160,6 @@ SetGroup sets Group field to given value.
 `func (o *AgentDistinct) HasGroup() bool`
 
 HasGroup returns a boolean if a field has been set.
-
-### GetMergedSum
-
-`func (o *AgentDistinct) GetMergedSum() string`
-
-GetMergedSum returns the MergedSum field if non-nil, zero value otherwise.
-
-### GetMergedSumOk
-
-`func (o *AgentDistinct) GetMergedSumOk() (*string, bool)`
-
-GetMergedSumOk returns a tuple with the MergedSum field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMergedSum
-
-`func (o *AgentDistinct) SetMergedSum(v string)`
-
-SetMergedSum sets MergedSum field to given value.
-
-### HasMergedSum
-
-`func (o *AgentDistinct) HasMergedSum() bool`
-
-HasMergedSum returns a boolean if a field has been set.
 
 ### GetIp
 
@@ -265,56 +210,6 @@ SetRegisterIP sets RegisterIP field to given value.
 `func (o *AgentDistinct) HasRegisterIP() bool`
 
 HasRegisterIP returns a boolean if a field has been set.
-
-### GetManager
-
-`func (o *AgentDistinct) GetManager() string`
-
-GetManager returns the Manager field if non-nil, zero value otherwise.
-
-### GetManagerOk
-
-`func (o *AgentDistinct) GetManagerOk() (*string, bool)`
-
-GetManagerOk returns a tuple with the Manager field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetManager
-
-`func (o *AgentDistinct) SetManager(v string)`
-
-SetManager sets Manager field to given value.
-
-### HasManager
-
-`func (o *AgentDistinct) HasManager() bool`
-
-HasManager returns a boolean if a field has been set.
-
-### GetNodeName
-
-`func (o *AgentDistinct) GetNodeName() string`
-
-GetNodeName returns the NodeName field if non-nil, zero value otherwise.
-
-### GetNodeNameOk
-
-`func (o *AgentDistinct) GetNodeNameOk() (*string, bool)`
-
-GetNodeNameOk returns a tuple with the NodeName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetNodeName
-
-`func (o *AgentDistinct) SetNodeName(v string)`
-
-SetNodeName sets NodeName field to given value.
-
-### HasNodeName
-
-`func (o *AgentDistinct) HasNodeName() bool`
-
-HasNodeName returns a boolean if a field has been set.
 
 ### GetDateAdd
 
@@ -415,31 +310,6 @@ SetStatusCode sets StatusCode field to given value.
 `func (o *AgentDistinct) HasStatusCode() bool`
 
 HasStatusCode returns a boolean if a field has been set.
-
-### GetGroupConfigStatus
-
-`func (o *AgentDistinct) GetGroupConfigStatus() string`
-
-GetGroupConfigStatus returns the GroupConfigStatus field if non-nil, zero value otherwise.
-
-### GetGroupConfigStatusOk
-
-`func (o *AgentDistinct) GetGroupConfigStatusOk() (*string, bool)`
-
-GetGroupConfigStatusOk returns a tuple with the GroupConfigStatus field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGroupConfigStatus
-
-`func (o *AgentDistinct) SetGroupConfigStatus(v string)`
-
-SetGroupConfigStatus sets GroupConfigStatus field to given value.
-
-### HasGroupConfigStatus
-
-`func (o *AgentDistinct) HasGroupConfigStatus() bool`
-
-HasGroupConfigStatus returns a boolean if a field has been set.
 
 ### GetCount
 

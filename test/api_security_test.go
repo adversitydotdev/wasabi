@@ -11,7 +11,7 @@ package api
 
 import (
 	"context"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -87,18 +87,6 @@ func Test_api_SecurityAPIService(t *testing.T) {
 		t.Skip("skip test") // remove to run test
 
 		resp, httpRes, err := apiClient.SecurityAPI.ApiControllersSecurityControllerDeleteUsers(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test SecurityAPIService ApiControllersSecurityControllerDeprecatedLoginUser", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		resp, httpRes, err := apiClient.SecurityAPI.ApiControllersSecurityControllerDeprecatedLoginUser(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

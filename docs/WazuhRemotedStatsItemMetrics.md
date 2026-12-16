@@ -5,10 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Bytes** | Pointer to [**WazuhRemotedStatsItemMetricsBytes**](WazuhRemotedStatsItemMetricsBytes.md) |  | [optional]
+**ControlMessagesQueueBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsControlMessagesQueueBreakdown**](WazuhRemotedStatsItemMetricsControlMessagesQueueBreakdown.md) |  | [optional]
+**ControlMessagesQueueUsage** | Pointer to **int32** | Current usage of the control messages queue (count) | [optional]
 **KeysReloadCount** | Pointer to **int32** | Number of times keys were reloaded into memory | [optional]
 **Messages** | Pointer to [**WazuhRemotedStatsItemMetricsMessages**](WazuhRemotedStatsItemMetricsMessages.md) |  | [optional]
 **Queues** | Pointer to [**WazuhRemotedStatsItemMetricsQueues**](WazuhRemotedStatsItemMetricsQueues.md) |  | [optional]
-**TcpSessions** | Pointer to **int32** | Current active TCP sessions (agents) | [optional]
+**TcpSessions** | Pointer to **int32** | Current active TCP sessions on the legacy TCP channel. Stays 0 unless &#x60;remote.legacy.enabled&#x60; is set; for the HTTPS channel see &#x60;http_server&#x60; | [optional]
+**TcpSessionsUnassociated** | Pointer to **int32** | Current active TCP sessions on the legacy TCP channel not yet authenticated with an agent key (subset of tcp_sessions) | [optional]
+**HttpServer** | Pointer to [**WazuhRemotedStatsItemMetricsHttpServer**](WazuhRemotedStatsItemMetricsHttpServer.md) |  | [optional]
 
 ## Methods
 
@@ -53,6 +57,56 @@ SetBytes sets Bytes field to given value.
 `func (o *WazuhRemotedStatsItemMetrics) HasBytes() bool`
 
 HasBytes returns a boolean if a field has been set.
+
+### GetControlMessagesQueueBreakdown
+
+`func (o *WazuhRemotedStatsItemMetrics) GetControlMessagesQueueBreakdown() WazuhRemotedStatsItemMetricsControlMessagesQueueBreakdown`
+
+GetControlMessagesQueueBreakdown returns the ControlMessagesQueueBreakdown field if non-nil, zero value otherwise.
+
+### GetControlMessagesQueueBreakdownOk
+
+`func (o *WazuhRemotedStatsItemMetrics) GetControlMessagesQueueBreakdownOk() (*WazuhRemotedStatsItemMetricsControlMessagesQueueBreakdown, bool)`
+
+GetControlMessagesQueueBreakdownOk returns a tuple with the ControlMessagesQueueBreakdown field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetControlMessagesQueueBreakdown
+
+`func (o *WazuhRemotedStatsItemMetrics) SetControlMessagesQueueBreakdown(v WazuhRemotedStatsItemMetricsControlMessagesQueueBreakdown)`
+
+SetControlMessagesQueueBreakdown sets ControlMessagesQueueBreakdown field to given value.
+
+### HasControlMessagesQueueBreakdown
+
+`func (o *WazuhRemotedStatsItemMetrics) HasControlMessagesQueueBreakdown() bool`
+
+HasControlMessagesQueueBreakdown returns a boolean if a field has been set.
+
+### GetControlMessagesQueueUsage
+
+`func (o *WazuhRemotedStatsItemMetrics) GetControlMessagesQueueUsage() int32`
+
+GetControlMessagesQueueUsage returns the ControlMessagesQueueUsage field if non-nil, zero value otherwise.
+
+### GetControlMessagesQueueUsageOk
+
+`func (o *WazuhRemotedStatsItemMetrics) GetControlMessagesQueueUsageOk() (*int32, bool)`
+
+GetControlMessagesQueueUsageOk returns a tuple with the ControlMessagesQueueUsage field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetControlMessagesQueueUsage
+
+`func (o *WazuhRemotedStatsItemMetrics) SetControlMessagesQueueUsage(v int32)`
+
+SetControlMessagesQueueUsage sets ControlMessagesQueueUsage field to given value.
+
+### HasControlMessagesQueueUsage
+
+`func (o *WazuhRemotedStatsItemMetrics) HasControlMessagesQueueUsage() bool`
+
+HasControlMessagesQueueUsage returns a boolean if a field has been set.
 
 ### GetKeysReloadCount
 
@@ -153,6 +207,56 @@ SetTcpSessions sets TcpSessions field to given value.
 `func (o *WazuhRemotedStatsItemMetrics) HasTcpSessions() bool`
 
 HasTcpSessions returns a boolean if a field has been set.
+
+### GetTcpSessionsUnassociated
+
+`func (o *WazuhRemotedStatsItemMetrics) GetTcpSessionsUnassociated() int32`
+
+GetTcpSessionsUnassociated returns the TcpSessionsUnassociated field if non-nil, zero value otherwise.
+
+### GetTcpSessionsUnassociatedOk
+
+`func (o *WazuhRemotedStatsItemMetrics) GetTcpSessionsUnassociatedOk() (*int32, bool)`
+
+GetTcpSessionsUnassociatedOk returns a tuple with the TcpSessionsUnassociated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTcpSessionsUnassociated
+
+`func (o *WazuhRemotedStatsItemMetrics) SetTcpSessionsUnassociated(v int32)`
+
+SetTcpSessionsUnassociated sets TcpSessionsUnassociated field to given value.
+
+### HasTcpSessionsUnassociated
+
+`func (o *WazuhRemotedStatsItemMetrics) HasTcpSessionsUnassociated() bool`
+
+HasTcpSessionsUnassociated returns a boolean if a field has been set.
+
+### GetHttpServer
+
+`func (o *WazuhRemotedStatsItemMetrics) GetHttpServer() WazuhRemotedStatsItemMetricsHttpServer`
+
+GetHttpServer returns the HttpServer field if non-nil, zero value otherwise.
+
+### GetHttpServerOk
+
+`func (o *WazuhRemotedStatsItemMetrics) GetHttpServerOk() (*WazuhRemotedStatsItemMetricsHttpServer, bool)`
+
+GetHttpServerOk returns a tuple with the HttpServer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHttpServer
+
+`func (o *WazuhRemotedStatsItemMetrics) SetHttpServer(v WazuhRemotedStatsItemMetricsHttpServer)`
+
+SetHttpServer sets HttpServer field to given value.
+
+### HasHttpServer
+
+`func (o *WazuhRemotedStatsItemMetrics) HasHttpServer() bool`
+
+HasHttpServer returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

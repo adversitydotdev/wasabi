@@ -31,14 +31,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	groupIds := []string{"Inner_example"} // []string | List of MITRE's group IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
  **groupIds** | **[]string** | List of MITRE&#39;s group IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -115,7 +115,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -183,14 +183,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	mitigationIds := []string{"Inner_example"} // []string | List of MITRE's mitigations IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -224,7 +224,7 @@ Name | Type | Description  | Notes
  **mitigationIds** | **[]string** | List of MITRE&#39;s mitigations IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -267,14 +267,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	referenceIds := []string{"Inner_example"} // []string | List of MITRE's references IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -307,7 +307,7 @@ Name | Type | Description  | Notes
  **referenceIds** | **[]string** | List of MITRE&#39;s references IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -349,14 +349,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	softwareIds := []string{"Inner_example"} // []string | List of MITRE's software IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -390,7 +390,7 @@ Name | Type | Description  | Notes
  **softwareIds** | **[]string** | List of MITRE&#39;s software IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -433,14 +433,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	tacticIds := []string{"Inner_example"} // []string | List of MITRE's tactics IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -474,7 +474,7 @@ Name | Type | Description  | Notes
  **tacticIds** | **[]string** | List of MITRE&#39;s tactics IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -517,14 +517,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	techniqueIds := []string{"Inner_example"} // []string | List of MITRE's techniques IDs (separated by comma) (optional)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -558,7 +558,7 @@ Name | Type | Description  | Notes
  **techniqueIds** | **[]string** | List of MITRE&#39;s techniques IDs (separated by comma) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |

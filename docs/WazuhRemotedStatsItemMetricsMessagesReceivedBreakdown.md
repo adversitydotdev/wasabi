@@ -4,13 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Control** | Pointer to **int32** | Control messages received from agents | [optional]
+**Control** | Pointer to **int32** | Control messages received from agents, including the ones that fail validation and are therefore absent from control_breakdown | [optional]
 **ControlBreakdown** | Pointer to [**WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown**](WazuhRemotedStatsItemMetricsMessagesReceivedBreakdownControlBreakdown.md) |  | [optional]
 **DequeuedAfter** | Pointer to **int32** | Messages dequeued after newer messages (counter &lt; current counter) | [optional]
 **Discarded** | Pointer to **int32** | Messages discarded because the received queue was full | [optional]
-**Event** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agents | [optional]
+**Events** | Pointer to **int32** | Event messages (syscheck, syscollector, logcollector, etc.) received from agents | [optional]
+**EventsFailed** | Pointer to **int32** | Event messages accepted from the agent that could not be delivered to analysisd | [optional]
 **Ping** | Pointer to **int32** | Ping messages received | [optional]
 **Unknown** | Pointer to **int32** | Not recognized messages | [optional]
+**UpgradeAck** | Pointer to **int32** | Upgrade acknowledgments received from agents. The same message is also counted in events, or in events_failed when the enqueue drops it | [optional]
 
 ## Methods
 
@@ -131,30 +133,55 @@ SetDiscarded sets Discarded field to given value.
 
 HasDiscarded returns a boolean if a field has been set.
 
-### GetEvent
+### GetEvents
 
-`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEvent() int32`
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEvents() int32`
 
-GetEvent returns the Event field if non-nil, zero value otherwise.
+GetEvents returns the Events field if non-nil, zero value otherwise.
 
-### GetEventOk
+### GetEventsOk
 
-`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEventOk() (*int32, bool)`
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEventsOk() (*int32, bool)`
 
-GetEventOk returns a tuple with the Event field if it's non-nil, zero value otherwise
+GetEventsOk returns a tuple with the Events field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetEvent
+### SetEvents
 
-`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) SetEvent(v int32)`
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) SetEvents(v int32)`
 
-SetEvent sets Event field to given value.
+SetEvents sets Events field to given value.
 
-### HasEvent
+### HasEvents
 
-`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) HasEvent() bool`
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) HasEvents() bool`
 
-HasEvent returns a boolean if a field has been set.
+HasEvents returns a boolean if a field has been set.
+
+### GetEventsFailed
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEventsFailed() int32`
+
+GetEventsFailed returns the EventsFailed field if non-nil, zero value otherwise.
+
+### GetEventsFailedOk
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetEventsFailedOk() (*int32, bool)`
+
+GetEventsFailedOk returns a tuple with the EventsFailed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventsFailed
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) SetEventsFailed(v int32)`
+
+SetEventsFailed sets EventsFailed field to given value.
+
+### HasEventsFailed
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) HasEventsFailed() bool`
+
+HasEventsFailed returns a boolean if a field has been set.
 
 ### GetPing
 
@@ -205,6 +232,31 @@ SetUnknown sets Unknown field to given value.
 `func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) HasUnknown() bool`
 
 HasUnknown returns a boolean if a field has been set.
+
+### GetUpgradeAck
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetUpgradeAck() int32`
+
+GetUpgradeAck returns the UpgradeAck field if non-nil, zero value otherwise.
+
+### GetUpgradeAckOk
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) GetUpgradeAckOk() (*int32, bool)`
+
+GetUpgradeAckOk returns a tuple with the UpgradeAck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpgradeAck
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) SetUpgradeAck(v int32)`
+
+SetUpgradeAck sets UpgradeAck field to given value.
+
+### HasUpgradeAck
+
+`func (o *WazuhRemotedStatsItemMetricsMessagesReceivedBreakdown) HasUpgradeAck() bool`
+
+HasUpgradeAck returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Message** | Pointer to **string** | Human readable description to explain the result of the request | [optional]
-**Data** | Pointer to [**WazuhDaemonsStatus**](WazuhDaemonsStatus.md) |  | [optional]
+**Data** | Pointer to [**ApiControllersClusterControllerGetStatusNode200ResponseAllOfData**](ApiControllersClusterControllerGetStatusNode200ResponseAllOfData.md) |  | [optional]
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasMessage returns a boolean if a field has been set.
 
 ### GetData
 
-`func (o *ApiControllersClusterControllerGetStatusNode200Response) GetData() WazuhDaemonsStatus`
+`func (o *ApiControllersClusterControllerGetStatusNode200Response) GetData() ApiControllersClusterControllerGetStatusNode200ResponseAllOfData`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *ApiControllersClusterControllerGetStatusNode200Response) GetDataOk() (*WazuhDaemonsStatus, bool)`
+`func (o *ApiControllersClusterControllerGetStatusNode200Response) GetDataOk() (*ApiControllersClusterControllerGetStatusNode200ResponseAllOfData, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *ApiControllersClusterControllerGetStatusNode200Response) SetData(v WazuhDaemonsStatus)`
+`func (o *ApiControllersClusterControllerGetStatusNode200Response) SetData(v ApiControllersClusterControllerGetStatusNode200ResponseAllOfData)`
 
 SetData sets Data field to given value.
 

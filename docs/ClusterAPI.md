@@ -16,15 +16,10 @@ Method | HTTP request | Description
 [**ApiControllersClusterControllerGetLogNode**](ClusterAPI.md#ApiControllersClusterControllerGetLogNode) | **Get** /cluster/{node_id}/logs | Get node logs
 [**ApiControllersClusterControllerGetLogSummaryNode**](ClusterAPI.md#ApiControllersClusterControllerGetLogSummaryNode) | **Get** /cluster/{node_id}/logs/summary | Get node logs summary
 [**ApiControllersClusterControllerGetNodeConfig**](ClusterAPI.md#ApiControllersClusterControllerGetNodeConfig) | **Get** /cluster/{node_id}/configuration/{component}/{configuration} | Get node active configuration
-[**ApiControllersClusterControllerGetNodesRulesetSyncStatus**](ClusterAPI.md#ApiControllersClusterControllerGetNodesRulesetSyncStatus) | **Get** /cluster/ruleset/synchronization | Get cluster nodes ruleset synchronization status
-[**ApiControllersClusterControllerGetStatsAnalysisdNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsAnalysisdNode) | **Get** /cluster/{node_id}/stats/analysisd | Get node stats analysisd
-[**ApiControllersClusterControllerGetStatsHourlyNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsHourlyNode) | **Get** /cluster/{node_id}/stats/hourly | Get node stats hour
-[**ApiControllersClusterControllerGetStatsNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsNode) | **Get** /cluster/{node_id}/stats | Get node stats
-[**ApiControllersClusterControllerGetStatsRemotedNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsRemotedNode) | **Get** /cluster/{node_id}/stats/remoted | Get node stats remoted
-[**ApiControllersClusterControllerGetStatsWeeklyNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatsWeeklyNode) | **Get** /cluster/{node_id}/stats/weekly | Get node stats week
+[**ApiControllersClusterControllerGetRemotedTlsNode**](ClusterAPI.md#ApiControllersClusterControllerGetRemotedTlsNode) | **Get** /cluster/{node_id}/daemons/remoted/tls | Get remoted&#39;s TLS certificate validity from a cluster node
 [**ApiControllersClusterControllerGetStatus**](ClusterAPI.md#ApiControllersClusterControllerGetStatus) | **Get** /cluster/status | Get cluster status
-[**ApiControllersClusterControllerGetStatusNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatusNode) | **Get** /cluster/{node_id}/status | Get node status
-[**ApiControllersClusterControllerPutReloadAnalysisd**](ClusterAPI.md#ApiControllersClusterControllerPutReloadAnalysisd) | **Put** /cluster/analysisd/reload | Reloads the analysisd process for the nodes
+[**ApiControllersClusterControllerGetStatusNode**](ClusterAPI.md#ApiControllersClusterControllerGetStatusNode) | **Get** /cluster/{node_id}/status | Get node readiness
+[**ApiControllersClusterControllerPutReload**](ClusterAPI.md#ApiControllersClusterControllerPutReload) | **Put** /cluster/reload | Reload Wazuh manager
 [**ApiControllersClusterControllerPutRestart**](ClusterAPI.md#ApiControllersClusterControllerPutRestart) | **Put** /cluster/restart | Restart nodes
 [**ApiControllersClusterControllerUpdateConfiguration**](ClusterAPI.md#ApiControllersClusterControllerUpdateConfiguration) | **Put** /cluster/{node_id}/configuration | Update node configuration
 
@@ -47,7 +42,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -117,7 +112,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -185,13 +180,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -226,7 +221,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -271,7 +266,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -341,7 +336,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -409,16 +404,16 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	raw := true // bool | Format response in plain text (optional)
-	section := "section_example" // string | Indicates the wazuh configuration section (optional)
-	field := "field_example" // string | Indicate a section child. E.g, fields for *ruleset* section are: decoder_dir, rule_dir, etc (optional)
+	section := "section_example" // string | Indicates the manager configuration section (a top-level key of /etc/wazuh-manager/wazuh-manager.conf) (optional)
+	field := "field_example" // string | Indicate a section child. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -438,7 +433,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -451,8 +446,8 @@ Name | Type | Description  | Notes
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **raw** | **bool** | Format response in plain text |
- **section** | **string** | Indicates the wazuh configuration section |
- **field** | **string** | Indicate a section child. E.g, fields for *ruleset* section are: decoder_dir, rule_dir, etc |
+ **section** | **string** | Indicates the manager configuration section (a top-level key of /etc/wazuh-manager/wazuh-manager.conf) |
+ **field** | **string** | Indicate a section child. |
 
 ### Return type
 
@@ -489,11 +484,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	daemonsList := []string{"DaemonsList_example"} // []string | List of daemon names (separated by comma), all daemons selected by default if not specified (optional)
@@ -516,7 +511,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -565,7 +560,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -635,11 +630,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -661,7 +656,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -709,14 +704,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of lines to return. (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -744,7 +739,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -756,7 +751,7 @@ Name | Type | Description  | Notes
 
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of lines to return. | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -801,11 +796,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -827,7 +822,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -875,13 +870,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	component := "component_example" // string | Selected agent's component
-	configuration := "configuration_example" // string | <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table>
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
+	component := "component_example" // string | Selected manager's component
+	configuration := "configuration_example" // string | <p>Selected manager's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Source</th> </tr> </thead> <tbody> <tr> <td>auth</td> <td>auth</td> <td><code>auth</code> section of <code>/etc/wazuh-manager/wazuh-manager.conf</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>global</code> section of <code>/etc/wazuh-manager/wazuh-manager.conf</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>remote</code> section of <code>/etc/wazuh-manager/wazuh-manager.conf</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>remoted.*</code> keys of <code>/etc/wazuh-manager/wazuh-manager-internal-options.conf</code></td> </tr> <tr> <td>wazuh-manager-db</td> <td>internal</td> <td><code>wazuh_db.*</code> keys of <code>/etc/wazuh-manager/wazuh-manager-internal-options.conf</code></td> </tr> <tr> <td>wazuh-manager-db</td> <td>wdb</td> <td><code>wdb</code> section of <code>/etc/wazuh-manager/wazuh-manager.conf</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td>module configuration reported by wazuh-manager-modulesd (<code>vulnerability-detection</code>, <code>task-manager</code>)</td> </tr> </tbody> </table>
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -903,9 +898,9 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
-**component** | **string** | Selected agent&#39;s component |
-**configuration** | **string** | &lt;p&gt;Selected agent&#39;s configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:&lt;/p&gt; &lt;table class&#x3D;\&quot;table table-striped table-bordered\&quot;&gt; &lt;thead&gt; &lt;tr&gt; &lt;th&gt;Component&lt;/th&gt; &lt;th&gt;Configuration&lt;/th&gt; &lt;th&gt;Tag&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;client&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;client&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;buffer&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;client_buffer&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;labels&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;labels&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;agent&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;monitord&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;remoted&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;anti_tampering&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;anti_tampering&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agentless&lt;/td&gt; &lt;td&gt;agentless&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;agentless&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;active_response&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;active-response&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;alerts&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;alerts&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;command&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;command&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;rules&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rule&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;decoders&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;decoder&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;analysisd&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;rule_test&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rule_test&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;auth&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;active-response&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;active-response&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;logging&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;logging&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;execd&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;cluster&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;cluster&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;csyslog&lt;/td&gt; &lt;td&gt;csyslog&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;csyslog_output&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;integrator&lt;/td&gt; &lt;td&gt;integration&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;integration&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;localfile&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;localfile&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;socket&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;socket&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;logcollector&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&amp;lt;email...&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;alerts&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;email_alerts&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;maild&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;monitord&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;reports&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;reports&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;remote&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;remote&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;remoted&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;syscheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;rootcheck&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rootcheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;syscheck&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;rootcheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-db&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wazuh_db&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-db&lt;/td&gt; &lt;td&gt;wdb&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wdb&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wodle&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;/tbody&gt; &lt;/table&gt;  |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
+**component** | **string** | Selected manager&#39;s component |
+**configuration** | **string** | &lt;p&gt;Selected manager&#39;s configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:&lt;/p&gt; &lt;table class&#x3D;\&quot;table table-striped table-bordered\&quot;&gt; &lt;thead&gt; &lt;tr&gt; &lt;th&gt;Component&lt;/th&gt; &lt;th&gt;Configuration&lt;/th&gt; &lt;th&gt;Source&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;&lt;code&gt;auth&lt;/code&gt; section of &lt;code&gt;/etc/wazuh-manager/wazuh-manager.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;global&lt;/code&gt; section of &lt;code&gt;/etc/wazuh-manager/wazuh-manager.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;remote&lt;/td&gt; &lt;td&gt;&lt;code&gt;remote&lt;/code&gt; section of &lt;code&gt;/etc/wazuh-manager/wazuh-manager.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;remoted.*&lt;/code&gt; keys of &lt;code&gt;/etc/wazuh-manager/wazuh-manager-internal-options.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-manager-db&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;wazuh_db.*&lt;/code&gt; keys of &lt;code&gt;/etc/wazuh-manager/wazuh-manager-internal-options.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-manager-db&lt;/td&gt; &lt;td&gt;wdb&lt;/td&gt; &lt;td&gt;&lt;code&gt;wdb&lt;/code&gt; section of &lt;code&gt;/etc/wazuh-manager/wazuh-manager.conf&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;module configuration reported by wazuh-manager-modulesd (&lt;code&gt;vulnerability-detection&lt;/code&gt;, &lt;code&gt;task-manager&lt;/code&gt;)&lt;/td&gt; &lt;/tr&gt; &lt;/tbody&gt; &lt;/table&gt;  |
 
 ### Other Parameters
 
@@ -938,81 +933,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersClusterControllerGetNodesRulesetSyncStatus
+## ApiControllersClusterControllerGetRemotedTlsNode
 
-> ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response ApiControllersClusterControllerGetNodesRulesetSyncStatus(ctx).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+> ApiControllersClusterControllerGetRemotedTlsNode200Response ApiControllersClusterControllerGetRemotedTlsNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
 
-Get cluster nodes ruleset synchronization status
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	nodesList := []string{"Inner_example"} // []string | List of node IDs (separated by comma), all nodes selected by default if not specified (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetNodesRulesetSyncStatus(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetNodesRulesetSyncStatus``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersClusterControllerGetNodesRulesetSyncStatus`: ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetNodesRulesetSyncStatus`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetNodesRulesetSyncStatusRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **nodesList** | **[]string** | List of node IDs (separated by comma), all nodes selected by default if not specified |
-
-### Return type
-
-[**ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response**](ApiControllersClusterControllerGetNodesRulesetSyncStatus200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersClusterControllerGetStatsAnalysisdNode
-
-> ApiControllersClusterControllerGetStatsNode200Response ApiControllersClusterControllerGetStatsAnalysisdNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get node stats analysisd
+Get remoted's TLS certificate validity from a cluster node
 
 
 
@@ -1025,23 +950,23 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsAnalysisdNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetRemotedTlsNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetStatsAnalysisdNode``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetRemotedTlsNode``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersClusterControllerGetStatsAnalysisdNode`: ApiControllersClusterControllerGetStatsNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetStatsAnalysisdNode`: %v\n", resp)
+	// response from `ApiControllersClusterControllerGetRemotedTlsNode`: ApiControllersClusterControllerGetRemotedTlsNode200Response
+	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetRemotedTlsNode`: %v\n", resp)
 }
 ```
 
@@ -1051,11 +976,11 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetStatsAnalysisdNodeRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetRemotedTlsNodeRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1066,306 +991,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiControllersClusterControllerGetStatsNode200Response**](ApiControllersClusterControllerGetStatsNode200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersClusterControllerGetStatsHourlyNode
-
-> ApiControllersClusterControllerGetStatsNode200Response ApiControllersClusterControllerGetStatsHourlyNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get node stats hour
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsHourlyNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetStatsHourlyNode``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersClusterControllerGetStatsHourlyNode`: ApiControllersClusterControllerGetStatsNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetStatsHourlyNode`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetStatsHourlyNodeRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiControllersClusterControllerGetStatsNode200Response**](ApiControllersClusterControllerGetStatsNode200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersClusterControllerGetStatsNode
-
-> ApiControllersClusterControllerGetStatsNode200Response ApiControllersClusterControllerGetStatsNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Date(date).Execute()
-
-Get node stats
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-    "time"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	date := time.Now() // string | Date to obtain statistical information from. Format YYYY-MM-DD (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Date(date).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetStatsNode``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersClusterControllerGetStatsNode`: ApiControllersClusterControllerGetStatsNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetStatsNode`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetStatsNodeRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **date** | **string** | Date to obtain statistical information from. Format YYYY-MM-DD |
-
-### Return type
-
-[**ApiControllersClusterControllerGetStatsNode200Response**](ApiControllersClusterControllerGetStatsNode200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersClusterControllerGetStatsRemotedNode
-
-> ApiControllersClusterControllerGetStatsNode200Response ApiControllersClusterControllerGetStatsRemotedNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get node stats remoted
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsRemotedNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetStatsRemotedNode``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersClusterControllerGetStatsRemotedNode`: ApiControllersClusterControllerGetStatsNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetStatsRemotedNode`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetStatsRemotedNodeRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiControllersClusterControllerGetStatsNode200Response**](ApiControllersClusterControllerGetStatsNode200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersClusterControllerGetStatsWeeklyNode
-
-> ApiControllersClusterControllerGetStatsNode200Response ApiControllersClusterControllerGetStatsWeeklyNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get node stats week
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsWeeklyNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerGetStatsWeeklyNode``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersClusterControllerGetStatsWeeklyNode`: ApiControllersClusterControllerGetStatsNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerGetStatsWeeklyNode`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerGetStatsWeeklyNodeRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiControllersClusterControllerGetStatsNode200Response**](ApiControllersClusterControllerGetStatsNode200Response.md)
+[**ApiControllersClusterControllerGetRemotedTlsNode200Response**](ApiControllersClusterControllerGetRemotedTlsNode200Response.md)
 
 ### Authorization
 
@@ -1398,7 +1024,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1453,7 +1079,7 @@ Name | Type | Description  | Notes
 
 > ApiControllersClusterControllerGetStatusNode200Response ApiControllersClusterControllerGetStatusNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
 
-Get node status
+Get node readiness
 
 
 
@@ -1466,11 +1092,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -1492,7 +1118,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -1523,11 +1149,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersClusterControllerPutReloadAnalysisd
+## ApiControllersClusterControllerPutReload
 
-> ApiControllersClusterControllerPutReloadAnalysisd200Response ApiControllersClusterControllerPutReloadAnalysisd(ctx).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+> ApiControllersClusterControllerPutReload202Response ApiControllersClusterControllerPutReload(ctx).Pretty(pretty).NodesList(nodesList).Execute()
 
-Reloads the analysisd process for the nodes
+Reload Wazuh manager
 
 
 
@@ -1540,23 +1166,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	nodesList := []string{"Inner_example"} // []string | List of node IDs (separated by comma), all nodes selected by default if not specified (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).NodesList(nodesList).Execute()
+	resp, r, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReload(context.Background()).Pretty(pretty).NodesList(nodesList).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ClusterAPI.ApiControllersClusterControllerPutReload``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersClusterControllerPutReloadAnalysisd`: ApiControllersClusterControllerPutReloadAnalysisd200Response
-	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd`: %v\n", resp)
+	// response from `ApiControllersClusterControllerPutReload`: ApiControllersClusterControllerPutReload202Response
+	fmt.Fprintf(os.Stdout, "Response from `ClusterAPI.ApiControllersClusterControllerPutReload`: %v\n", resp)
 }
 ```
 
@@ -1566,18 +1191,17 @@ func main() {
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiApiControllersClusterControllerPutReloadAnalysisdRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiApiControllersClusterControllerPutReloadRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **nodesList** | **[]string** | List of node IDs (separated by comma), all nodes selected by default if not specified |
 
 ### Return type
 
-[**ApiControllersClusterControllerPutReloadAnalysisd200Response**](ApiControllersClusterControllerPutReloadAnalysisd200Response.md)
+[**ApiControllersClusterControllerPutReload202Response**](ApiControllersClusterControllerPutReload202Response.md)
 
 ### Authorization
 
@@ -1610,7 +1234,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1678,12 +1302,12 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
-	body := os.NewFile(1234, "some_file") // *os.File | Content of the ossec.conf to be uploaded
+	nodeId := "nodeId_example" // string | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way
+	body := os.NewFile(1234, "some_file") // *os.File | Content of /etc/wazuh-manager/wazuh-manager.conf to be uploaded (XML text)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -1705,7 +1329,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
+**nodeId** | **string** | Cluster node name. A name the cluster does not have answers 404, and a configured node that is not connected at that moment is reported the same way |
 
 ### Other Parameters
 
@@ -1715,7 +1339,7 @@ Other parameters are passed through a pointer to a apiApiControllersClusterContr
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **body** | ***os.File** | Content of the ossec.conf to be uploaded |
+ **body** | ***os.File** | Content of /etc/wazuh-manager/wazuh-manager.conf to be uploaded (XML text) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
 
@@ -1729,7 +1353,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/octet-stream
+- **Content-Type**: application/xml, application/octet-stream
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

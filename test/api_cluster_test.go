@@ -11,7 +11,7 @@ package api
 
 import (
 	"context"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -180,81 +180,13 @@ func Test_api_ClusterAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetNodesRulesetSyncStatus", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetNodesRulesetSyncStatus(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetStatsAnalysisdNode", func(t *testing.T) {
+	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetRemotedTlsNode", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
 		var nodeId string
 
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsAnalysisdNode(context.Background(), nodeId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetStatsHourlyNode", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var nodeId string
-
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsHourlyNode(context.Background(), nodeId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetStatsNode", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var nodeId string
-
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsNode(context.Background(), nodeId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetStatsRemotedNode", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var nodeId string
-
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsRemotedNode(context.Background(), nodeId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerGetStatsWeeklyNode", func(t *testing.T) {
-
-		t.Skip("skip test") // remove to run test
-
-		var nodeId string
-
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetStatsWeeklyNode(context.Background(), nodeId).Execute()
+		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerGetRemotedTlsNode(context.Background(), nodeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -288,11 +220,11 @@ func Test_api_ClusterAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ClusterAPIService ApiControllersClusterControllerPutReloadAnalysisd", func(t *testing.T) {
+	t.Run("Test ClusterAPIService ApiControllersClusterControllerPutReload", func(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReloadAnalysisd(context.Background()).Execute()
+		resp, httpRes, err := apiClient.ClusterAPI.ApiControllersClusterControllerPutReload(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

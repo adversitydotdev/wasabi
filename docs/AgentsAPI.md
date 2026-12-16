@@ -5,11 +5,13 @@ All URIs are relative to *https://localhost:55000*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ApiControllersAgentControllerAddAgent**](AgentsAPI.md#ApiControllersAgentControllerAddAgent) | **Post** /agents | Add agent
+[**ApiControllersAgentControllerCreateEnrollmentToken**](AgentsAPI.md#ApiControllersAgentControllerCreateEnrollmentToken) | **Post** /agents/enrollment-tokens | Create enrollment token
 [**ApiControllersAgentControllerDeleteAgents**](AgentsAPI.md#ApiControllersAgentControllerDeleteAgents) | **Delete** /agents | Delete agents
+[**ApiControllersAgentControllerDeleteEnrollmentToken**](AgentsAPI.md#ApiControllersAgentControllerDeleteEnrollmentToken) | **Delete** /agents/enrollment-tokens/{token_id} | Revoke enrollment token
+[**ApiControllersAgentControllerDeleteEnrollmentTokens**](AgentsAPI.md#ApiControllersAgentControllerDeleteEnrollmentTokens) | **Delete** /agents/enrollment-tokens | Purge enrollment tokens
 [**ApiControllersAgentControllerDeleteMultipleAgentSingleGroup**](AgentsAPI.md#ApiControllersAgentControllerDeleteMultipleAgentSingleGroup) | **Delete** /agents/group | Remove agents from group
 [**ApiControllersAgentControllerDeleteSingleAgentMultipleGroups**](AgentsAPI.md#ApiControllersAgentControllerDeleteSingleAgentMultipleGroups) | **Delete** /agents/{agent_id}/group | Remove agent from groups
 [**ApiControllersAgentControllerDeleteSingleAgentSingleGroup**](AgentsAPI.md#ApiControllersAgentControllerDeleteSingleAgentSingleGroup) | **Delete** /agents/{agent_id}/group/{group_id} | Remove agent from group
-[**ApiControllersAgentControllerGetAgentConfig**](AgentsAPI.md#ApiControllersAgentControllerGetAgentConfig) | **Get** /agents/{agent_id}/config/{component}/{configuration} | Get active configuration
 [**ApiControllersAgentControllerGetAgentFields**](AgentsAPI.md#ApiControllersAgentControllerGetAgentFields) | **Get** /agents/stats/distinct | List agents distinct
 [**ApiControllersAgentControllerGetAgentKey**](AgentsAPI.md#ApiControllersAgentControllerGetAgentKey) | **Get** /agents/{agent_id}/key | Get key
 [**ApiControllersAgentControllerGetAgentNoGroup**](AgentsAPI.md#ApiControllersAgentControllerGetAgentNoGroup) | **Get** /agents/no_group | List agents without group
@@ -17,23 +19,22 @@ Method | HTTP request | Description
 [**ApiControllersAgentControllerGetAgentSummaryOs**](AgentsAPI.md#ApiControllersAgentControllerGetAgentSummaryOs) | **Get** /agents/summary/os | Summarize agents OS
 [**ApiControllersAgentControllerGetAgentSummaryStatus**](AgentsAPI.md#ApiControllersAgentControllerGetAgentSummaryStatus) | **Get** /agents/summary/status | Summarize agents status
 [**ApiControllersAgentControllerGetAgentUninstallPermission**](AgentsAPI.md#ApiControllersAgentControllerGetAgentUninstallPermission) | **Get** /agents/uninstall | Check user&#39;s permission to uninstall agents
-[**ApiControllersAgentControllerGetAgentUpgrade**](AgentsAPI.md#ApiControllersAgentControllerGetAgentUpgrade) | **Get** /agents/upgrade_result | Get upgrade results
 [**ApiControllersAgentControllerGetAgents**](AgentsAPI.md#ApiControllersAgentControllerGetAgents) | **Get** /agents | List agents
 [**ApiControllersAgentControllerGetAgentsSummary**](AgentsAPI.md#ApiControllersAgentControllerGetAgentsSummary) | **Get** /agents/summary | Summarize agents information
-[**ApiControllersAgentControllerGetComponentStats**](AgentsAPI.md#ApiControllersAgentControllerGetComponentStats) | **Get** /agents/{agent_id}/stats/{component} | Get agent&#39;s component stats
-[**ApiControllersAgentControllerGetDaemonStats**](AgentsAPI.md#ApiControllersAgentControllerGetDaemonStats) | **Get** /agents/{agent_id}/daemons/stats | Get Wazuh daemon stats from an agent
-[**ApiControllersAgentControllerGetSyncAgent**](AgentsAPI.md#ApiControllersAgentControllerGetSyncAgent) | **Get** /agents/{agent_id}/group/is_sync | Get configuration sync status
+[**ApiControllersAgentControllerGetEnrollmentTokens**](AgentsAPI.md#ApiControllersAgentControllerGetEnrollmentTokens) | **Get** /agents/enrollment-tokens | List enrollment tokens
 [**ApiControllersAgentControllerInsertAgent**](AgentsAPI.md#ApiControllersAgentControllerInsertAgent) | **Post** /agents/insert | Add agent full
 [**ApiControllersAgentControllerPostNewAgent**](AgentsAPI.md#ApiControllersAgentControllerPostNewAgent) | **Post** /agents/insert/quick | Add agent quick
 [**ApiControllersAgentControllerPutAgentSingleGroup**](AgentsAPI.md#ApiControllersAgentControllerPutAgentSingleGroup) | **Put** /agents/{agent_id}/group/{group_id} | Assign agent to group
 [**ApiControllersAgentControllerPutMultipleAgentSingleGroup**](AgentsAPI.md#ApiControllersAgentControllerPutMultipleAgentSingleGroup) | **Put** /agents/group | Assign agents to group
 [**ApiControllersAgentControllerPutUpgradeAgents**](AgentsAPI.md#ApiControllersAgentControllerPutUpgradeAgents) | **Put** /agents/upgrade | Upgrade agents
 [**ApiControllersAgentControllerPutUpgradeCustomAgents**](AgentsAPI.md#ApiControllersAgentControllerPutUpgradeCustomAgents) | **Put** /agents/upgrade_custom | Upgrade agents custom
-[**ApiControllersAgentControllerReconnectAgents**](AgentsAPI.md#ApiControllersAgentControllerReconnectAgents) | **Put** /agents/reconnect | Force reconnect agents
+[**ApiControllersAgentControllerReloadAgent**](AgentsAPI.md#ApiControllersAgentControllerReloadAgent) | **Put** /agents/{agent_id}/reload | Reload agent
+[**ApiControllersAgentControllerReloadAgents**](AgentsAPI.md#ApiControllersAgentControllerReloadAgents) | **Put** /agents/reload | Reload agents
+[**ApiControllersAgentControllerReloadAgentsByGroup**](AgentsAPI.md#ApiControllersAgentControllerReloadAgentsByGroup) | **Put** /agents/group/{group_id}/reload | Reload agents in group
 [**ApiControllersAgentControllerRestartAgent**](AgentsAPI.md#ApiControllersAgentControllerRestartAgent) | **Put** /agents/{agent_id}/restart | Restart agent
 [**ApiControllersAgentControllerRestartAgents**](AgentsAPI.md#ApiControllersAgentControllerRestartAgents) | **Put** /agents/restart | Restart agents
 [**ApiControllersAgentControllerRestartAgentsByGroup**](AgentsAPI.md#ApiControllersAgentControllerRestartAgentsByGroup) | **Put** /agents/group/{group_id}/restart | Restart agents in group
-[**ApiControllersAgentControllerRestartAgentsByNode**](AgentsAPI.md#ApiControllersAgentControllerRestartAgentsByNode) | **Put** /agents/node/{node_id}/restart | Restart agents in node
+[**ApiControllersAgentControllerScanAgents**](AgentsAPI.md#ApiControllersAgentControllerScanAgents) | **Put** /agents/scan/vulnerability | Scan agents for vulnerabilities
 
 
 
@@ -54,7 +55,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -107,9 +108,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ApiControllersAgentControllerCreateEnrollmentToken
+
+> ApiControllersAgentControllerCreateEnrollmentToken200Response ApiControllersAgentControllerCreateEnrollmentToken(ctx).Pretty(pretty).WaitForComplete(waitForComplete).EnrollmentTokenCreateBody(enrollmentTokenCreateBody).Execute()
+
+Create enrollment token
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
+)
+
+func main() {
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+	enrollmentTokenCreateBody := *openapiclient.NewEnrollmentTokenCreateBody("Address_example") // EnrollmentTokenCreateBody |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerCreateEnrollmentToken(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).EnrollmentTokenCreateBody(enrollmentTokenCreateBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerCreateEnrollmentToken``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerCreateEnrollmentToken`: ApiControllersAgentControllerCreateEnrollmentToken200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerCreateEnrollmentToken`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerCreateEnrollmentTokenRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+ **enrollmentTokenCreateBody** | [**EnrollmentTokenCreateBody**](EnrollmentTokenCreateBody.md) |  |
+
+### Return type
+
+[**ApiControllersAgentControllerCreateEnrollmentToken200Response**](ApiControllersAgentControllerCreateEnrollmentToken200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ApiControllersAgentControllerDeleteAgents
 
-> ApiControllersAgentControllerDeleteAgents200Response ApiControllersAgentControllerDeleteAgents(ctx).AgentsList(agentsList).Status(status).Pretty(pretty).WaitForComplete(waitForComplete).Purge(purge).OlderThan(olderThan).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+> ApiControllersAgentControllerDeleteAgents200Response ApiControllersAgentControllerDeleteAgents(ctx).AgentsList(agentsList).Status(status).Pretty(pretty).WaitForComplete(waitForComplete).Purge(purge).OlderThan(olderThan).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 
 Delete agents
 
@@ -124,7 +195,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -132,23 +203,25 @@ func main() {
 	status := []string{"Status_example"} // []string | Filter by agent status (use commas to enter multiple statuses)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	purge := true // bool | Permanently delete an agent from the key store. The wazuh-authd `purge` configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  (optional) (default to false)
+	purge := true // bool | Permanently delete an agent from the key store. The wazuh-manager-authd `purge` configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  (optional) (default to false)
 	olderThan := "olderThan_example" // string | Consider only agents whose last keep alive is older than the specified time frame. For never_connected agents, register date is considered instead of last keep alive. For example, `7d`, `10s` and `10` are valid values. When no time unit is specified, seconds are assumed. Use 0s to select all agents (optional) (default to "7d")
 	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
+	osType := "osType_example" // string | Filter by OS family (Linux, Windows, Unix, ...) (optional)
 	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
 	osVersion := "osVersion_example" // string | Filter by OS version (optional)
+	osMajor := "osMajor_example" // string | Filter by OS major version (optional)
+	osMinor := "osMinor_example" // string | Filter by OS minor version (optional)
+	osArch := "osArch_example" // string | Filter by OS architecture (optional)
 	osName := "osName_example" // string | Filter by OS name (optional)
-	manager := "manager_example" // string | Filter by manager hostname where agents are connected to (optional)
-	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0' (optional)
+	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0'. The value is rewritten to the form a 4.x agent's version is stored in ('Wazuh vX.Y.Z'), so it matches 4.x agents only: a 5.x agent's version is stored as 'vX.Y.Z' and is never matched. Use `q=version~X.Y.Z` to find agents of either generation (optional)
 	group := "group_example" // string | Filter by group of agents (optional)
-	nodeName := "nodeName_example" // string | Filter by node name (optional)
 	name := "name_example" // string | Filter by name (optional)
-	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP (optional)
-	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent (optional)
+	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (`192.168.1.0/24`) are accepted; the value must match exactly (optional)
+	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (`192.168.1.0/24`, `any`) are accepted; the value must match exactly (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteAgents(context.Background()).AgentsList(agentsList).Status(status).Pretty(pretty).WaitForComplete(waitForComplete).Purge(purge).OlderThan(olderThan).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteAgents(context.Background()).AgentsList(agentsList).Status(status).Pretty(pretty).WaitForComplete(waitForComplete).Purge(purge).OlderThan(olderThan).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerDeleteAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -173,23 +246,169 @@ Name | Type | Description  | Notes
  **status** | **[]string** | Filter by agent status (use commas to enter multiple statuses) |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **purge** | **bool** | Permanently delete an agent from the key store. The wazuh-authd &#x60;purge&#x60; configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  | [default to false]
+ **purge** | **bool** | Permanently delete an agent from the key store. The wazuh-manager-authd &#x60;purge&#x60; configuration option has precedence over this parameter, when enabled, agents will be permanently deleted regardless of this value.  | [default to false]
  **olderThan** | **string** | Consider only agents whose last keep alive is older than the specified time frame. For never_connected agents, register date is considered instead of last keep alive. For example, &#x60;7d&#x60;, &#x60;10s&#x60; and &#x60;10&#x60; are valid values. When no time unit is specified, seconds are assumed. Use 0s to select all agents | [default to &quot;7d&quot;]
  **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
+ **osType** | **string** | Filter by OS family (Linux, Windows, Unix, ...) |
  **osPlatform** | **string** | Filter by OS platform |
  **osVersion** | **string** | Filter by OS version |
+ **osMajor** | **string** | Filter by OS major version |
+ **osMinor** | **string** | Filter by OS minor version |
+ **osArch** | **string** | Filter by OS architecture |
  **osName** | **string** | Filter by OS name |
- **manager** | **string** | Filter by manager hostname where agents are connected to |
- **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39; |
+ **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39;. The value is rewritten to the form a 4.x agent&#39;s version is stored in (&#39;Wazuh vX.Y.Z&#39;), so it matches 4.x agents only: a 5.x agent&#39;s version is stored as &#39;vX.Y.Z&#39; and is never matched. Use &#x60;q&#x3D;version~X.Y.Z&#x60; to find agents of either generation |
  **group** | **string** | Filter by group of agents |
- **nodeName** | **string** | Filter by node name |
  **name** | **string** | Filter by name |
- **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP |
- **registerIP** | **string** | Filter by the IP used when registering the agent |
+ **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;) are accepted; the value must match exactly |
+ **registerIP** | **string** | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;, &#x60;any&#x60;) are accepted; the value must match exactly |
 
 ### Return type
 
 [**ApiControllersAgentControllerDeleteAgents200Response**](ApiControllersAgentControllerDeleteAgents200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersAgentControllerDeleteEnrollmentToken
+
+> ApiControllersAgentControllerDeleteEnrollmentTokens200Response ApiControllersAgentControllerDeleteEnrollmentToken(ctx, tokenId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+
+Revoke enrollment token
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
+)
+
+func main() {
+	tokenId := "tokenId_example" // string | Enrollment token ID
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentToken(context.Background(), tokenId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentToken``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerDeleteEnrollmentToken`: ApiControllersAgentControllerDeleteEnrollmentTokens200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentToken`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**tokenId** | **string** | Enrollment token ID |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerDeleteEnrollmentTokenRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+
+### Return type
+
+[**ApiControllersAgentControllerDeleteEnrollmentTokens200Response**](ApiControllersAgentControllerDeleteEnrollmentTokens200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersAgentControllerDeleteEnrollmentTokens
+
+> ApiControllersAgentControllerDeleteEnrollmentTokens200Response ApiControllersAgentControllerDeleteEnrollmentTokens(ctx).Pretty(pretty).WaitForComplete(waitForComplete).Status(status).Execute()
+
+Purge enrollment tokens
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
+)
+
+func main() {
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+	status := "status_example" // string | Which tokens to remove (optional) (default to "dead")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentTokens(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).Status(status).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentTokens``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerDeleteEnrollmentTokens`: ApiControllersAgentControllerDeleteEnrollmentTokens200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerDeleteEnrollmentTokens`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerDeleteEnrollmentTokensRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+ **status** | **string** | Which tokens to remove | [default to &quot;dead&quot;]
+
+### Return type
+
+[**ApiControllersAgentControllerDeleteEnrollmentTokens200Response**](ApiControllersAgentControllerDeleteEnrollmentTokens200Response.md)
 
 ### Authorization
 
@@ -222,7 +441,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -294,11 +513,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
+	agentId := "agentId_example" // string | Agent ID
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	groupsList := []string{"Inner_example"} // []string | List of group IDs (separated by comma), all groups selected by default if not specified (optional)
@@ -321,7 +540,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
+**agentId** | **string** | Agent ID |
 
 ### Other Parameters
 
@@ -370,11 +589,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
+	agentId := "agentId_example" // string | Agent ID
 	groupId := "groupId_example" // string | Group ID. (Name of the group)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
@@ -397,7 +616,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
+**agentId** | **string** | Agent ID |
 **groupId** | **string** | Group ID. (Name of the group) |
 
 ### Other Parameters
@@ -430,86 +649,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersAgentControllerGetAgentConfig
-
-> ApiControllersAgentControllerGetAgentConfig200Response ApiControllersAgentControllerGetAgentConfig(ctx, agentId, component, configuration).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get active configuration
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
-	component := "component_example" // string | Selected agent's component
-	configuration := "configuration_example" // string | <p>Selected agent's configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:</p> <table class=\"table table-striped table-bordered\"> <thead> <tr> <th>Component</th> <th>Configuration</th> <th>Tag</th> </tr> </thead> <tbody> <tr> <td>agent</td> <td>client</td> <td><code>&lt;client&gt;</code></td> </tr> <tr> <td>agent</td> <td>buffer</td> <td><code>&lt;client_buffer&gt;</code></td> </tr> <tr> <td>agent</td> <td>labels</td> <td><code>&lt;labels&gt;</code></td> </tr> <tr> <td>agent</td> <td>internal</td> <td><code>&lt;agent&gt;</code>, <code>&lt;monitord&gt;</code>, <code>&lt;remoted&gt;</code></td> </tr> <tr> <td>agent</td> <td>anti_tampering</td> <td><code>&lt;anti_tampering&gt;</code></td> </tr> <tr> <td>agentless</td> <td>agentless</td> <td><code>&lt;agentless&gt;</code></td> </tr> <tr> <td>analysis</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>analysis</td> <td>active_response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>analysis</td> <td>alerts</td> <td><code>&lt;alerts&gt;</code></td> </tr> <tr> <td>analysis</td> <td>command</td> <td><code>&lt;command&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rules</td> <td><code>&lt;rule&gt;</code></td> </tr> <tr> <td>analysis</td> <td>decoders</td> <td><code>&lt;decoder&gt;</code></td> </tr> <tr> <td>analysis</td> <td>internal</td> <td><code>&lt;analysisd&gt;</code></td> </tr> <tr> <td>analysis</td> <td>rule_test</td> <td><code>&lt;rule_test&gt;</code></td> </tr> <tr> <td>auth</td> <td>auth</td> <td><code>&lt;auth&gt;</code></td> </tr> <tr> <td>com</td> <td>active-response</td> <td><code>&lt;active-response&gt;</code></td> </tr> <tr> <td>com</td> <td>logging</td> <td><code>&lt;logging&gt;</code></td> </tr> <tr> <td>com</td> <td>internal</td> <td><code>&lt;execd&gt;</code></td> </tr> <tr> <td>com</td> <td>cluster</td> <td><code>&lt;cluster&gt;</code></td> </tr> <tr> <td>csyslog</td> <td>csyslog</td> <td><code>&lt;csyslog_output&gt;</code></td> </tr> <tr> <td>integrator</td> <td>integration</td> <td><code>&lt;integration&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>localfile</td> <td><code>&lt;localfile&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>socket</td> <td><code>&lt;socket&gt;</code></td> </tr> <tr> <td>logcollector</td> <td>internal</td> <td><code>&lt;logcollector&gt;</code></td> </tr> <tr> <td>mail</td> <td>global</td> <td><code>&lt;global&gt;&lt;email...&gt;</code></td> </tr> <tr> <td>mail</td> <td>alerts</td> <td><code>&lt;email_alerts&gt;</code></td> </tr> <tr> <td>mail</td> <td>internal</td> <td><code>&lt;maild&gt;</code></td> </tr> <tr> <td>monitor</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>monitor</td> <td>internal</td> <td><code>&lt;monitord&gt;</code></td> </tr> <tr> <td>monitor</td> <td>reports</td> <td><code>&lt;reports&gt;</code></td> </tr> <tr> <td>request</td> <td>global</td> <td><code>&lt;global&gt;</code></td> </tr> <tr> <td>request</td> <td>remote</td> <td><code>&lt;remote&gt;</code></td> </tr> <tr> <td>request</td> <td>internal</td> <td><code>&lt;remoted&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>syscheck</td> <td><code>&lt;syscheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>rootcheck</td> <td><code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>syscheck</td> <td>internal</td> <td><code>&lt;syscheck&gt;</code>, <code>&lt;rootcheck&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>internal</td> <td><code>&lt;wazuh_db&gt;</code></td> </tr> <tr> <td>wazuh-db</td> <td>wdb</td> <td><code>&lt;wdb&gt;</code></td> </tr> <tr> <td>wmodules</td> <td>wmodules</td> <td><code>&lt;wodle&gt;</code></td> </tr> </tbody> </table>
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgentConfig(context.Background(), agentId, component, configuration).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetAgentConfig``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersAgentControllerGetAgentConfig`: ApiControllersAgentControllerGetAgentConfig200Response
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetAgentConfig`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
-**component** | **string** | Selected agent&#39;s component |
-**configuration** | **string** | &lt;p&gt;Selected agent&#39;s configuration to read. The configuration to read depends on the selected component. The following table shows all available combinations of component and configuration values:&lt;/p&gt; &lt;table class&#x3D;\&quot;table table-striped table-bordered\&quot;&gt; &lt;thead&gt; &lt;tr&gt; &lt;th&gt;Component&lt;/th&gt; &lt;th&gt;Configuration&lt;/th&gt; &lt;th&gt;Tag&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;client&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;client&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;buffer&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;client_buffer&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;labels&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;labels&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;agent&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;monitord&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;remoted&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agent&lt;/td&gt; &lt;td&gt;anti_tampering&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;anti_tampering&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;agentless&lt;/td&gt; &lt;td&gt;agentless&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;agentless&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;active_response&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;active-response&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;alerts&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;alerts&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;command&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;command&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;rules&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rule&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;decoders&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;decoder&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;analysisd&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;analysis&lt;/td&gt; &lt;td&gt;rule_test&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rule_test&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;auth&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;auth&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;active-response&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;active-response&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;logging&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;logging&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;execd&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;com&lt;/td&gt; &lt;td&gt;cluster&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;cluster&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;csyslog&lt;/td&gt; &lt;td&gt;csyslog&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;csyslog_output&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;integrator&lt;/td&gt; &lt;td&gt;integration&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;integration&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;localfile&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;localfile&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;socket&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;socket&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;logcollector&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;logcollector&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&amp;lt;email...&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;alerts&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;email_alerts&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;mail&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;maild&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;monitord&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;monitor&lt;/td&gt; &lt;td&gt;reports&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;reports&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;global&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;global&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;remote&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;remote&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;request&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;remoted&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;syscheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;rootcheck&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;rootcheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;syscheck&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;syscheck&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;rootcheck&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-db&lt;/td&gt; &lt;td&gt;internal&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wazuh_db&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wazuh-db&lt;/td&gt; &lt;td&gt;wdb&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wdb&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;wmodules&lt;/td&gt; &lt;td&gt;&lt;code&gt;&amp;lt;wodle&amp;gt;&lt;/code&gt;&lt;/td&gt; &lt;/tr&gt; &lt;/tbody&gt; &lt;/table&gt;  |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetAgentConfigRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiControllersAgentControllerGetAgentConfig200Response**](ApiControllersAgentControllerGetAgentConfig200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ApiControllersAgentControllerGetAgentFields
 
 > ApiControllersAgentControllerGetAgentFields200Response ApiControllersAgentControllerGetAgentFields(ctx).Pretty(pretty).WaitForComplete(waitForComplete).Fields(fields).Offset(offset).Limit(limit).Sort(sort).Search(search).Q(q).Execute()
@@ -527,14 +666,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	fields := []string{"Inner_example"} // []string | List of fields affecting the operation (optional)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -566,7 +705,7 @@ Name | Type | Description  | Notes
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **fields** | **[]string** | List of fields affecting the operation |
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -607,11 +746,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
+	agentId := "agentId_example" // string | Agent ID
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -633,7 +772,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
+**agentId** | **string** | Agent ID |
 
 ### Other Parameters
 
@@ -681,13 +820,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -719,7 +858,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -761,13 +900,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
@@ -799,7 +938,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
@@ -841,7 +980,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -909,7 +1048,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -977,7 +1116,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1028,101 +1167,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersAgentControllerGetAgentUpgrade
-
-> ApiResponse ApiControllersAgentControllerGetAgentUpgrade(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
-
-Get upgrade results
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), all agents selected by default if not specified (optional)
-	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
-	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
-	osVersion := "osVersion_example" // string | Filter by OS version (optional)
-	osName := "osName_example" // string | Filter by OS name (optional)
-	manager := "manager_example" // string | Filter by manager hostname where agents are connected to (optional)
-	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0' (optional)
-	group := "group_example" // string | Filter by group of agents (optional)
-	nodeName := "nodeName_example" // string | Filter by node name (optional)
-	name := "name_example" // string | Filter by name (optional)
-	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP (optional)
-	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgentUpgrade(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetAgentUpgrade``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersAgentControllerGetAgentUpgrade`: ApiResponse
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetAgentUpgrade`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetAgentUpgradeRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **agentsList** | **[]string** | List of agent IDs (separated by comma), all agents selected by default if not specified |
- **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
- **osPlatform** | **string** | Filter by OS platform |
- **osVersion** | **string** | Filter by OS version |
- **osName** | **string** | Filter by OS name |
- **manager** | **string** | Filter by manager hostname where agents are connected to |
- **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39; |
- **group** | **string** | Filter by group of agents |
- **nodeName** | **string** | Filter by node name |
- **name** | **string** | Filter by name |
- **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP |
- **registerIP** | **string** | Filter by the IP used when registering the agent |
-
-### Return type
-
-[**ApiResponse**](ApiResponse.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ApiControllersAgentControllerGetAgents
 
-> ApiControllersAgentControllerGetAgents200Response ApiControllersAgentControllerGetAgents(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Offset(offset).Limit(limit).Select_(select_).Sort(sort).Search(search).Status(status).Q(q).OlderThan(olderThan).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).GroupConfigStatus(groupConfigStatus).Distinct(distinct).Execute()
+> ApiControllersAgentControllerGetAgents200Response ApiControllersAgentControllerGetAgents(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Offset(offset).Limit(limit).Select_(select_).Sort(sort).Search(search).Status(status).Q(q).OlderThan(olderThan).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Distinct(distinct).Execute()
 
 List agents
 
@@ -1137,14 +1184,14 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), all agents selected by default if not specified (optional)
-	offset := int32(56) // int32 | First element to return in the collection (optional) (default to 0)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
 	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
 	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
 	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
@@ -1152,22 +1199,23 @@ func main() {
 	status := []string{"Status_example"} // []string | Filter by agent status (use commas to enter multiple statuses) (optional)
 	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
 	olderThan := "olderThan_example" // string | Filter out agents whose time lapse from last keep alive signal is longer than specified. Time in seconds, ‘[n_days]d’, ‘[n_hours]h’, ‘[n_minutes]m’ or ‘[n_seconds]s’. For never_connected agents, uses the register date. For example, `7d`, `10s` and `10` are valid values. If no time unit is specified, seconds are used (optional)
+	osType := "osType_example" // string | Filter by OS family (Linux, Windows, Unix, ...) (optional)
 	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
 	osVersion := "osVersion_example" // string | Filter by OS version (optional)
+	osMajor := "osMajor_example" // string | Filter by OS major version (optional)
+	osMinor := "osMinor_example" // string | Filter by OS minor version (optional)
+	osArch := "osArch_example" // string | Filter by OS architecture (optional)
 	osName := "osName_example" // string | Filter by OS name (optional)
-	manager := "manager_example" // string | Filter by manager hostname where agents are connected to (optional)
-	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0' (optional)
+	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0'. The value is rewritten to the form a 4.x agent's version is stored in ('Wazuh vX.Y.Z'), so it matches 4.x agents only: a 5.x agent's version is stored as 'vX.Y.Z' and is never matched. Use `q=version~X.Y.Z` to find agents of either generation (optional)
 	group := "group_example" // string | Filter by group of agents (optional)
-	nodeName := "nodeName_example" // string | Filter by node name (optional)
 	name := "name_example" // string | Filter by name (optional)
-	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP (optional)
-	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent (optional)
-	groupConfigStatus := "groupConfigStatus_example" // string | Agent groups configuration sync status (optional)
+	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (`192.168.1.0/24`) are accepted; the value must match exactly (optional)
+	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (`192.168.1.0/24`, `any`) are accepted; the value must match exactly (optional)
 	distinct := true // bool | Look for distinct values. (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgents(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Offset(offset).Limit(limit).Select_(select_).Sort(sort).Search(search).Status(status).Q(q).OlderThan(olderThan).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).GroupConfigStatus(groupConfigStatus).Distinct(distinct).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetAgents(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Offset(offset).Limit(limit).Select_(select_).Sort(sort).Search(search).Status(status).Q(q).OlderThan(olderThan).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Distinct(distinct).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1191,7 +1239,7 @@ Name | Type | Description  | Notes
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **agentsList** | **[]string** | List of agent IDs (separated by comma), all agents selected by default if not specified |
- **offset** | **int32** | First element to return in the collection | [default to 0]
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
  **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
  **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
  **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
@@ -1199,17 +1247,18 @@ Name | Type | Description  | Notes
  **status** | **[]string** | Filter by agent status (use commas to enter multiple statuses) |
  **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
  **olderThan** | **string** | Filter out agents whose time lapse from last keep alive signal is longer than specified. Time in seconds, ‘[n_days]d’, ‘[n_hours]h’, ‘[n_minutes]m’ or ‘[n_seconds]s’. For never_connected agents, uses the register date. For example, &#x60;7d&#x60;, &#x60;10s&#x60; and &#x60;10&#x60; are valid values. If no time unit is specified, seconds are used |
+ **osType** | **string** | Filter by OS family (Linux, Windows, Unix, ...) |
  **osPlatform** | **string** | Filter by OS platform |
  **osVersion** | **string** | Filter by OS version |
+ **osMajor** | **string** | Filter by OS major version |
+ **osMinor** | **string** | Filter by OS minor version |
+ **osArch** | **string** | Filter by OS architecture |
  **osName** | **string** | Filter by OS name |
- **manager** | **string** | Filter by manager hostname where agents are connected to |
- **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39; |
+ **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39;. The value is rewritten to the form a 4.x agent&#39;s version is stored in (&#39;Wazuh vX.Y.Z&#39;), so it matches 4.x agents only: a 5.x agent&#39;s version is stored as &#39;vX.Y.Z&#39; and is never matched. Use &#x60;q&#x3D;version~X.Y.Z&#x60; to find agents of either generation |
  **group** | **string** | Filter by group of agents |
- **nodeName** | **string** | Filter by node name |
  **name** | **string** | Filter by name |
- **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP |
- **registerIP** | **string** | Filter by the IP used when registering the agent |
- **groupConfigStatus** | **string** | Agent groups configuration sync status |
+ **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;) are accepted; the value must match exactly |
+ **registerIP** | **string** | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;, &#x60;any&#x60;) are accepted; the value must match exactly |
  **distinct** | **bool** | Look for distinct values. | [default to false]
 
 ### Return type
@@ -1247,7 +1296,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1300,88 +1349,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersAgentControllerGetComponentStats
+## ApiControllersAgentControllerGetEnrollmentTokens
 
-> ApiResponse ApiControllersAgentControllerGetComponentStats(ctx, agentId, component).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+> ApiControllersAgentControllerGetEnrollmentTokens200Response ApiControllersAgentControllerGetEnrollmentTokens(ctx).Pretty(pretty).WaitForComplete(waitForComplete).Offset(offset).Limit(limit).Sort(sort).Search(search).Select_(select_).Q(q).Execute()
 
-Get agent's component stats
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
-	component := "component_example" // string | Selected component stats
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetComponentStats(context.Background(), agentId, component).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetComponentStats``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersAgentControllerGetComponentStats`: ApiResponse
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetComponentStats`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
-**component** | **string** | Selected component stats |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetComponentStatsRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiResponse**](ApiResponse.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersAgentControllerGetDaemonStats
-
-> ApiControllersAgentControllerGetDaemonStats200Response ApiControllersAgentControllerGetDaemonStats(ctx, agentId).Pretty(pretty).WaitForComplete(waitForComplete).DaemonsList(daemonsList).Execute()
-
-Get Wazuh daemon stats from an agent
+List enrollment tokens
 
 
 
@@ -1394,124 +1366,54 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	daemonsList := []string{"DaemonsList_example"} // []string | List of daemon names (separated by comma), all daemons selected by default if not specified (optional)
+	offset := int32(56) // int32 | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format (optional) (default to 0)
+	limit := int32(56) // int32 | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  (optional) (default to 500)
+	sort := "sort_example" // string | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
+	search := "search_example" // string | Look for elements containing the specified string. To obtain a complementary search, use '-' at the beginning (optional)
+	select_ := []string{"Inner_example"} // []string | Select which fields to return (separated by comma). Use '.' for nested fields. For example, '{field1: field2}' may be selected with 'field1.field2' (optional)
+	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetDaemonStats(context.Background(), agentId).Pretty(pretty).WaitForComplete(waitForComplete).DaemonsList(daemonsList).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetEnrollmentTokens(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).Offset(offset).Limit(limit).Sort(sort).Search(search).Select_(select_).Q(q).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetDaemonStats``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetEnrollmentTokens``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersAgentControllerGetDaemonStats`: ApiControllersAgentControllerGetDaemonStats200Response
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetDaemonStats`: %v\n", resp)
+	// response from `ApiControllersAgentControllerGetEnrollmentTokens`: ApiControllersAgentControllerGetEnrollmentTokens200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetEnrollmentTokens`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetDaemonStatsRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetEnrollmentTokensRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **daemonsList** | **[]string** | List of daemon names (separated by comma), all daemons selected by default if not specified |
+ **offset** | **int32** | First element to return in the collection. Must not exceed 2147483647 (2^31-1), the upper bound of its int32 format | [default to 0]
+ **limit** | **int32** | Maximum number of elements to return. Although up to 100.000 can be specified, it is recommended not to exceed 500 elements. Responses may be slower the more this number is exceeded.  | [default to 500]
+ **sort** | **string** | Sort the collection by a field or fields (separated by comma). Use +/- at the beggining to list in ascending or descending order. Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
+ **search** | **string** | Look for elements containing the specified string. To obtain a complementary search, use &#39;-&#39; at the beginning |
+ **select_** | **[]string** | Select which fields to return (separated by comma). Use &#39;.&#39; for nested fields. For example, &#39;{field1: field2}&#39; may be selected with &#39;field1.field2&#39; |
+ **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
 
 ### Return type
 
-[**ApiControllersAgentControllerGetDaemonStats200Response**](ApiControllersAgentControllerGetDaemonStats200Response.md)
-
-### Authorization
-
-[jwt](../README.md#jwt)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ApiControllersAgentControllerGetSyncAgent
-
-> ApiControllersAgentControllerGetSyncAgent200Response ApiControllersAgentControllerGetSyncAgent(ctx, agentId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-
-Get configuration sync status
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
-)
-
-func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
-	pretty := true // bool | Show results in human-readable format (optional) (default to false)
-	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerGetSyncAgent(context.Background(), agentId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerGetSyncAgent``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ApiControllersAgentControllerGetSyncAgent`: ApiControllersAgentControllerGetSyncAgent200Response
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerGetSyncAgent`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerGetSyncAgentRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **pretty** | **bool** | Show results in human-readable format | [default to false]
- **waitForComplete** | **bool** | Disable timeout response | [default to false]
-
-### Return type
-
-[**ApiControllersAgentControllerGetSyncAgent200Response**](ApiControllersAgentControllerGetSyncAgent200Response.md)
+[**ApiControllersAgentControllerGetEnrollmentTokens200Response**](ApiControllersAgentControllerGetEnrollmentTokens200Response.md)
 
 ### Authorization
 
@@ -1544,7 +1446,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1614,7 +1516,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1684,11 +1586,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
+	agentId := "agentId_example" // string | Agent ID
 	groupId := "groupId_example" // string | Group ID. (Name of the group)
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
@@ -1712,7 +1614,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
+**agentId** | **string** | Agent ID |
 **groupId** | **string** | Group ID. (Name of the group) |
 
 ### Other Parameters
@@ -1763,7 +1665,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -1822,7 +1724,7 @@ Name | Type | Description  | Notes
 
 ## ApiControllersAgentControllerPutUpgradeAgents
 
-> ApiResponse ApiControllersAgentControllerPutUpgradeAgents(ctx).AgentsList(agentsList).Pretty(pretty).WaitForComplete(waitForComplete).WpkRepo(wpkRepo).UpgradeVersion(upgradeVersion).UseHttp(useHttp).Force(force).PackageType(packageType).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+> ApiResponse ApiControllersAgentControllerPutUpgradeAgents(ctx).AgentsList(agentsList).Pretty(pretty).WaitForComplete(waitForComplete).WpkRepo(wpkRepo).UpgradeVersion(upgradeVersion).UseHttp(useHttp).Force(force).PackageType(packageType).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 
 Upgrade agents
 
@@ -1837,33 +1739,35 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), use the keyword `all` to select all agents
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
-	wpkRepo := "wpkRepo_example" // string | WPK repository (optional)
+	wpkRepo := "wpkRepo_example" // string | WPK repository. Accepted only when it is the repository the manager is configured to use (`task-manager.wpk_repository`, or the default one for the target version when that is not set); any other value is refused (optional)
 	upgradeVersion := "upgradeVersion_example" // string | Wazuh version to upgrade to (optional)
-	useHttp := true // bool | Use http protocol. If it's false use https. By default the value is set to false (optional) (default to false)
+	useHttp := true // bool | Use http protocol. Accepted only when the repository the manager is configured to use (`task-manager.wpk_repository`) is already an `http://` URL, where it changes nothing; otherwise the agents are reported as failed (error 1829). The scheme is set by the manager configuration. By default the value is set to false (optional) (default to false)
 	force := true // bool | Force upgrade (optional) (default to false)
 	packageType := "packageType_example" // string | Select package type to use. By default, the manager infers this. (optional)
 	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
+	osType := "osType_example" // string | Filter by OS family (Linux, Windows, Unix, ...) (optional)
 	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
 	osVersion := "osVersion_example" // string | Filter by OS version (optional)
+	osMajor := "osMajor_example" // string | Filter by OS major version (optional)
+	osMinor := "osMinor_example" // string | Filter by OS minor version (optional)
+	osArch := "osArch_example" // string | Filter by OS architecture (optional)
 	osName := "osName_example" // string | Filter by OS name (optional)
-	manager := "manager_example" // string | Filter by manager hostname where agents are connected to (optional)
-	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0' (optional)
+	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0'. The value is rewritten to the form a 4.x agent's version is stored in ('Wazuh vX.Y.Z'), so it matches 4.x agents only: a 5.x agent's version is stored as 'vX.Y.Z' and is never matched. Use `q=version~X.Y.Z` to find agents of either generation (optional)
 	group := "group_example" // string | Filter by group of agents (optional)
-	nodeName := "nodeName_example" // string | Filter by node name (optional)
 	name := "name_example" // string | Filter by name (optional)
-	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP (optional)
-	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent (optional)
+	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (`192.168.1.0/24`) are accepted; the value must match exactly (optional)
+	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (`192.168.1.0/24`, `any`) are accepted; the value must match exactly (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerPutUpgradeAgents(context.Background()).AgentsList(agentsList).Pretty(pretty).WaitForComplete(waitForComplete).WpkRepo(wpkRepo).UpgradeVersion(upgradeVersion).UseHttp(useHttp).Force(force).PackageType(packageType).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerPutUpgradeAgents(context.Background()).AgentsList(agentsList).Pretty(pretty).WaitForComplete(waitForComplete).WpkRepo(wpkRepo).UpgradeVersion(upgradeVersion).UseHttp(useHttp).Force(force).PackageType(packageType).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerPutUpgradeAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1887,22 +1791,24 @@ Name | Type | Description  | Notes
  **agentsList** | **[]string** | List of agent IDs (separated by comma), use the keyword &#x60;all&#x60; to select all agents |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
- **wpkRepo** | **string** | WPK repository |
+ **wpkRepo** | **string** | WPK repository. Accepted only when it is the repository the manager is configured to use (&#x60;task-manager.wpk_repository&#x60;, or the default one for the target version when that is not set); any other value is refused |
  **upgradeVersion** | **string** | Wazuh version to upgrade to |
- **useHttp** | **bool** | Use http protocol. If it&#39;s false use https. By default the value is set to false | [default to false]
+ **useHttp** | **bool** | Use http protocol. Accepted only when the repository the manager is configured to use (&#x60;task-manager.wpk_repository&#x60;) is already an &#x60;http://&#x60; URL, where it changes nothing; otherwise the agents are reported as failed (error 1829). The scheme is set by the manager configuration. By default the value is set to false | [default to false]
  **force** | **bool** | Force upgrade | [default to false]
  **packageType** | **string** | Select package type to use. By default, the manager infers this. |
  **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
+ **osType** | **string** | Filter by OS family (Linux, Windows, Unix, ...) |
  **osPlatform** | **string** | Filter by OS platform |
  **osVersion** | **string** | Filter by OS version |
+ **osMajor** | **string** | Filter by OS major version |
+ **osMinor** | **string** | Filter by OS minor version |
+ **osArch** | **string** | Filter by OS architecture |
  **osName** | **string** | Filter by OS name |
- **manager** | **string** | Filter by manager hostname where agents are connected to |
- **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39; |
+ **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39;. The value is rewritten to the form a 4.x agent&#39;s version is stored in (&#39;Wazuh vX.Y.Z&#39;), so it matches 4.x agents only: a 5.x agent&#39;s version is stored as &#39;vX.Y.Z&#39; and is never matched. Use &#x60;q&#x3D;version~X.Y.Z&#x60; to find agents of either generation |
  **group** | **string** | Filter by group of agents |
- **nodeName** | **string** | Filter by node name |
  **name** | **string** | Filter by name |
- **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP |
- **registerIP** | **string** | Filter by the IP used when registering the agent |
+ **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;) are accepted; the value must match exactly |
+ **registerIP** | **string** | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;, &#x60;any&#x60;) are accepted; the value must match exactly |
 
 ### Return type
 
@@ -1924,7 +1830,7 @@ Name | Type | Description  | Notes
 
 ## ApiControllersAgentControllerPutUpgradeCustomAgents
 
-> ApiResponse ApiControllersAgentControllerPutUpgradeCustomAgents(ctx).AgentsList(agentsList).FilePath(filePath).Pretty(pretty).WaitForComplete(waitForComplete).Installer(installer).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+> ApiResponse ApiControllersAgentControllerPutUpgradeCustomAgents(ctx).AgentsList(agentsList).FilePath(filePath).Pretty(pretty).WaitForComplete(waitForComplete).Installer(installer).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 
 Upgrade agents custom
 
@@ -1939,30 +1845,32 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
 	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), use the keyword `all` to select all agents
-	filePath := "filePath_example" // string | Full path to the WPK file. The file must be on a folder on the Wazuh's installation directory (by default, <code>/var/ossec</code>)
+	filePath := "filePath_example" // string | Full path to the WPK file, ending in <code>.wpk</code>, or its bare file name. The file must be directly in the <code>var/upgrade/</code> directory of the installation (by default, <code>/var/wazuh-manager/var/upgrade/</code>), not in a subdirectory of it; a bare file name is looked up there, and a symbolic link that resolves outside that directory is refused. Any other path fails with error 1824
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 	installer := "installer_example" // string | Installation script. Default is <code>upgrade.sh</code> or <code>upgrade.bat</code> for windows agents (optional)
 	q := "q_example" // string | Query to filter results by. For example q=&quot;status=active&quot; (optional)
+	osType := "osType_example" // string | Filter by OS family (Linux, Windows, Unix, ...) (optional)
 	osPlatform := "osPlatform_example" // string | Filter by OS platform (optional)
 	osVersion := "osVersion_example" // string | Filter by OS version (optional)
+	osMajor := "osMajor_example" // string | Filter by OS major version (optional)
+	osMinor := "osMinor_example" // string | Filter by OS minor version (optional)
+	osArch := "osArch_example" // string | Filter by OS architecture (optional)
 	osName := "osName_example" // string | Filter by OS name (optional)
-	manager := "manager_example" // string | Filter by manager hostname where agents are connected to (optional)
-	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0' (optional)
+	version := "version_example" // string | Filter by agents version using one of the following formats: 'X.Y.Z', 'vX.Y.Z', 'wazuh X.Y.Z' or 'wazuh vX.Y.Z'. For example: '4.4.0'. The value is rewritten to the form a 4.x agent's version is stored in ('Wazuh vX.Y.Z'), so it matches 4.x agents only: a 5.x agent's version is stored as 'vX.Y.Z' and is never matched. Use `q=version~X.Y.Z` to find agents of either generation (optional)
 	group := "group_example" // string | Filter by group of agents (optional)
-	nodeName := "nodeName_example" // string | Filter by node name (optional)
 	name := "name_example" // string | Filter by name (optional)
-	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP (optional)
-	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent (optional)
+	ip := "ip_example" // string | Filter by the IP used by the agent to communicate with the manager. If it's not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (`192.168.1.0/24`) are accepted; the value must match exactly (optional)
+	registerIP := "registerIP_example" // string | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (`192.168.1.0/24`, `any`) are accepted; the value must match exactly (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerPutUpgradeCustomAgents(context.Background()).AgentsList(agentsList).FilePath(filePath).Pretty(pretty).WaitForComplete(waitForComplete).Installer(installer).Q(q).OsPlatform(osPlatform).OsVersion(osVersion).OsName(osName).Manager(manager).Version(version).Group(group).NodeName(nodeName).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerPutUpgradeCustomAgents(context.Background()).AgentsList(agentsList).FilePath(filePath).Pretty(pretty).WaitForComplete(waitForComplete).Installer(installer).Q(q).OsType(osType).OsPlatform(osPlatform).OsVersion(osVersion).OsMajor(osMajor).OsMinor(osMinor).OsArch(osArch).OsName(osName).Version(version).Group(group).Name(name).Ip(ip).RegisterIP(registerIP).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerPutUpgradeCustomAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1984,21 +1892,23 @@ Other parameters are passed through a pointer to a apiApiControllersAgentControl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **agentsList** | **[]string** | List of agent IDs (separated by comma), use the keyword &#x60;all&#x60; to select all agents |
- **filePath** | **string** | Full path to the WPK file. The file must be on a folder on the Wazuh&#39;s installation directory (by default, &lt;code&gt;/var/ossec&lt;/code&gt;) |
+ **filePath** | **string** | Full path to the WPK file, ending in &lt;code&gt;.wpk&lt;/code&gt;, or its bare file name. The file must be directly in the &lt;code&gt;var/upgrade/&lt;/code&gt; directory of the installation (by default, &lt;code&gt;/var/wazuh-manager/var/upgrade/&lt;/code&gt;), not in a subdirectory of it; a bare file name is looked up there, and a symbolic link that resolves outside that directory is refused. Any other path fails with error 1824 |
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
  **installer** | **string** | Installation script. Default is &lt;code&gt;upgrade.sh&lt;/code&gt; or &lt;code&gt;upgrade.bat&lt;/code&gt; for windows agents |
  **q** | **string** | Query to filter results by. For example q&#x3D;&amp;quot;status&#x3D;active&amp;quot; |
+ **osType** | **string** | Filter by OS family (Linux, Windows, Unix, ...) |
  **osPlatform** | **string** | Filter by OS platform |
  **osVersion** | **string** | Filter by OS version |
+ **osMajor** | **string** | Filter by OS major version |
+ **osMinor** | **string** | Filter by OS minor version |
+ **osArch** | **string** | Filter by OS architecture |
  **osName** | **string** | Filter by OS name |
- **manager** | **string** | Filter by manager hostname where agents are connected to |
- **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39; |
+ **version** | **string** | Filter by agents version using one of the following formats: &#39;X.Y.Z&#39;, &#39;vX.Y.Z&#39;, &#39;wazuh X.Y.Z&#39; or &#39;wazuh vX.Y.Z&#39;. For example: &#39;4.4.0&#39;. The value is rewritten to the form a 4.x agent&#39;s version is stored in (&#39;Wazuh vX.Y.Z&#39;), so it matches 4.x agents only: a 5.x agent&#39;s version is stored as &#39;vX.Y.Z&#39; and is never matched. Use &#x60;q&#x3D;version~X.Y.Z&#x60; to find agents of either generation |
  **group** | **string** | Filter by group of agents |
- **nodeName** | **string** | Filter by node name |
  **name** | **string** | Filter by name |
- **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP |
- **registerIP** | **string** | Filter by the IP used when registering the agent |
+ **ip** | **string** | Filter by the IP used by the agent to communicate with the manager. If it&#39;s not available, it will have the same value as registerIP. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;) are accepted; the value must match exactly |
+ **registerIP** | **string** | Filter by the IP used when registering the agent. IPv4, IPv6 and CIDR values (&#x60;192.168.1.0/24&#x60;, &#x60;any&#x60;) are accepted; the value must match exactly |
 
 ### Return type
 
@@ -2018,11 +1928,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersAgentControllerReconnectAgents
+## ApiControllersAgentControllerReloadAgent
 
-> ApiControllersAgentControllerReconnectAgents200Response ApiControllersAgentControllerReconnectAgents(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
+> ApiControllersAgentControllerReloadAgent200Response ApiControllersAgentControllerReloadAgent(ctx, agentId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
 
-Force reconnect agents
+Reload agent
 
 
 
@@ -2035,7 +1945,81 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
+)
+
+func main() {
+	agentId := "agentId_example" // string | Agent ID
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgent(context.Background(), agentId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerReloadAgent``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerReloadAgent`: ApiControllersAgentControllerReloadAgent200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerReloadAgent`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**agentId** | **string** | Agent ID |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerReloadAgentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+
+### Return type
+
+[**ApiControllersAgentControllerReloadAgent200Response**](ApiControllersAgentControllerReloadAgent200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersAgentControllerReloadAgents
+
+> ApiControllersAgentControllerReloadAgents200Response ApiControllersAgentControllerReloadAgents(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
+
+Reload agents
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2045,13 +2029,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerReconnectAgents(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgents(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerReconnectAgents``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerReloadAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersAgentControllerReconnectAgents`: ApiControllersAgentControllerReconnectAgents200Response
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerReconnectAgents`: %v\n", resp)
+	// response from `ApiControllersAgentControllerReloadAgents`: ApiControllersAgentControllerReloadAgents200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerReloadAgents`: %v\n", resp)
 }
 ```
 
@@ -2061,7 +2045,7 @@ func main() {
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerReconnectAgentsRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerReloadAgentsRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2072,7 +2056,81 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ApiControllersAgentControllerReconnectAgents200Response**](ApiControllersAgentControllerReconnectAgents200Response.md)
+[**ApiControllersAgentControllerReloadAgents200Response**](ApiControllersAgentControllerReloadAgents200Response.md)
+
+### Authorization
+
+[jwt](../README.md#jwt)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ApiControllersAgentControllerReloadAgentsByGroup
+
+> ApiControllersAgentControllerReloadAgentsByGroup200Response ApiControllersAgentControllerReloadAgentsByGroup(ctx, groupId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+
+Reload agents in group
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
+)
+
+func main() {
+	groupId := "groupId_example" // string | Group ID. (Name of the group)
+	pretty := true // bool | Show results in human-readable format (optional) (default to false)
+	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerReloadAgentsByGroup(context.Background(), groupId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerReloadAgentsByGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ApiControllersAgentControllerReloadAgentsByGroup`: ApiControllersAgentControllerReloadAgentsByGroup200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerReloadAgentsByGroup`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**groupId** | **string** | Group ID. (Name of the group) |
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerReloadAgentsByGroupRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **pretty** | **bool** | Show results in human-readable format | [default to false]
+ **waitForComplete** | **bool** | Disable timeout response | [default to false]
+
+### Return type
+
+[**ApiControllersAgentControllerReloadAgentsByGroup200Response**](ApiControllersAgentControllerReloadAgentsByGroup200Response.md)
 
 ### Authorization
 
@@ -2105,11 +2163,11 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	agentId := "agentId_example" // string | Agent ID. All possible values from 000 onwards
+	agentId := "agentId_example" // string | Agent ID
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
 
@@ -2131,7 +2189,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**agentId** | **string** | Agent ID. All possible values from 000 onwards |
+**agentId** | **string** | Agent ID |
 
 ### Other Parameters
 
@@ -2179,7 +2237,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2249,7 +2307,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
@@ -2306,11 +2364,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ApiControllersAgentControllerRestartAgentsByNode
+## ApiControllersAgentControllerScanAgents
 
-> ApiControllersAgentControllerRestartAgentsByNode200Response ApiControllersAgentControllerRestartAgentsByNode(ctx, nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+> ApiControllersAgentControllerScanAgents200Response ApiControllersAgentControllerScanAgents(ctx).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
 
-Restart agents in node
+Scan agents for vulnerabilities
 
 
 
@@ -2323,48 +2381,44 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {
-	nodeId := "nodeId_example" // string | Cluster node name
 	pretty := true // bool | Show results in human-readable format (optional) (default to false)
 	waitForComplete := true // bool | Disable timeout response (optional) (default to false)
+	agentsList := []string{"Inner_example"} // []string | List of agent IDs (separated by comma), all agents selected by default if not specified (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerRestartAgentsByNode(context.Background(), nodeId).Pretty(pretty).WaitForComplete(waitForComplete).Execute()
+	resp, r, err := apiClient.AgentsAPI.ApiControllersAgentControllerScanAgents(context.Background()).Pretty(pretty).WaitForComplete(waitForComplete).AgentsList(agentsList).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerRestartAgentsByNode``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `AgentsAPI.ApiControllersAgentControllerScanAgents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ApiControllersAgentControllerRestartAgentsByNode`: ApiControllersAgentControllerRestartAgentsByNode200Response
-	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerRestartAgentsByNode`: %v\n", resp)
+	// response from `ApiControllersAgentControllerScanAgents`: ApiControllersAgentControllerScanAgents200Response
+	fmt.Fprintf(os.Stdout, "Response from `AgentsAPI.ApiControllersAgentControllerScanAgents`: %v\n", resp)
 }
 ```
 
 ### Path Parameters
 
 
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**nodeId** | **string** | Cluster node name |
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiApiControllersAgentControllerRestartAgentsByNodeRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiApiControllersAgentControllerScanAgentsRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
-
  **pretty** | **bool** | Show results in human-readable format | [default to false]
  **waitForComplete** | **bool** | Disable timeout response | [default to false]
+ **agentsList** | **[]string** | List of agent IDs (separated by comma), all agents selected by default if not specified |
 
 ### Return type
 
-[**ApiControllersAgentControllerRestartAgentsByNode200Response**](ApiControllersAgentControllerRestartAgentsByNode200Response.md)
+[**ApiControllersAgentControllerScanAgents200Response**](ApiControllersAgentControllerScanAgents200Response.md)
 
 ### Authorization
 

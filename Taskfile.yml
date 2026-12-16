@@ -10,7 +10,7 @@ vars:
     sh: cat VERSION
   WAZUH_CONTAINER: wasabi-wazuh
   WAZUH_USER: wazuh-wui
-  WAZUH_PASSWORD: MyS3cr37P450r.*-
+  WAZUH_PASSWORD: MyS3cr37P450r.+~-
 
 tasks:
   default:
@@ -45,14 +45,18 @@ tasks:
         -e WAZUH_NODE_NAME=master-node
         -e WAZUH_CLUSTER_NODES=127.0.0.1
         -e WAZUH_CLUSTER_BIND_ADDR=0.0.0.0
-        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/ca/root-ca.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/certs/root-ca.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/certs/indexer-ca.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/remoted.pem:/etc/wazuh-manager/certs/remoted.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/remoted-key.pem:/etc/wazuh-manager/certs/remoted-key.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/apid.pem:/etc/wazuh-manager/certs/apid.pem:ro"
-        -v "{{.ROOT_DIR}}/.build/certs/apid-key.pem:/etc/wazuh-manager/certs/apid-key.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs:/tmp/certs:ro"
+        --entrypoint /bin/bash
         wazuh/wazuh-manager:{{.VERSION}}
+        -c 'install -d -o root -g wazuh-manager -m 750 /etc/wazuh-manager/certs /etc/wazuh-manager/ca &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/ca/root-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/certs/root-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/certs/indexer-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/remoted.pem /etc/wazuh-manager/certs/remoted.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/remoted-key.pem /etc/wazuh-manager/certs/remoted-key.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/apid.pem /etc/wazuh-manager/certs/apid.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/apid-key.pem /etc/wazuh-manager/certs/apid-key.pem &&
+            exec /usr/local/bin/tini -- /entrypoint.sh'
       - scripts/wait-for-wazuh.sh https://localhost:55000
 
   wazuh:down:

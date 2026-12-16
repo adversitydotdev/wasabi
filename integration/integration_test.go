@@ -49,7 +49,7 @@ func client(t *testing.T) (*api.APIClient, context.Context) {
 
 	basic := context.WithValue(ctx, api.ContextBasicAuth, api.BasicAuth{
 		UserName: env("WAZUH_USER", "wazuh-wui"),
-		Password: env("WAZUH_PASSWORD", "MyS3cr37P450r.*-"),
+		Password: env("WAZUH_PASSWORD", "MyS3cr37P450r.+~-"),
 	})
 	res, httpRes, err := c.SecurityAPI.ApiControllersSecurityControllerLoginUser(basic).Execute()
 	ok(t, httpRes, err)

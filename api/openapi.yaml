@@ -41,10 +41,10 @@ info:
     <SecurityDefinitions />
   license:
     name: GPL 2.0
-    url: https://github.com/wazuh/wazuh/blob/v4.14.2/LICENSE
+    url: https://github.com/wazuh/wazuh/blob/v4.14.3/LICENSE
   title: Wazuh API REST
-  version: 4.14.2
-  x-revision: rc4
+  version: 4.14.3
+  x-revision: rc3
 externalDocs:
   description: Learn more about the Wazuh API
   url: https://documentation.wazuh.com/4.14/user-manual/api/index.html
@@ -129,7 +129,7 @@ paths:
                 api_version: v4.5.0
                 revision: beta1
                 license_name: GPL 2.0
-                license_url: https://github.com/wazuh/wazuh/blob/v4.14.2/LICENSE
+                license_url: https://github.com/wazuh/wazuh/blob/v4.14.3/LICENSE
                 hostname: wazuh
                 timestamp: 2019-04-02T08:08:11Z
               schema:
@@ -25835,6 +25835,7 @@ paths:
       - $ref: '#/x-rbac-catalog/actions/syscollector:read'
   /syscollector/{agent_id}/users:
     get:
+      description: Return the agent's users info
       operationId: api.controllers.syscollector_controller.get_user_info
       parameters:
       - description: Agent ID. All possible values from 000 onwards
@@ -26052,6 +26053,7 @@ paths:
       - $ref: '#/x-rbac-catalog/actions/syscollector:read'
   /syscollector/{agent_id}/groups:
     get:
+      description: Return the agent's users groups info
       operationId: api.controllers.syscollector_controller.get_group_info
       parameters:
       - description: Agent ID. All possible values from 000 onwards
@@ -26250,6 +26252,7 @@ paths:
       - $ref: '#/x-rbac-catalog/actions/syscollector:read'
   /syscollector/{agent_id}/browser_extensions:
     get:
+      description: Return the agent's browser extensions info
       operationId: api.controllers.syscollector_controller.get_browser_extensions_info
       parameters:
       - description: Agent ID. All possible values from 000 onwards
@@ -26463,6 +26466,7 @@ paths:
       - $ref: '#/x-rbac-catalog/actions/syscollector:read'
   /syscollector/{agent_id}/services:
     get:
+      description: Return the agent's services info
       operationId: api.controllers.syscollector_controller.get_services_info
       parameters:
       - description: Agent ID. All possible values from 000 onwards

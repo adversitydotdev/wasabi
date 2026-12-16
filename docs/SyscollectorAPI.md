@@ -26,6 +26,8 @@ Method | HTTP request | Description
 
 Get agent browser extensions
 
+
+
 ### Example
 
 ```go
@@ -111,6 +113,8 @@ Name | Type | Description  | Notes
 > ApiControllersSyscollectorControllerGetGroupInfo200Response ApiControllersSyscollectorControllerGetGroupInfo(ctx, agentId).Pretty(pretty).WaitForComplete(waitForComplete).Offset(offset).Limit(limit).Sort(sort).Search(search).Select_(select_).Q(q).Distinct(distinct).Execute()
 
 Get agent groups
+
+
 
 ### Example
 
@@ -1066,6 +1070,8 @@ Name | Type | Description  | Notes
 
 Get agent services
 
+
+
 ### Example
 
 ```go
@@ -1151,6 +1157,8 @@ Name | Type | Description  | Notes
 > ApiControllersSyscollectorControllerGetUserInfo200Response ApiControllersSyscollectorControllerGetUserInfo(ctx, agentId).Pretty(pretty).WaitForComplete(waitForComplete).Offset(offset).Limit(limit).Sort(sort).Search(search).Select_(select_).Q(q).Distinct(distinct).Execute()
 
 Get agent users
+
+
 
 ### Example
 

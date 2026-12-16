@@ -17,23 +17,29 @@ if grep -nE '^\s+[A-Za-z0-9_.-]+"+:\s*$' "$SPEC"; then
   exit 1
 fi
 
-DAEMON_STATS_MAPPING='{"wazuh-remoted": "#/components/schemas/WazuhRemotedStatsItem", "wazuh-analysisd": "#/components/schemas/WazuhAnalysisdStatsItem", "wazuh-db": "#/components/schemas/WazuhDBStatsItem"}'
+if grep -q "wazuh-manager-remoted" "$SPEC"; then
+  DAEMON_STATS_MAPPING='{"wazuh-manager-remoted": "#/components/schemas/WazuhRemotedStatsItem", "wazuh-manager-analysisd": "#/components/schemas/WazuhAnalysisdStatsItem", "wazuh-manager-db": "#/components/schemas/WazuhDBStatsItem"}'
+else
+  DAEMON_STATS_MAPPING='{"wazuh-remoted": "#/components/schemas/WazuhRemotedStatsItem", "wazuh-analysisd": "#/components/schemas/WazuhAnalysisdStatsItem", "wazuh-db": "#/components/schemas/WazuhDBStatsItem"}'
+fi
 DAEMON_AGENTS_MAPPING='{"wazuh-remoted": "#/components/schemas/WazuhRemotedStatsAgentsItem", "wazuh-analysisd": "#/components/schemas/WazuhAnalysisdStatsAgentsItem"}'
 
 "$YQ" -i "
   # 2. Arrays missing 'items' (invalid OpenAPI; generator guesses []string).
   #    Roles are returned as role IDs (ints), deleted groups as names.
-  with(.components.schemas.UsersResponse.properties.roles | select(type == \"!!map\" and .type == \"array\" and (has(\"items\") | not));
+  #    Guard every schema lookup with select(has(...)) so yq never vivifies
+  #    schemas removed in newer Wazuh majors (e.g. Wazuh 5.0).
+  with(.components.schemas | select(has(\"UsersResponse\")) | .UsersResponse.properties.roles | select(type == \"!!map\" and .type == \"array\" and (has(\"items\") | not));
     .items = {\"type\": \"integer\"}) |
-  with(.components.schemas.AgentGroupDeleted.properties.affected_items | select(type == \"!!map\" and .type == \"array\" and (has(\"items\") | not));
+  with(.components.schemas | select(has(\"AgentGroupDeleted\")) | .AgentGroupDeleted.properties.affected_items | select(type == \"!!map\" and .type == \"array\" and (has(\"items\") | not));
     .items = {\"type\": \"string\"}) |
   #    Any other untyped array (free-form file/config payloads): accept anything.
   (.. | select(type == \"!!map\" and .type == \"array\" and (has(\"items\") | not))) |= with(.; .items = {}) |
 
   # 3. Daemon stats oneOf without discriminator: every variant matches every
   #    payload. Items carry the daemon in 'name', so discriminate on it.
-  with(.components.schemas.AllItemsResponseWazuhDaemonStats.allOf[0].properties.affected_items.items | select(type == \"!!map\" and has(\"oneOf\") and (has(\"discriminator\") | not));
+  with(.components.schemas | select(has(\"AllItemsResponseWazuhDaemonStats\")) | .AllItemsResponseWazuhDaemonStats.allOf[0].properties.affected_items.items | select(type == \"!!map\" and has(\"oneOf\") and (has(\"discriminator\") | not));
     .discriminator = {\"propertyName\": \"name\", \"mapping\": ${DAEMON_STATS_MAPPING}}) |
-  with(.components.schemas.AllItemsResponseWazuhDaemonStatsAgents.allOf[0].properties.affected_items.items | select(type == \"!!map\" and has(\"oneOf\") and (has(\"discriminator\") | not));
+  with(.components.schemas | select(has(\"AllItemsResponseWazuhDaemonStatsAgents\")) | .AllItemsResponseWazuhDaemonStatsAgents.allOf[0].properties.affected_items.items | select(type == \"!!map\" and has(\"oneOf\") and (has(\"discriminator\") | not));
     .discriminator = {\"propertyName\": \"name\", \"mapping\": ${DAEMON_AGENTS_MAPPING}})
 " "$SPEC"

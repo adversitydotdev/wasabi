@@ -48,7 +48,7 @@ func client(t *testing.T) (*api.APIClient, context.Context) {
 	t.Cleanup(cancel)
 
 	basic := context.WithValue(ctx, api.ContextBasicAuth, api.BasicAuth{
-		UserName: env("WAZUH_USER", "wazuh-wui"),
+		UserName: env("WAZUH_USER", "wazuh"),
 		Password: env("WAZUH_PASSWORD", "MyS3cr37P450r.+~-"),
 	})
 	res, httpRes, err := c.SecurityAPI.ApiControllersSecurityControllerLoginUser(basic).Execute()

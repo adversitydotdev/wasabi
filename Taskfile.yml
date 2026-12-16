@@ -9,7 +9,7 @@ vars:
   VERSION:
     sh: cat VERSION
   WAZUH_CONTAINER: wasabi-wazuh
-  WAZUH_USER: wazuh-wui
+  WAZUH_USER: wazuh
   WAZUH_PASSWORD: MyS3cr37P450r.+~-
 
 tasks:

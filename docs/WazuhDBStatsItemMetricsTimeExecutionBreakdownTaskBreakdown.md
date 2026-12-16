@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Db** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb**](WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb.md) |  | [optional]
+**Db** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownDb**](WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownDb.md) |  | [optional]
 **Tables** | Pointer to [**WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables**](WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownTables.md) |  | [optional]
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDb
 
-`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) GetDb() WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb`
+`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) GetDb() WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownDb`
 
 GetDb returns the Db field if non-nil, zero value otherwise.
 
 ### GetDbOk
 
-`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) GetDbOk() (*WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb, bool)`
+`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) GetDbOk() (*WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownDb, bool)`
 
 GetDbOk returns a tuple with the Db field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDb
 
-`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) SetDb(v WazuhDBStatsItemMetricsTimeExecutionBreakdownMitreBreakdownDb)`
+`func (o *WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdown) SetDb(v WazuhDBStatsItemMetricsTimeExecutionBreakdownTaskBreakdownDb)`
 
 SetDb sets Db field to given value.
 

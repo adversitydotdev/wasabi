@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional]
 **Platform** | Pointer to **string** |  | [optional]
+**Type** | Pointer to **string** |  | [optional]
 **Version** | Pointer to **string** |  | [optional]
 
 ## Methods
@@ -76,6 +77,31 @@ SetPlatform sets Platform field to given value.
 `func (o *OverviewAgentsAgentOsInnerOs) HasPlatform() bool`
 
 HasPlatform returns a boolean if a field has been set.
+
+### GetType
+
+`func (o *OverviewAgentsAgentOsInnerOs) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *OverviewAgentsAgentOsInnerOs) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *OverviewAgentsAgentOsInnerOs) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *OverviewAgentsAgentOsInnerOs) HasType() bool`
+
+HasType returns a boolean if a field has been set.
 
 ### GetVersion
 

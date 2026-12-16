@@ -11,7 +11,7 @@ package api
 
 import (
 	"context"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Actions** | **[]string** | Actions to perform |
 **Resources** | **[]string** | Resources to apply the actions on |
-**Effect** | **string** | Effect of the policy |
+**Effect** | **string** | Effect of the policy: allow or deny (case-insensitive) |
 
 ## Methods
 

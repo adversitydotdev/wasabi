@@ -6,23 +6,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeleteAgent** | Pointer to **int32** |  | [optional]
 **DisconnectAgents** | Pointer to **int32** |  | [optional]
-**FindAgent** | Pointer to **int32** |  | [optional]
 **GetAgentInfo** | Pointer to **int32** |  | [optional]
 **GetAgentsByConnectionStatus** | Pointer to **int32** |  | [optional]
 **GetAllAgents** | Pointer to **int32** |  | [optional]
-**GetGroupsIntegrity** | Pointer to **int32** |  | [optional]
 **InsertAgent** | Pointer to **int32** |  | [optional]
-**ResetAgentsConnection** | Pointer to **int32** |  | [optional]
 **SelectAgentGroup** | Pointer to **int32** |  | [optional]
-**SelectAgentName** | Pointer to **int32** |  | [optional]
 **SetAgentGroups** | Pointer to **int32** |  | [optional]
 **SyncAgentGroupsGet** | Pointer to **int32** |  | [optional]
 **SyncAgentInfoGet** | Pointer to **int32** |  | [optional]
 **SyncAgentInfoSet** | Pointer to **int32** |  | [optional]
 **UpdateAgentData** | Pointer to **int32** |  | [optional]
-**UpdateAgentName** | Pointer to **int32** |  | [optional]
 **UpdateConnectionStatus** | Pointer to **int32** |  | [optional]
 **UpdateKeepalive** | Pointer to **int32** |  | [optional]
+**SetAgentCredentials** | Pointer to **int32** |  | [optional]
 
 ## Methods
 
@@ -92,31 +88,6 @@ SetDisconnectAgents sets DisconnectAgents field to given value.
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasDisconnectAgents() bool`
 
 HasDisconnectAgents returns a boolean if a field has been set.
-
-### GetFindAgent
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetFindAgent() int32`
-
-GetFindAgent returns the FindAgent field if non-nil, zero value otherwise.
-
-### GetFindAgentOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetFindAgentOk() (*int32, bool)`
-
-GetFindAgentOk returns a tuple with the FindAgent field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFindAgent
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetFindAgent(v int32)`
-
-SetFindAgent sets FindAgent field to given value.
-
-### HasFindAgent
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasFindAgent() bool`
-
-HasFindAgent returns a boolean if a field has been set.
 
 ### GetGetAgentInfo
 
@@ -193,31 +164,6 @@ SetGetAllAgents sets GetAllAgents field to given value.
 
 HasGetAllAgents returns a boolean if a field has been set.
 
-### GetGetGroupsIntegrity
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetGetGroupsIntegrity() int32`
-
-GetGetGroupsIntegrity returns the GetGroupsIntegrity field if non-nil, zero value otherwise.
-
-### GetGetGroupsIntegrityOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetGetGroupsIntegrityOk() (*int32, bool)`
-
-GetGetGroupsIntegrityOk returns a tuple with the GetGroupsIntegrity field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetGetGroupsIntegrity
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetGetGroupsIntegrity(v int32)`
-
-SetGetGroupsIntegrity sets GetGroupsIntegrity field to given value.
-
-### HasGetGroupsIntegrity
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasGetGroupsIntegrity() bool`
-
-HasGetGroupsIntegrity returns a boolean if a field has been set.
-
 ### GetInsertAgent
 
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetInsertAgent() int32`
@@ -243,31 +189,6 @@ SetInsertAgent sets InsertAgent field to given value.
 
 HasInsertAgent returns a boolean if a field has been set.
 
-### GetResetAgentsConnection
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetResetAgentsConnection() int32`
-
-GetResetAgentsConnection returns the ResetAgentsConnection field if non-nil, zero value otherwise.
-
-### GetResetAgentsConnectionOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetResetAgentsConnectionOk() (*int32, bool)`
-
-GetResetAgentsConnectionOk returns a tuple with the ResetAgentsConnection field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetResetAgentsConnection
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetResetAgentsConnection(v int32)`
-
-SetResetAgentsConnection sets ResetAgentsConnection field to given value.
-
-### HasResetAgentsConnection
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasResetAgentsConnection() bool`
-
-HasResetAgentsConnection returns a boolean if a field has been set.
-
 ### GetSelectAgentGroup
 
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetSelectAgentGroup() int32`
@@ -292,31 +213,6 @@ SetSelectAgentGroup sets SelectAgentGroup field to given value.
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasSelectAgentGroup() bool`
 
 HasSelectAgentGroup returns a boolean if a field has been set.
-
-### GetSelectAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetSelectAgentName() int32`
-
-GetSelectAgentName returns the SelectAgentName field if non-nil, zero value otherwise.
-
-### GetSelectAgentNameOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetSelectAgentNameOk() (*int32, bool)`
-
-GetSelectAgentNameOk returns a tuple with the SelectAgentName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSelectAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetSelectAgentName(v int32)`
-
-SetSelectAgentName sets SelectAgentName field to given value.
-
-### HasSelectAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasSelectAgentName() bool`
-
-HasSelectAgentName returns a boolean if a field has been set.
 
 ### GetSetAgentGroups
 
@@ -443,31 +339,6 @@ SetUpdateAgentData sets UpdateAgentData field to given value.
 
 HasUpdateAgentData returns a boolean if a field has been set.
 
-### GetUpdateAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetUpdateAgentName() int32`
-
-GetUpdateAgentName returns the UpdateAgentName field if non-nil, zero value otherwise.
-
-### GetUpdateAgentNameOk
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetUpdateAgentNameOk() (*int32, bool)`
-
-GetUpdateAgentNameOk returns a tuple with the UpdateAgentName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetUpdateAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetUpdateAgentName(v int32)`
-
-SetUpdateAgentName sets UpdateAgentName field to given value.
-
-### HasUpdateAgentName
-
-`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasUpdateAgentName() bool`
-
-HasUpdateAgentName returns a boolean if a field has been set.
-
 ### GetUpdateConnectionStatus
 
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetUpdateConnectionStatus() int32`
@@ -517,6 +388,31 @@ SetUpdateKeepalive sets UpdateKeepalive field to given value.
 `func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasUpdateKeepalive() bool`
 
 HasUpdateKeepalive returns a boolean if a field has been set.
+
+### GetSetAgentCredentials
+
+`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetSetAgentCredentials() int32`
+
+GetSetAgentCredentials returns the SetAgentCredentials field if non-nil, zero value otherwise.
+
+### GetSetAgentCredentialsOk
+
+`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) GetSetAgentCredentialsOk() (*int32, bool)`
+
+GetSetAgentCredentialsOk returns a tuple with the SetAgentCredentials field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSetAgentCredentials
+
+`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) SetSetAgentCredentials(v int32)`
+
+SetSetAgentCredentials sets SetAgentCredentials field to given value.
+
+### HasSetAgentCredentials
+
+`func (o *WazuhDBStatsItemMetricsQueriesReceivedBreakdownGlobalBreakdownTablesAgent) HasSetAgentCredentials() bool`
+
+HasSetAgentCredentials returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

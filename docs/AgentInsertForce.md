@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Enable force option | [optional] [default to true]
-**DisconnectedTime** | Pointer to [**AgentInsertForceDisconnectedTime**](AgentInsertForceDisconnectedTime.md) |  | [optional]
+**DisconnectedTime** | Pointer to [**AgentAddForceDisconnectedTime**](AgentAddForceDisconnectedTime.md) |  | [optional]
 **AfterRegistrationTime** | Pointer to **string** | Time the agent must has been registered to force the insertion. Time in seconds, ‘[n_days]d’, ‘[n_hours]h’, ‘[n_minutes]m’ or ‘[n_seconds]s’. For example, &#x60;7d&#x60;, &#x60;10s&#x60; and &#x60;10&#x60; are valid values. If no time unit is specified, seconds are used | [optional] [default to "1h"]
 
 ## Methods
@@ -54,20 +54,20 @@ HasEnabled returns a boolean if a field has been set.
 
 ### GetDisconnectedTime
 
-`func (o *AgentInsertForce) GetDisconnectedTime() AgentInsertForceDisconnectedTime`
+`func (o *AgentInsertForce) GetDisconnectedTime() AgentAddForceDisconnectedTime`
 
 GetDisconnectedTime returns the DisconnectedTime field if non-nil, zero value otherwise.
 
 ### GetDisconnectedTimeOk
 
-`func (o *AgentInsertForce) GetDisconnectedTimeOk() (*AgentInsertForceDisconnectedTime, bool)`
+`func (o *AgentInsertForce) GetDisconnectedTimeOk() (*AgentAddForceDisconnectedTime, bool)`
 
 GetDisconnectedTimeOk returns a tuple with the DisconnectedTime field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDisconnectedTime
 
-`func (o *AgentInsertForce) SetDisconnectedTime(v AgentInsertForceDisconnectedTime)`
+`func (o *AgentInsertForce) SetDisconnectedTime(v AgentAddForceDisconnectedTime)`
 
 SetDisconnectedTime sets DisconnectedTime field to given value.
 

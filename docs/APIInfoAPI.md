@@ -25,7 +25,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/adversitydotdev/wasabi/v4"
+	openapiclient "github.com/adversitydotdev/wasabi/v5"
 )
 
 func main() {

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Received** | Pointer to **int32** | Bytes received from agents | [optional]
-**Sent** | Pointer to **int32** | Bytes sent to agents | [optional]
+**Received** | Pointer to **int32** | Bytes received from agents over the legacy TCP/UDP channel. Stays 0 unless &#x60;remote.legacy.enabled&#x60; is set; the HTTPS channel does not count bytes | [optional]
+**Sent** | Pointer to **int32** | Bytes sent to agents over the legacy TCP/UDP channel. Stays 0 unless &#x60;remote.legacy.enabled&#x60; is set; the HTTPS channel does not count bytes | [optional]
 
 ## Methods
 

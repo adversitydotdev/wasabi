@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **TotalAffectedItems** | **int32** | Number of items that have successfully applied the requested operation |
 **FailedItems** | [**[]SimpleApiError**](SimpleApiError.md) | List of items that have failed applying the requested operation |
 **TotalFailedItems** | **int32** | Number of items that have failed applying the requested operation |
+**Nodes** | Pointer to [**map[string]AllItemsResponseNodesValue**](AllItemsResponseNodesValue.md) | Present only for operations the server API distributes across cluster nodes, and only when at least one node reported an outcome. Maps a node name to what THAT node did, recorded before the per-item results are merged. It exists because merging resolves a disagreement about an item in favour of the success: an item applied on two nodes and refused by a third is reported as applied, which is correct for the item and leaves the operator unable to tell which node could not serve it. This names it.  | [optional]
 **AffectedItems** | [**[]WazuhLogs**](WazuhLogs.md) | Items that successfully applied the API call action |
 
 ## Methods
@@ -87,6 +88,31 @@ and a boolean to check if the value has been set.
 
 SetTotalFailedItems sets TotalFailedItems field to given value.
 
+
+### GetNodes
+
+`func (o *AllItemsResponseWazuhLogs) GetNodes() map[string]AllItemsResponseNodesValue`
+
+GetNodes returns the Nodes field if non-nil, zero value otherwise.
+
+### GetNodesOk
+
+`func (o *AllItemsResponseWazuhLogs) GetNodesOk() (*map[string]AllItemsResponseNodesValue, bool)`
+
+GetNodesOk returns a tuple with the Nodes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNodes
+
+`func (o *AllItemsResponseWazuhLogs) SetNodes(v map[string]AllItemsResponseNodesValue)`
+
+SetNodes sets Nodes field to given value.
+
+### HasNodes
+
+`func (o *AllItemsResponseWazuhLogs) HasNodes() bool`
+
+HasNodes returns a boolean if a field has been set.
 
 ### GetAffectedItems
 

@@ -9,8 +9,8 @@ vars:
   VERSION:
     sh: cat VERSION
   WAZUH_CONTAINER: wasabi-wazuh
-  WAZUH_USER: wazuh-wui
-  WAZUH_PASSWORD: MyS3cr37P450r.*-
+  WAZUH_USER: wazuh
+  WAZUH_PASSWORD: MyS3cr37P450r.+~-
 
 tasks:
   default:
@@ -35,13 +35,30 @@ tasks:
     desc: Start a wazuh-manager container matching ./VERSION on :55000
     cmds:
       - docker rm -f {{.WAZUH_CONTAINER}} >/dev/null 2>&1 || true
+      - scripts/gen-test-certs.sh .build/certs
       - >-
         docker run -d --name {{.WAZUH_CONTAINER}} --platform linux/amd64 -p 55000:55000
-        -e API_USERNAME={{.WAZUH_USER}} -e 'API_PASSWORD={{.WAZUH_PASSWORD}}'
-        -e INDEXER_URL=https://localhost:9200 -e INDEXER_USERNAME=admin -e INDEXER_PASSWORD=admin
-        -e FILEBEAT_SSL_VERIFICATION_MODE=none
+        -e 'WAZUH_MANAGER_API_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e 'WAZUH_MANAGER_WUI_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e 'WAZUH_INDEXER_MANAGER_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e WAZUH_INDEXER_HOSTS=localhost:9200
+        -e WAZUH_NODE_NAME=master-node
+        -e WAZUH_CLUSTER_NODES=127.0.0.1
+        -e WAZUH_CLUSTER_BIND_ADDR=0.0.0.0
+        -v "{{.ROOT_DIR}}/.build/certs:/tmp/certs:ro"
+        --entrypoint /bin/bash
         wazuh/wazuh-manager:{{.VERSION}}
-      - scripts/wait-for-wazuh.sh https://localhost:55000
+        -c 'install -d -o root -g root -m 700 /etc/wazuh-manager/ca &&
+            install -d -o root -g wazuh-manager -m 750 /etc/wazuh-manager/certs &&
+            install -o root -g root -m 644 /tmp/certs/root-ca.pem /etc/wazuh-manager/ca/root-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/certs/root-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/certs/indexer-ca.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/remoted.pem /etc/wazuh-manager/certs/remoted.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/remoted-key.pem /etc/wazuh-manager/certs/remoted-key.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/apid.pem /etc/wazuh-manager/certs/apid.pem &&
+            install -o root -g wazuh-manager -m 640 /tmp/certs/apid-key.pem /etc/wazuh-manager/certs/apid-key.pem &&
+            exec /usr/local/bin/tini -- /entrypoint.sh'
+      - scripts/wait-for-wazuh.sh https://localhost:55000 300 {{.WAZUH_CONTAINER}}
 
   wazuh:down:
     desc: Remove the wazuh-manager container

@@ -8,6 +8,10 @@ Name | Type | Description | Notes
 **Timestamp** | Pointer to **time.Time** | Daemon stats request time | [optional]
 **Name** | Pointer to **string** | Daemon name | [optional]
 **Metrics** | Pointer to [**WazuhDBStatsItemMetrics**](WazuhDBStatsItemMetrics.md) |  | [optional]
+**Status** | Pointer to **string** | Status of the metrics dump | [optional]
+**Error** | Pointer to **string** | Error message. Only present when &#x60;status&#x60; is &#x60;ERROR&#x60; | [optional]
+**Global** | Pointer to [**[]EngineMetricEntry**](EngineMetricEntry.md) | Engine-wide metrics, not scoped to any space | [optional]
+**Spaces** | Pointer to [**[]WazuhAnalysisdStatsItemSpacesInner**](WazuhAnalysisdStatsItemSpacesInner.md) | Metrics scoped to a policy namespace, grouped by space | [optional]
 
 ## Methods
 
@@ -127,6 +131,106 @@ SetMetrics sets Metrics field to given value.
 `func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) HasMetrics() bool`
 
 HasMetrics returns a boolean if a field has been set.
+
+### GetStatus
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetStatus() string`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetStatusOk() (*string, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) SetStatus(v string)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
+
+### GetError
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetError() string`
+
+GetError returns the Error field if non-nil, zero value otherwise.
+
+### GetErrorOk
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetErrorOk() (*string, bool)`
+
+GetErrorOk returns a tuple with the Error field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetError
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) SetError(v string)`
+
+SetError sets Error field to given value.
+
+### HasError
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) HasError() bool`
+
+HasError returns a boolean if a field has been set.
+
+### GetGlobal
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetGlobal() []EngineMetricEntry`
+
+GetGlobal returns the Global field if non-nil, zero value otherwise.
+
+### GetGlobalOk
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetGlobalOk() (*[]EngineMetricEntry, bool)`
+
+GetGlobalOk returns a tuple with the Global field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGlobal
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) SetGlobal(v []EngineMetricEntry)`
+
+SetGlobal sets Global field to given value.
+
+### HasGlobal
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) HasGlobal() bool`
+
+HasGlobal returns a boolean if a field has been set.
+
+### GetSpaces
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetSpaces() []WazuhAnalysisdStatsItemSpacesInner`
+
+GetSpaces returns the Spaces field if non-nil, zero value otherwise.
+
+### GetSpacesOk
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) GetSpacesOk() (*[]WazuhAnalysisdStatsItemSpacesInner, bool)`
+
+GetSpacesOk returns a tuple with the Spaces field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSpaces
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) SetSpaces(v []WazuhAnalysisdStatsItemSpacesInner)`
+
+SetSpaces sets Spaces field to given value.
+
+### HasSpaces
+
+`func (o *AllItemsResponseWazuhDaemonStatsAllOfAffectedItems) HasSpaces() bool`
+
+HasSpaces returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

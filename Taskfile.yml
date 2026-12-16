@@ -35,11 +35,23 @@ tasks:
     desc: Start a wazuh-manager container matching ./VERSION on :55000
     cmds:
       - docker rm -f {{.WAZUH_CONTAINER}} >/dev/null 2>&1 || true
+      - scripts/gen-test-certs.sh .build/certs
       - >-
         docker run -d --name {{.WAZUH_CONTAINER}} --platform linux/amd64 -p 55000:55000
-        -e API_USERNAME={{.WAZUH_USER}} -e 'API_PASSWORD={{.WAZUH_PASSWORD}}'
-        -e INDEXER_URL=https://localhost:9200 -e INDEXER_USERNAME=admin -e INDEXER_PASSWORD=admin
-        -e FILEBEAT_SSL_VERIFICATION_MODE=none
+        -e 'WAZUH_MANAGER_API_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e 'WAZUH_MANAGER_WUI_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e 'WAZUH_INDEXER_MANAGER_PASSWORD={{.WAZUH_PASSWORD}}'
+        -e WAZUH_INDEXER_HOSTS=localhost:9200
+        -e WAZUH_NODE_NAME=master-node
+        -e WAZUH_CLUSTER_NODES=127.0.0.1
+        -e WAZUH_CLUSTER_BIND_ADDR=0.0.0.0
+        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/ca/root-ca.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/certs/root-ca.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/root-ca.pem:/etc/wazuh-manager/certs/indexer-ca.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/remoted.pem:/etc/wazuh-manager/certs/remoted.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/remoted-key.pem:/etc/wazuh-manager/certs/remoted-key.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/apid.pem:/etc/wazuh-manager/certs/apid.pem:ro"
+        -v "{{.ROOT_DIR}}/.build/certs/apid-key.pem:/etc/wazuh-manager/certs/apid-key.pem:ro"
         wazuh/wazuh-manager:{{.VERSION}}
       - scripts/wait-for-wazuh.sh https://localhost:55000
 

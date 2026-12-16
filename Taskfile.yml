@@ -48,7 +48,7 @@ tasks:
         -v "{{.ROOT_DIR}}/.build/certs:/tmp/certs:ro"
         --entrypoint /bin/bash
         wazuh/wazuh-manager:{{.VERSION}}
-        -c 'install -d -o root -g root -m 755 /etc/wazuh-manager/ca &&
+        -c 'install -d -o root -g root -m 700 /etc/wazuh-manager/ca &&
             install -d -o root -g wazuh-manager -m 750 /etc/wazuh-manager/certs &&
             install -o root -g root -m 644 /tmp/certs/root-ca.pem /etc/wazuh-manager/ca/root-ca.pem &&
             install -o root -g wazuh-manager -m 640 /tmp/certs/root-ca.pem /etc/wazuh-manager/certs/root-ca.pem &&

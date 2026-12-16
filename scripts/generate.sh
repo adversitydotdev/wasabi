@@ -35,7 +35,7 @@ echo ">> removing previously generated files"
 # would linger. Its own manifest tells us exactly what it owns.
 if [[ -f .openapi-generator/FILES ]]; then
   while IFS= read -r f; do
-    case $f in ''|.openapi-generator-ignore|.gitignore|go.mod|go.sum) continue ;; esac
+    case $f in ''|.openapi-generator-ignore|.gitignore|go.mod|go.sum|LICENSE) continue ;; esac
     rm -f "$f"
   done < .openapi-generator/FILES
 fi

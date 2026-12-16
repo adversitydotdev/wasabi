@@ -89,19 +89,29 @@ func TestAPIInfoMatchesGeneratedVersion(t *testing.T) {
 	}
 }
 
-func TestManager(t *testing.T) {
+func TestCluster(t *testing.T) {
 	c, ctx := client(t)
 
-	_, httpRes, err := c.ManagerAPI.ApiControllersManagerControllerGetInfo(ctx).Execute()
+	_, httpRes, err := c.ClusterAPI.ApiControllersClusterControllerGetStatus(ctx).Execute()
 	ok(t, httpRes, err)
 
-	_, httpRes, err = c.ManagerAPI.ApiControllersManagerControllerGetStatus(ctx).Execute()
+	nodesRes, httpRes, err := c.ClusterAPI.ApiControllersClusterControllerGetClusterNodes(ctx).Execute()
+	ok(t, httpRes, err)
+	nodes := nodesRes.GetData()
+	require.NotEmpty(t, nodes.GetAffectedItems(), "cluster should report at least one node")
+	nodeID := nodes.GetAffectedItems()[0].GetName()
+	require.NotEmpty(t, nodeID, "cluster node name should not be empty")
+
+	_, httpRes, err = c.ClusterAPI.ApiControllersClusterControllerGetInfoNode(ctx, nodeID).Execute()
 	ok(t, httpRes, err)
 
-	// wazuh-db stats exercise the deeply nested breakdown models (incl. the
+	_, httpRes, err = c.ClusterAPI.ApiControllersClusterControllerGetStatusNode(ctx, nodeID).Execute()
+	ok(t, httpRes, err)
+
+	// wazuh-manager-db stats exercise the deeply nested breakdown models (incl. the
 	// patched sync-agent-info-set field).
-	stats, httpRes, err := c.ManagerAPI.ApiControllersManagerControllerGetDaemonStats(ctx).
-		DaemonsList([]string{"wazuh-analysisd", "wazuh-remoted", "wazuh-db"}).Execute()
+	stats, httpRes, err := c.ClusterAPI.ApiControllersClusterControllerGetDaemonStatsNode(ctx, nodeID).
+		DaemonsList([]string{"wazuh-manager-analysisd", "wazuh-manager-remoted", "wazuh-manager-db"}).Execute()
 	ok(t, httpRes, err)
 	data := stats.GetData()
 	seen := map[string]bool{}
@@ -117,49 +127,40 @@ func TestManager(t *testing.T) {
 		}
 	}
 	require.Equal(t, map[string]bool{
-		"wazuh-analysisd=analysisd": true,
-		"wazuh-remoted=remoted":     true,
-		"wazuh-db=db":               true,
+		"wazuh-manager-analysisd=analysisd": true,
+		"wazuh-manager-remoted=remoted":     true,
+		"wazuh-manager-db=db":               true,
 	}, seen)
 }
 
 func TestAgents(t *testing.T) {
 	c, ctx := client(t)
-	res, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgents(ctx).Limit(10).Execute()
+	_, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgents(ctx).Limit(10).Execute()
 	ok(t, httpRes, err)
-	data := res.GetData()
-	var ids []string
-	for _, a := range data.GetAffectedItems() {
-		ids = append(ids, a.GetId())
-	}
-	require.Contains(t, ids, "000", "manager agent 000 should always be present")
 
 	// Verify AgentsSummaryStatus wasn't clobbered by AgentsSummary.status inline schema.
 	statusRes, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgentSummaryStatus(ctx).Execute()
 	ok(t, httpRes, err)
 	statusData := statusRes.GetData()
 	require.NotNil(t, statusData.Connection, "AgentsSummaryStatus.Connection must be populated")
-	require.NotNil(t, statusData.Configuration, "AgentsSummaryStatus.Configuration must be populated")
 
 	summaryRes, httpRes, err := c.AgentsAPI.ApiControllersAgentControllerGetAgentsSummary(ctx).Execute()
 	ok(t, httpRes, err)
 	summaryData := summaryRes.GetData()
 	require.NotNil(t, summaryData.Status, "AgentsSummary.Status must be populated")
+
+	// Verify new Wazuh 5.0 enrollment tokens endpoint decodes cleanly.
+	_, httpRes, err = c.AgentsAPI.ApiControllersAgentControllerGetEnrollmentTokens(ctx).Execute()
+	ok(t, httpRes, err)
 }
 
-func TestRulesetAndSecurity(t *testing.T) {
+func TestSecurityAndMitre(t *testing.T) {
 	c, ctx := client(t)
 
-	_, httpRes, err := c.RulesAPI.ApiControllersRuleControllerGetRules(ctx).Limit(5).Execute()
+	_, httpRes, err := c.SecurityAPI.ApiControllersSecurityControllerGetUsers(ctx).Execute()
 	ok(t, httpRes, err)
 
-	_, httpRes, err = c.DecodersAPI.ApiControllersDecoderControllerGetDecoders(ctx).Limit(5).Execute()
-	ok(t, httpRes, err)
-
-	_, httpRes, err = c.SecurityAPI.ApiControllersSecurityControllerGetUsers(ctx).Execute()
-	ok(t, httpRes, err)
-
-	_, httpRes, err = c.ClusterAPI.ApiControllersClusterControllerGetStatus(ctx).Execute()
+	_, httpRes, err = c.MITREAPI.ApiControllersMitreControllerGetTactics(ctx).Limit(5).Execute()
 	ok(t, httpRes, err)
 }
 

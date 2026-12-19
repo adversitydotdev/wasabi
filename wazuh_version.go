@@ -13,4 +13,4 @@ package api
 // WazuhAPIVersion is the Wazuh release whose OpenAPI spec this client was
 // generated from. Compare with the server's api_version (GET /) to detect
 // mismatches at runtime.
-const WazuhAPIVersion = "4.14.3"
+const WazuhAPIVersion = "4.14.4"

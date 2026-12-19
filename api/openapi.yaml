@@ -41,10 +41,10 @@ info:
     <SecurityDefinitions />
   license:
     name: GPL 2.0
-    url: https://github.com/wazuh/wazuh/blob/v4.14.4/LICENSE
+    url: https://github.com/wazuh/wazuh/blob/v4.14.5/LICENSE
   title: Wazuh API REST
-  version: 4.14.4
-  x-revision: rc2
+  version: 4.14.5
+  x-revision: rc1
 externalDocs:
   description: Learn more about the Wazuh API
   url: https://documentation.wazuh.com/4.14/user-manual/api/index.html
@@ -129,7 +129,7 @@ paths:
                 api_version: v4.5.0
                 revision: beta1
                 license_name: GPL 2.0
-                license_url: https://github.com/wazuh/wazuh/blob/v4.14.4/LICENSE
+                license_url: https://github.com/wazuh/wazuh/blob/v4.14.5/LICENSE
                 hostname: wazuh
                 timestamp: 2019-04-02T08:08:11Z
               schema:

@@ -10,7 +10,6 @@ Name | Type | Description | Notes
 **Auth** | Pointer to **map[string]interface{}** |  | [optional]
 **Cluster** | Pointer to **map[string]interface{}** |  | [optional]
 **Command** | Pointer to **[]map[string]interface{}** |  | [optional]
-**DatabaseOutput** | Pointer to **map[string]interface{}** |  | [optional]
 **EmailAlerts** | Pointer to **map[string]interface{}** |  | [optional]
 **GcpPubsub** | Pointer to **map[string]interface{}** |  | [optional]
 **Global** | Pointer to **map[string]interface{}** |  | [optional]
@@ -202,31 +201,6 @@ SetCommand sets Command field to given value.
 `func (o *WazuhManagerConfiguration) HasCommand() bool`
 
 HasCommand returns a boolean if a field has been set.
-
-### GetDatabaseOutput
-
-`func (o *WazuhManagerConfiguration) GetDatabaseOutput() map[string]interface{}`
-
-GetDatabaseOutput returns the DatabaseOutput field if non-nil, zero value otherwise.
-
-### GetDatabaseOutputOk
-
-`func (o *WazuhManagerConfiguration) GetDatabaseOutputOk() (*map[string]interface{}, bool)`
-
-GetDatabaseOutputOk returns a tuple with the DatabaseOutput field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDatabaseOutput
-
-`func (o *WazuhManagerConfiguration) SetDatabaseOutput(v map[string]interface{})`
-
-SetDatabaseOutput sets DatabaseOutput field to given value.
-
-### HasDatabaseOutput
-
-`func (o *WazuhManagerConfiguration) HasDatabaseOutput() bool`
-
-HasDatabaseOutput returns a boolean if a field has been set.
 
 ### GetEmailAlerts
 

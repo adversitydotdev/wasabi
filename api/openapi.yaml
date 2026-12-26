@@ -41,10 +41,10 @@ info:
     <SecurityDefinitions />
   license:
     name: GPL 2.0
-    url: https://github.com/wazuh/wazuh/blob/v4.14.6/LICENSE
+    url: https://github.com/wazuh/wazuh/blob/v4.14.7/LICENSE
   title: Wazuh API REST
-  version: 4.14.6
-  x-revision: rc2
+  version: 4.14.7
+  x-revision: rc1
 externalDocs:
   description: Learn more about the Wazuh API
   url: https://documentation.wazuh.com/4.14/user-manual/api/index.html
@@ -129,7 +129,7 @@ paths:
                 api_version: v4.5.0
                 revision: beta1
                 license_name: GPL 2.0
-                license_url: https://github.com/wazuh/wazuh/blob/v4.14.6/LICENSE
+                license_url: https://github.com/wazuh/wazuh/blob/v4.14.7/LICENSE
                 hostname: wazuh
                 timestamp: 2019-04-02T08:08:11Z
               schema:
@@ -8116,7 +8116,6 @@ paths:
                     wazuh-analysisd: running
                     wazuh-authd: stopped
                     wazuh-csyslogd: stopped
-                    wazuh-dbd: stopped
                     wazuh-monitord: running
                     wazuh-execd: running
                     wazuh-integratord: stopped
@@ -8375,7 +8374,6 @@ paths:
           - client_buffer
           - cluster
           - command
-          - database_output
           - email_alerts
           - global
           - integration
@@ -12013,7 +12011,6 @@ paths:
                     wazuh-analysisd: running
                     wazuh-authd: running
                     wazuh-csyslogd: stopped
-                    wazuh-dbd: stopped
                     wazuh-monitor": running
                     wazuh-execd: running
                     wazuh-integratord: stopped
@@ -12254,7 +12251,6 @@ paths:
           - client_buffer
           - cluster
           - command
-          - database_output
           - email_alerts
           - global
           - integration
@@ -32754,7 +32750,6 @@ components:
         - client_buffer
         - cluster
         - command
-        - database_output
         - email_alerts
         - global
         - integration
@@ -37576,7 +37571,6 @@ components:
         wazuh-integratord: null
         wazuh-maild: null
         wazuh-execd: null
-        wazuh-dbd: null
         wazuh-apid: null
         wazuh-analysisd: null
         wazuh-remoted: null
@@ -37593,8 +37587,6 @@ components:
         wazuh-authd:
           $ref: '#/components/schemas/DaemonStatus'
         wazuh-csyslogd:
-          $ref: '#/components/schemas/DaemonStatus'
-        wazuh-dbd:
           $ref: '#/components/schemas/DaemonStatus'
         wazuh-execd:
           $ref: '#/components/schemas/DaemonStatus'
@@ -37680,7 +37672,6 @@ components:
         - "{}"
         rootcheck: "{}"
         osquery: "{}"
-        database_output: "{}"
         email_alerts: "{}"
         ruleset: "{}"
         active-response:
@@ -37724,8 +37715,6 @@ components:
           items:
             type: object
           type: array
-        database_output:
-          type: object
         email_alerts:
           type: object
         gcp-pubsub:
@@ -38144,13 +38133,6 @@ components:
           warning: 0
           error: 0
           info: 0
-        wazuh-dbd:
-          all: 0
-          debug: 0
-          critical: 0
-          warning: 0
-          error: 0
-          info: 0
         sca:
           all: 0
           debug: 0
@@ -38329,8 +38311,6 @@ components:
         wazuh-authd:
           $ref: '#/components/schemas/LogSummary'
         wazuh-csyslogd:
-          $ref: '#/components/schemas/LogSummary'
-        wazuh-dbd:
           $ref: '#/components/schemas/LogSummary'
         wazuh-execd:
           $ref: '#/components/schemas/LogSummary'
@@ -40800,7 +40780,6 @@ components:
           wazuh-integratord: null
           wazuh-maild: null
           wazuh-execd: null
-          wazuh-dbd: null
           wazuh-apid: null
           wazuh-analysisd: null
           wazuh-remoted: null
@@ -40855,7 +40834,6 @@ components:
           - "{}"
           rootcheck: "{}"
           osquery: "{}"
-          database_output: "{}"
           email_alerts: "{}"
           ruleset: "{}"
           active-response:
@@ -41158,13 +41136,6 @@ components:
             error: 0
             info: 0
           wazuh-modulesd:control:
-            all: 0
-            debug: 0
-            critical: 0
-            warning: 0
-            error: 0
-            info: 0
-          wazuh-dbd:
             all: 0
             debug: 0
             critical: 0

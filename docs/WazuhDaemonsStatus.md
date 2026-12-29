@@ -8,7 +8,6 @@ Name | Type | Description | Notes
 **WazuhAnalysisd** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
 **WazuhAuthd** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
 **WazuhCsyslogd** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
-**WazuhDbd** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
 **WazuhExecd** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
 **WazuhIntegratord** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
 **WazuhLogcollector** | Pointer to [**DaemonStatus**](DaemonStatus.md) |  | [optional]
@@ -140,31 +139,6 @@ SetWazuhCsyslogd sets WazuhCsyslogd field to given value.
 `func (o *WazuhDaemonsStatus) HasWazuhCsyslogd() bool`
 
 HasWazuhCsyslogd returns a boolean if a field has been set.
-
-### GetWazuhDbd
-
-`func (o *WazuhDaemonsStatus) GetWazuhDbd() DaemonStatus`
-
-GetWazuhDbd returns the WazuhDbd field if non-nil, zero value otherwise.
-
-### GetWazuhDbdOk
-
-`func (o *WazuhDaemonsStatus) GetWazuhDbdOk() (*DaemonStatus, bool)`
-
-GetWazuhDbdOk returns a tuple with the WazuhDbd field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetWazuhDbd
-
-`func (o *WazuhDaemonsStatus) SetWazuhDbd(v DaemonStatus)`
-
-SetWazuhDbd sets WazuhDbd field to given value.
-
-### HasWazuhDbd
-
-`func (o *WazuhDaemonsStatus) HasWazuhDbd() bool`
-
-HasWazuhDbd returns a boolean if a field has been set.
 
 ### GetWazuhExecd
 
